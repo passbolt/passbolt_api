@@ -148,19 +148,15 @@ class FolderizableBehavior extends Behavior
             ->whereNotNull('FoldersRelations.folder_parent_id')
             ->limit(1);
 
-        // Count the number of folder relations for each entry (resource or folder, depending on the table being queried)
-        // If the entry has only one folder relation, it is then known as personal. The personal property is set to 1.
-        // If it has more than one folder relation, it is not personal, the property is set to 0
-        // Else, the property is NULL
-        $countSubQuery = $this->foldersRelationsTable->selectQuery();
-        $personal = $query->expr()->case()
-            ->when($query->expr()->eq('COUNT(*)', 1, 'integer'))
-            ->then($query->expr('TRUE'), 'boolean')
-            ->when($query->expr()->gt('COUNT(*)', 1, 'integer'))
-            ->then($query->expr('FALSE'), 'boolean');
-        $countSubQuery->select([
-            self::PERSONAL_PROPERTY => $personal,
-        ])->where(['FoldersRelations.foreign_id' => $foreignId]);
+        $firstRelationSubQuery = $this->foldersRelationsTable->selectQuery()
+            ->select(['existing' => 1])
+            ->where(['FoldersRelations.foreign_id' => $foreignId])
+            ->limit(1);
+        $secondRelationSubQuery = (clone $firstRelationSubQuery)->offset(1);
+        $personal = $query->expr()->and([
+            $query->expr()->isNotNull($firstRelationSubQuery),
+            $query->expr()->isNull($secondRelationSubQuery),
+        ]);
         $selectTypeMap = $query->getSelectTypeMap();
         $selectTypeMap->addDefaults([
             self::PERSONAL_PROPERTY => 'boolean',
@@ -169,7 +165,7 @@ class FolderizableBehavior extends Behavior
 
         return $query->selectAlso([
             self::FOLDER_PARENT_ID_PROPERTY => $folderParentIdSubQuery,
-            self::PERSONAL_PROPERTY => $countSubQuery,
+            self::PERSONAL_PROPERTY => $personal,
         ]);
     }
 
