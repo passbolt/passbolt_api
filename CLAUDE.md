@@ -4,19 +4,18 @@
 This is a Passbolt API back-end powering the passbolt clients written in PHP with CakePHP 5.x framework.
 
 Key constraints:
-- Feature plugins: each new features goes into it's dedicated plugins inside `./plugins` folder.
+- Feature plugins: each new features goes into its dedicated plugins inside `./plugins` folder.
 - CE plugins: each community edition features goes into `./plugins/PassboltCe` folder.
+- Pro plugins: each Pro edition features goes into `./plugins/PassboltEe` folder.
 - Dev-specific plugins: developers related reusable plugins goes into `./plugins/PassboltDev` folder.
 - Prefer minimal, low-risk diffs over large refactors.
 - Databases: SQL queries should be cross-database supported. MySQL 5.7 & 8, MariaDB >= 10.4, and Postgres > 14.
 
 ## Golden commands (use these)
-### Setup
+### Setup (host only)
 - Start DDEV: `ddev start`
 - Initiate dev environment (should be called only once on first setup): `ddev init_passbolt`
-
-### Helpful commands
-- Refresh application state (run composer, migration, and clear cache): `ddev refresh`
+- Refresh application state (runs composer, migration, and clear cache): `ddev refresh`
 
 ### Tests (run before proposing a final change)
 - Unit: `vendor/bin/phpunit --filter <files-changed>`
@@ -33,6 +32,7 @@ Key constraints:
 Classic CakePHP architecture with feature plugin based approach.
 - `config/` Configuration and database migration files
 - `plugins/PassboltCe/` Community feature plugins
+- `plugins/PassboltEe/` Pro feature plugins
 - `src/` Core logic like authentication, basic features (i.e. user management)
 - `src/Command/` Core commands
 - `src/Controller/` Core controllers
