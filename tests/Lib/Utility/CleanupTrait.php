@@ -16,8 +16,10 @@ declare(strict_types=1);
  */
 namespace App\Test\Lib\Utility;
 
+use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
 use Cake\Utility\Hash;
+use Passbolt\Folders\Model\Behavior\PermissionsCleanupBehavior;
 
 trait CleanupTrait
 {
@@ -33,7 +35,7 @@ trait CleanupTrait
      *   int $cleanupCount The number of records the cleanup will treat. Default 1.
      * ]
      */
-    protected function runCleanupChecks(string $modelName, string $checkName, int $expectedCount, ?array $options = [])
+    protected function runCleanupChecks(string $modelName, string $checkName, int $expectedCount, ?array $options = []): void
     {
         $isDeleteCleanup = Hash::get($options, 'isDeleteCleanup', true);
         $cleanupCount = Hash::get($options, 'cleanupCount', 1);
@@ -49,17 +51,24 @@ trait CleanupTrait
         $this->assertEquals($expectedCountBeforeCleanup, $beforeCleanupCount, 'The number of records before cleanup is not the one expected');
 
         // Check that a dry run does not delete anything
-        $deletedCount = $table->{$checkName}(true); // dry-run
+        $deletedCount = $this->executeCallable($table, $checkName, true); // dry-run
         $this->assertEquals($cleanupCount, $deletedCount, 'Could not find anything to fix (Dry run)');
 
         // Check that running the cleanup delete the broken record
-        $deletedCount = $table->{$checkName}();
+        $deletedCount = $this->executeCallable($table, $checkName);
         $this->assertEquals($cleanupCount, $deletedCount, 'Could not find anything to fix');
 
         // Check that subsequent cleanup do not delete anything
-        $deletedCount = $table->{$checkName}();
+        $deletedCount = $this->executeCallable($table, $checkName);
         $this->assertEquals(0, $deletedCount, 'Running a second cleanup should not find more stuffs to fix');
         $afterCount = $table->find()->all()->count();
         $this->assertEquals($expectedCount, $afterCount, 'Cleanup should not fix more than necessary');
+    }
+
+    private function executeCallable(Table $table, string $checkName, bool $dryRun = false)
+    {
+        $hasCleanupBehavior = $table->hasBehavior(PermissionsCleanupBehavior::class);
+
+        return $hasCleanupBehavior ? $table->getBehavior(PermissionsCleanupBehavior::class)->$checkName($dryRun) : $table->$checkName($dryRun);
     }
 }
