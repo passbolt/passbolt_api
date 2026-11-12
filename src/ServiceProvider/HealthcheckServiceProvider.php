@@ -44,7 +44,7 @@ use App\Service\Healthcheck\Database\MariadbMysqlVersionDeprecateHealthcheck;
 use App\Service\Healthcheck\Database\ModelCacheDatabaseHealthcheck;
 use App\Service\Healthcheck\Database\SchemaUpToDateApplicationHealthcheck;
 use App\Service\Healthcheck\Database\TablesCountDatabaseHealthcheck;
-use App\Service\Healthcheck\EmailQueue\EmailQueueCronHealthcheck;
+use App\Service\Healthcheck\EmailQueue\EmailQueueCronStatusHealthcheck;
 use App\Service\Healthcheck\Environment\DistributionEnvironmentHealthcheck;
 use App\Service\Healthcheck\Environment\GpgEnvironmentHealthcheck;
 use App\Service\Healthcheck\Environment\ImageEnvironmentHealthcheck;
@@ -126,7 +126,7 @@ class HealthcheckServiceProvider extends ServiceProvider
         SessionProviderApplicationHealthcheck::class,
         ConnectDatabaseHealthcheck::class,
         ModelCacheDatabaseHealthcheck::class,
-        EmailQueueCronHealthcheck::class,
+        EmailQueueCronStatusHealthcheck::class,
     ];
 
     /**
@@ -230,7 +230,7 @@ class HealthcheckServiceProvider extends ServiceProvider
         $container->add(SchemaUpToDateApplicationHealthcheck::class);
         $container->add(ModelCacheDatabaseHealthcheck::class);
         // Email Queue health checks
-        $container->add(EmailQueueCronHealthcheck::class);
+        $container->add(EmailQueueCronStatusHealthcheck::class);
 
         // Append core health checks to service collector
         $container->add(HealthcheckServiceCollector::class)
@@ -295,7 +295,7 @@ class HealthcheckServiceProvider extends ServiceProvider
             ->addMethodCall('addService', [MariadbMysqlVersionDeprecateHealthcheck::class])
             ->addMethodCall('addService', [SchemaUpToDateApplicationHealthcheck::class])
             ->addMethodCall('addService', [ModelCacheDatabaseHealthcheck::class])
-            ->addMethodCall('addService', [EmailQueueCronHealthcheck::class]);
+            ->addMethodCall('addService', [EmailQueueCronStatusHealthcheck::class]);
 
         // Required for Healthcheck endpoint
         $container->add(IsRequestHttpsSslHealthcheck::class)->addArgument(ServerRequest::class);

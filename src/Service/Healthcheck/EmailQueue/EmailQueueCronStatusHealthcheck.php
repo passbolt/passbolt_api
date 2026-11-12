@@ -9,7 +9,7 @@ use App\Service\Healthcheck\HealthcheckServiceInterface;
 use Cake\Chronos\Chronos;
 use Cake\ORM\TableRegistry;
 
-class EmailQueueCronHealthcheck implements HealthcheckServiceInterface, HealthcheckCliInterface
+class EmailQueueCronStatusHealthcheck implements HealthcheckServiceInterface, HealthcheckCliInterface
 {
     private bool $status = false;
     private const MAX_UNSENT_EMAIL_AGE_MINUTES = 5;
@@ -21,7 +21,7 @@ class EmailQueueCronHealthcheck implements HealthcheckServiceInterface, Healthch
     public function check(): HealthcheckServiceInterface
     {
         $emailQueueTable = TableRegistry::getTableLocator()->get('EmailQueue.EmailQueue');
-        $queueEmails = $emailQueueTable->find()
+        $unlockedHealthyEmails = $emailQueueTable->find()
             ->select(['id'])
             ->where([
                 'sent' => false,
@@ -31,12 +31,9 @@ class EmailQueueCronHealthcheck implements HealthcheckServiceInterface, Healthch
             ])
             ->count();
 
-        if ($queueEmails > 0) {
-            $this->status = false;
-
-            return $this;
+        if ($unlockedHealthyEmails === 0) {
+            $this->status = true;
         }
-        $this->status = true;
 
         return $this;
     }

@@ -8,7 +8,7 @@ use Cake\Chronos\Chronos;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Passbolt\EmailDigest\Test\Factory\EmailQueueFactory;
 
-class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
+class EmailQueueCronStatusHealthcheckTest extends AppIntegrationTestCase
 {
     use ConsoleIntegrationTestTrait;
 
@@ -24,14 +24,14 @@ class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
         parent::tearDown();
     }
 
-    public function testEmailQueueCronHealthcheck_PassWhenQueueEmpty(): void
+    public function testEmailQueueCronStatusHealthcheck_PassWhenQueueEmpty(): void
     {
         $this->exec('passbolt healthcheck --filter email-queue');
         $this->assertExitSuccess();
         $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
     }
 
-    public function testEmailQueueCronHealthcheck_PassWhenNewEmailInQueue(): void
+    public function testEmailQueueCronStatusHealthcheck_PassWhenNewEmailInQueue(): void
     {
         EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(1), 'sent' => 0, 'locked' => 0, 'send_tries' => 0])->persist();
         $this->exec('passbolt healthcheck --filter email-queue');
@@ -39,7 +39,7 @@ class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
         $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
     }
 
-    public function testEmailQueueCronHealthcheck_PassWhenOldSentEmailInQueue(): void
+    public function testEmailQueueCronStatusHealthcheck_PassWhenOldSentEmailInQueue(): void
     {
         EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(30), 'sent' => 1, 'locked' => 0, 'send_tries' => 1])->persist();
         $this->exec('passbolt healthcheck --filter email-queue');
@@ -47,7 +47,7 @@ class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
         $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
     }
 
-    public function testEmailQueueCronHealthcheck_WarnWhenOldUnsentEmailInQueue(): void
+    public function testEmailQueueCronStatusHealthcheck_WarnWhenOldUnsentEmailInQueue(): void
     {
         EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(20), 'sent' => 0, 'locked' => 0, 'send_tries' => 0])->persist();
         $this->exec('passbolt healthcheck --filter email-queue');
