@@ -1,0 +1,58 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Test\TestCase\Service\Healthcheck\EmailQueue;
+
+use App\Test\Lib\AppIntegrationTestCase;
+use Cake\Chronos\Chronos;
+use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
+use Passbolt\EmailDigest\Test\Factory\EmailQueueFactory;
+
+class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
+{
+    use ConsoleIntegrationTestTrait;
+
+    public function setUp(): void
+    {
+        parent::setUp();
+        Chronos::setTestNow(new Chronos('2026-11-11 15:00:00'));
+    }
+
+    public function tearDown(): void
+    {
+        Chronos::setTestNow();
+        parent::tearDown();
+    }
+
+    public function testEmailQueueHealthcheck_PassWhenQueueEmpty(): void
+    {
+        $this->exec('passbolt healthcheck --filter email-queue');
+        $this->assertExitSuccess();
+        $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
+    }
+
+    public function testEmailQueueHealthcheck_PassWhenNewEmailInQueue(): void
+    {
+        EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(1), 'sent' => 0])->persist();
+        $this->exec('passbolt healthcheck --filter email-queue');
+        $this->assertExitSuccess();
+        $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
+    }
+
+    public function testEmailQueueHealthcheck_PassWhenOldSentEmailInQueue(): void
+    {
+        EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(30), 'sent' => 1])->persist();
+        $this->exec('passbolt healthcheck --filter email-queue');
+        $this->assertExitSuccess();
+        $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
+    }
+
+    public function testEmailQueueHealthcheck_WarnWhenOldUnsentEmailInQueue(): void
+    {
+        EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(20), 'sent' => 0])->persist();
+        $this->exec('passbolt healthcheck --filter email-queue');
+        $this->assertExitSuccess();
+        $this->assertOutputContains('<warning>[WARN] There are unsent emails in the queue.</warning>');
+        $this->assertOutputContains('<info>[HELP]</info> Emails are queued but not being sent. Check the passbolt cron job is running "bin/cake passbolt email_digest send" every minute.');
+    }
+}
