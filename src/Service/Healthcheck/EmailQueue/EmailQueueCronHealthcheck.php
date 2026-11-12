@@ -103,7 +103,7 @@ class EmailQueueCronHealthcheck implements HealthcheckServiceInterface, Healthch
      */
     public function getLegacyArrayKey(): string
     {
-        return 'emailQueueConjested';
+        return 'emailQueueCronStatus';
     }
 
     /**
