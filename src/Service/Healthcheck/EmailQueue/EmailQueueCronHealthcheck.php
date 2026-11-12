@@ -12,6 +12,8 @@ use Cake\ORM\TableRegistry;
 class EmailQueueCronHealthcheck implements HealthcheckServiceInterface, HealthcheckCliInterface
 {
     private bool $status = false;
+    private const MAX_UNSENT_EMAIL_AGE_MINUTES = 5;
+    private const MAX_RETRIES = 3;
 
     /**
      * @inheritDoc
@@ -23,9 +25,9 @@ class EmailQueueCronHealthcheck implements HealthcheckServiceInterface, Healthch
             ->select(['id'])
             ->where([
                 'sent' => false,
-                'created <' => Chronos::now()->subMinutes(5),
+                'created <' => Chronos::now()->subMinutes(self::MAX_UNSENT_EMAIL_AGE_MINUTES),
                 'locked' => false,
-                'send_tries <=' => 3,
+                'send_tries <=' => self::MAX_RETRIES,
             ])
             ->count();
 
