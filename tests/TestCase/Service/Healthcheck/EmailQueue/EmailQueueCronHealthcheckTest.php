@@ -24,14 +24,14 @@ class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
         parent::tearDown();
     }
 
-    public function testEmailQueueHealthcheck_PassWhenQueueEmpty(): void
+    public function testEmailQueueCronHealthcheck_PassWhenQueueEmpty(): void
     {
         $this->exec('passbolt healthcheck --filter email-queue');
         $this->assertExitSuccess();
         $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
     }
 
-    public function testEmailQueueHealthcheck_PassWhenNewEmailInQueue(): void
+    public function testEmailQueueCronHealthcheck_PassWhenNewEmailInQueue(): void
     {
         EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(1), 'sent' => 0])->persist();
         $this->exec('passbolt healthcheck --filter email-queue');
@@ -39,7 +39,7 @@ class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
         $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
     }
 
-    public function testEmailQueueHealthcheck_PassWhenOldSentEmailInQueue(): void
+    public function testEmailQueueCronHealthcheck_PassWhenOldSentEmailInQueue(): void
     {
         EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(30), 'sent' => 1])->persist();
         $this->exec('passbolt healthcheck --filter email-queue');
@@ -47,7 +47,7 @@ class EmailQueueCronHealthcheckTest extends AppIntegrationTestCase
         $this->assertOutputContains('<success>[PASS]</success> Email queue cron is healthy.');
     }
 
-    public function testEmailQueueHealthcheck_WarnWhenOldUnsentEmailInQueue(): void
+    public function testEmailQueueCronHealthcheck_WarnWhenOldUnsentEmailInQueue(): void
     {
         EmailqueueFactory::make(['created' => Chronos::now()->subMinutes(20), 'sent' => 0])->persist();
         $this->exec('passbolt healthcheck --filter email-queue');
