@@ -148,14 +148,15 @@ class ResourcesIndexControllerTest extends FoldersIntegrationTestCase
         }
     }
 
-    public function testResourcesIndexController_Personal_Is_False_Without_Folders_Relation()
+    public function testResourcesIndexController_Personal_Is_Null_Without_Folders_Relation()
     {
         $user = $this->logInAsUser();
         ResourceFactory::make()->withPermissionsFor([$user])->persist();
         $this->getJson('/resources.json');
 
         $result = (array)$this->_responseJsonBody[0];
-        $this->assertFalse($result[FolderizableBehavior::PERSONAL_PROPERTY]);
+        $this->assertArrayHasKey(FolderizableBehavior::PERSONAL_PROPERTY, $result);
+        $this->assertNull($result[FolderizableBehavior::PERSONAL_PROPERTY]);
     }
 
     public function testResourcesIndexController_FilterHasParentWithFolderAndGroup()

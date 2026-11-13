@@ -184,7 +184,7 @@ class FoldersTableTest extends FoldersTestCase
         $folderB = $this->Folders->findView($userA->id, $folderB->get('id'))->first();
         $this->assertFalse($folderB->get('personal'));
         $folderC = $this->Folders->findView($userA->id, $folderC->get('id'))->first();
-        $this->assertFalse($folderC->get('personal'));
+        $this->assertNull($folderC->get('personal'));
     }
 
     /* FINDER TESTS */
