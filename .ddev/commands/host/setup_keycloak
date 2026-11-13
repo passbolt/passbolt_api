@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+## Description: DEV ONLY. Start the local Keycloak and activate passbolt SSO settings pointing to it
+## Usage: setup_keycloak [--force] [--username=<admin-email>]
+## Example: "ddev setup_keycloak" or "ddev setup_keycloak --force"
+## DBTypes: mysql,mariadb,postgres
+## ExecRaw: true
+
+set -eo pipefail
+
+ddev create_passbolt_db
+# Creating the SSO settings doesn't contact Keycloak: run it first so a CE instance stops before Keycloak starts
+ddev cake passbolt keycloak_sso_settings "$@"
+ddev start --profiles=keycloak
