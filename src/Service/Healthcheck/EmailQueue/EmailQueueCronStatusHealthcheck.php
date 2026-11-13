@@ -13,7 +13,6 @@ class EmailQueueCronStatusHealthcheck implements HealthcheckServiceInterface, He
 {
     private bool $status = false;
     private const MAX_UNSENT_EMAIL_AGE_MINUTES = 5;
-    private const MAX_RETRIES = 3;
 
     /**
      * @inheritDoc
@@ -27,7 +26,7 @@ class EmailQueueCronStatusHealthcheck implements HealthcheckServiceInterface, He
                 'sent' => false,
                 'created <' => Chronos::now()->subMinutes(self::MAX_UNSENT_EMAIL_AGE_MINUTES),
                 'locked' => false,
-                'send_tries <=' => self::MAX_RETRIES,
+                'send_tries =' => 0,
             ])
             ->count();
 
@@ -75,7 +74,7 @@ class EmailQueueCronStatusHealthcheck implements HealthcheckServiceInterface, He
      */
     public function getSuccessMessage(): string
     {
-        return __('Email queue cron is healthy.');
+        return __('The email queue cron is healthy.');
     }
 
     /**
@@ -92,7 +91,7 @@ class EmailQueueCronStatusHealthcheck implements HealthcheckServiceInterface, He
     public function getHelpMessage(): string|array|null
     {
         return __(
-            'Emails are queued but not being sent. Check the passbolt cron job is running "{0}" every minute.',
+            'Some emails are queued but not being sent. Check the passbolt cron job is running "{0}" every minute.',
             'bin/cake passbolt email_digest send',
         );
     }
