@@ -26,6 +26,7 @@ use App\Test\Factory\ProfileFactory;
 use App\Test\Factory\RoleFactory;
 use App\Test\Factory\SecretFactory;
 use App\Test\Factory\UserFactory;
+use App\Utility\UuidFactory;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Database\Driver\Postgres;
 use Cake\Datasource\ConnectionManager;
@@ -42,6 +43,10 @@ use Passbolt\Folders\Test\Factory\PermissionFactory;
 use Passbolt\Folders\Test\Factory\ResourceFactory;
 use Passbolt\ResourceTypes\Test\Factory\ResourceTypeFactory;
 use Passbolt\SecretRevisions\Test\Factory\SecretRevisionFactory;
+use Passbolt\Sso\Model\Entity\SsoSetting;
+use Passbolt\Sso\Service\SsoSettings\SsoSettingsGetService;
+use Passbolt\Sso\Test\Factory\SsoSettingsFactory;
+use Passbolt\TestData\Command\Base\KeycloakSsoSettingsDataCommand;
 
 class TestDataInsertCommandTest extends TestCase
 {
@@ -130,6 +135,29 @@ class TestDataInsertCommandTest extends TestCase
 
         // 1 edition pro + 1 directorySync
         $this->assertEquals(2, OrganizationSettingFactory::count());
+
+        // 1 Keycloak SSO setting
+        $this->assertEquals(1, SsoSettingsFactory::count());
+    }
+
+    public function testTestDataInsertCommand_Base_Scenario_Replaces_Existing_Sso_Settings(): void
+    {
+        SsoSettingsFactory::make()->azure()->active()->persist();
+
+        $this->exec('passbolt insert default -q');
+        $this->assertExitSuccess();
+
+        $this->assertEquals(1, SsoSettingsFactory::count());
+        $ssoSettings = (new SsoSettingsGetService())->getActiveOrFail(true);
+        $this->assertSame(SsoSetting::PROVIDER_OAUTH2, $ssoSettings->getProvider());
+        $this->assertSame(UuidFactory::uuid('user.id.admin'), $ssoSettings->created_by);
+        /** @var \Passbolt\Sso\Model\Dto\SsoSettingsOAuth2DataDto $data */
+        $data = $ssoSettings->getData();
+        $this->assertStringEndsWith(':8443/realms/passbolt', $data->url);
+        $this->assertSame('/.well-known/openid-configuration', $data->openid_configuration_path);
+        $this->assertSame('openid email profile', $data->scope);
+        $this->assertSame(KeycloakSsoSettingsDataCommand::KEYCLOAK_CLIENT_ID, $data->client_id);
+        $this->assertSame(KeycloakSsoSettingsDataCommand::KEYCLOAK_CLIENT_SECRET, $data->client_secret);
     }
 
     public function testTestDataInsertCommand_Base_Scenario_Replaces_Existing_Edition_And_Directory_Sync_Settings(): void
