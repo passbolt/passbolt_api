@@ -22,6 +22,7 @@ use App\Error\Exception\CustomValidationException;
 use Cake\Http\Exception\BadRequestException;
 use Cake\ORM\TableRegistry;
 use Cake\Validation\Validation;
+use Passbolt\Folders\Form\FoldersRelationsMoveForm;
 use Passbolt\Folders\Model\Table\FoldersRelationsTable;
 use Passbolt\Folders\Service\FoldersRelations\FoldersRelationsMoveItemInUserTreeService;
 
@@ -52,47 +53,19 @@ class FoldersRelationsMoveController extends AppController
         $moveItemInUserTree = new FoldersRelationsMoveItemInUserTreeService();
         $uac = $this->User->getAccessControl();
 
-        $folderParentId = $this->getAndValidateFolderParentId($this->getRequest()->getParsedBody());
+        $form = new FoldersRelationsMoveForm();
+        if (!$form->execute($this->getRequest()->getParsedBody())) {
+            $foldersRelationsTable = TableRegistry::getTableLocator()->get('Passbolt/Folders.FoldersRelations');
+            throw new CustomValidationException(
+                __('Could not validate move data.'),
+                $form->getErrors(),
+                $foldersRelationsTable,
+            );
+        }
+
+        $folderParentId = $form->getData('folder_parent_id');
         $moveItemInUserTree->move($uac, $foreignModel, $foreignId, $folderParentId);
 
         $this->success(__('The object has been moved successfully.', strtolower($foreignModel)));
-    }
-
-    /**
-     * Get and validate the folder parent id from the data.
-     *
-     * @param array|null $data The data
-     * @return string|null
-     */
-    private function getAndValidateFolderParentId(?array $data = [])
-    {
-        if (!array_key_exists('folder_parent_id', $data)) {
-            $errors = ['folder_parent_id' => ['_required' => __('A folder parent identifier is required.')]];
-            $this->handleValidationErrors($errors);
-        }
-
-        $folderParentId = $data['folder_parent_id'];
-
-        if (!is_null($folderParentId) && !Validation::uuid($folderParentId)) {
-            $errors = ['folder_parent_id' => ['uuid' => __('The folder parent identifier should be a valid UUID.')]];
-            $this->handleValidationErrors($errors);
-        }
-
-        return $folderParentId;
-    }
-
-    /**
-     * Handle folder validation errors.
-     *
-     * @param array $errors The errors
-     * @return void
-     * @throws \App\Error\Exception\CustomValidationException If errors
-     */
-    private function handleValidationErrors(array $errors)
-    {
-        if (!empty($errors)) {
-            $foldersRelationsTable = TableRegistry::getTableLocator()->get('Passbolt/Folders.FoldersRelations');
-            throw new CustomValidationException(__('Could not validate move data.'), $errors, $foldersRelationsTable);
-        }
     }
 }
