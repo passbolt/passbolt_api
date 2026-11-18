@@ -376,6 +376,19 @@ return [
                     ],
                 ],
             ],
+            'passkeys' => [
+                // false: the browser extension stops intercepting the passkey requests of web pages
+                // and hides its passkey sign-in actions; existing passkeys stay listed and viewable.
+                'interceptionEnabled' => filter_var(
+                    env('PASSBOLT_PLUGINS_PASSKEYS_INTERCEPTION_ENABLED', true),
+                    FILTER_VALIDATE_BOOLEAN,
+                ),
+                'settingsVisibility' => [
+                    'whiteList' => [
+                        'interceptionEnabled',
+                    ],
+                ],
+            ],
         ],
 
         // Activate specific entry points for selenium testing.

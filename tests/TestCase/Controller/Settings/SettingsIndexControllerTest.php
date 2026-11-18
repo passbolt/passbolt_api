@@ -53,6 +53,7 @@ class SettingsIndexControllerTest extends AppIntegrationTestCase
         $this->assertTrue(isset($this->_responseJsonBody->passbolt->plugins->log->enabled));
         $this->assertTrue(isset($this->_responseJsonBody->passbolt->plugins->multiFactorAuthentication->enabled));
         $this->assertTrue(isset($this->_responseJsonBody->passbolt->plugins->folders->enabled));
+        $this->assertTrue($this->_responseJsonBody->passbolt->plugins->passkeys->interceptionEnabled);
         foreach ($plugins as $plugin) {
             $this->assertTrue($this->_responseJsonBody->passbolt->plugins->{$plugin}->enabled);
         }
@@ -139,6 +140,16 @@ class SettingsIndexControllerTest extends AppIntegrationTestCase
         $this->assertSuccess();
 
         $this->assertSame('strict', $this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->userVerificationPolicy);
+    }
+
+    public function testSettingsIndexController_SuccessAsLU_PasskeysInterceptionDisabled(): void
+    {
+        Configure::write('passbolt.plugins.passkeys.interceptionEnabled', false);
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertFalse($this->_responseJsonBody->passbolt->plugins->passkeys->interceptionEnabled);
     }
 
     public function testSettingsIndexController_SuccessAsAN_With_Email_Regex_Defined(): void
