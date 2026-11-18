@@ -61,19 +61,6 @@ class GroupsIndexControllerTest extends AppIntegrationTestCase
         $this->assertSuccess();
         $this->assertGreaterThan(1, count($this->_responseJsonBody));
 
-        // Expected content.
-        $this->assertGroupAttributes($this->_responseJsonBody[0]);
-        $this->assertObjectHasAttribute('modifier', $this->_responseJsonBody[0]);
-        $this->assertUserAttributes($this->_responseJsonBody[0]->modifier);
-        $this->assertObjectHasAttribute('profile', $this->_responseJsonBody[0]->modifier);
-        $this->assertObjectNotHasAttribute('last_logged_in', $this->_responseJsonBody[0]->modifier);
-        $this->assertProfileAttributes($this->_responseJsonBody[0]->modifier->profile);
-        $this->assertObjectHasAttribute('users', $this->_responseJsonBody[0]);
-        $this->assertUserAttributes($this->_responseJsonBody[0]->users[0]);
-        $this->assertObjectHasAttribute('groups_users', $this->_responseJsonBody[0]);
-        $this->assertGroupUserAttributes($this->_responseJsonBody[0]->groups_users[0]);
-        $this->assertObjectNotHasAttribute('last_logged_in', $this->_responseJsonBody[0]->users[0]);
-
         // A group Hedy is not member
         $groupA = array_reduce($this->_responseJsonBody, function ($carry, $item) use ($groupAId) {
             if ($item->id == $groupAId) {
@@ -92,6 +79,20 @@ class GroupsIndexControllerTest extends AppIntegrationTestCase
 
             return $carry;
         }, null);
+
+        // Expected content.
+        $this->assertGroupAttributes($groupB);
+        $this->assertObjectHasAttribute('modifier', $groupB);
+        $this->assertUserAttributes($groupB->modifier);
+        $this->assertObjectHasAttribute('profile', $groupB->modifier);
+        $this->assertObjectNotHasAttribute('last_logged_in', $groupB->modifier);
+        $this->assertProfileAttributes($groupB->modifier->profile);
+        $this->assertObjectHasAttribute('users', $groupB);
+        $this->assertUserAttributes($groupB->users[0]);
+        $this->assertObjectHasAttribute('groups_users', $groupB);
+        $this->assertGroupUserAttributes($groupB->groups_users[0]);
+        $this->assertObjectNotHasAttribute('last_logged_in', $groupB->users[0]);
+
         $this->assertObjectHasAttribute('my_group_user', $groupB);
         $this->assertGroupUserAttributes($groupB->my_group_user);
     }
