@@ -127,6 +127,7 @@ class HealthcheckIndexControllerV5Test extends TestCase
         'mariadb-mysql-version-deprecate',
         'schema-up-to-date',
         'model-cache',
+        'email-queue-cron-status',
         'subscription-key',
         'directory-not-writable-jwt',
         'valid-key-pair-jwt',
