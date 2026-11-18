@@ -90,6 +90,7 @@ class HealthcheckCommandTest extends AppTestCase
             HealthcheckServiceCollector::DOMAIN_JWT,
             HealthcheckServiceCollector::DOMAIN_SMTP_SETTINGS,
             HealthcheckServiceCollector::DOMAIN_SSL,
+            HealthcheckServiceCollector::DOMAIN_EMAIL_QUEUE,
         ];
         $this->assertOutputContains('--filter');
         foreach ($cliDomains as $cliDomain) {
