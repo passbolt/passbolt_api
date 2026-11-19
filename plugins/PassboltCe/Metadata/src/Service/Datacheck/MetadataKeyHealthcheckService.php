@@ -42,15 +42,13 @@ class MetadataKeyHealthcheckService extends AbstractHealthcheckService
     public function check(): array
     {
         $metadataKeysQuery = TableRegistry::getTableLocator()->get('Passbolt/Metadata.MetadataKeys')->find();
-        /** @var array<\Passbolt\Metadata\Model\Entity\MetadataKey> $records */
-        $records = $metadataKeysQuery
+        $query = $metadataKeysQuery
             ->contain(['MetadataPrivateKeys'])
-            ->where([$metadataKeysQuery->expr()->isNull('MetadataKeys.deleted')])
-            ->all();
+            ->where([$metadataKeysQuery->expr()->isNull('MetadataKeys.deleted')]);
 
-        foreach ($records as $record) {
-            $this->checkMetadataPrivateKeys($record);
-        }
+        $this->processInBatches($query, function (MetadataKey $metadataKey): void {
+            $this->checkMetadataPrivateKeys($metadataKey);
+        });
 
         return $this->getHealthchecks();
     }

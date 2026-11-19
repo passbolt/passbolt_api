@@ -56,18 +56,18 @@ class ResourcesHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\Resource> $records */
-        $records = $this->table->find()->all();
         $metadataKeys = TableRegistry::getTableLocator()->get('Passbolt/Metadata.MetadataKeys')
             ->find('active')
             ->all()
             ->indexBy('id')
             ->toArray();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-            $this->isMetadataKeyExistAndActive($record, $metadataKeys);
-        }
+        $query = $this->table->find();
+
+        $this->processInBatches($query, function (Resource $resource) use ($metadataKeys): void {
+            $this->canValidate($resource);
+            $this->isMetadataKeyExistAndActive($resource, $metadataKeys);
+        });
 
         return $this->getHealthchecks();
     }
