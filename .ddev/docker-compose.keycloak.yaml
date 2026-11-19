@@ -10,6 +10,9 @@ services:
         labels:
             com.ddev.site-name: ${DDEV_SITENAME}
             com.ddev.approot: $DDEV_APPROOT
+        x-ddev:
+            # Keep the version in sync with the image tag above
+            describe-info: "Keycloak 26.8\nUser/Pass: 'admin/admin'"
         environment:
             # mysql (MariaDB) or postgres, mapped to KC_DB and KC_DB_URL in the command below
             KEYCLOAK_DB_FAMILY: ${DDEV_DATABASE_FAMILY:-mysql}
