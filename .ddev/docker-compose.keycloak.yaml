@@ -13,17 +13,17 @@ services:
         environment:
             # mysql (MariaDB) or postgres, mapped to KC_DB and KC_DB_URL in the command below
             KEYCLOAK_DB_FAMILY: ${DDEV_DATABASE_FAMILY:-mysql}
-            KC_DB_USERNAME: db
-            KC_DB_PASSWORD: db
+            KC_DB_USERNAME: keycloak
+            KC_DB_PASSWORD: keycloak
             KC_BOOTSTRAP_ADMIN_USERNAME: admin
             KC_BOOTSTRAP_ADMIN_PASSWORD: admin
             KC_HOSTNAME: https://${DDEV_SITENAME}.${DDEV_TLD}:8443
             KC_PROXY_HEADERS: xforwarded
             KC_HTTP_ENABLED: "true"
+            KC_CACHE: local
             # Used by the realm import placeholders (redirect URI and web origin)
             PASSBOLT_URL: https://${DDEV_SITENAME}.${DDEV_TLD}
             VIRTUAL_HOST: $DDEV_HOSTNAME
-            HTTP_EXPOSE: 8442:8080
             HTTPS_EXPOSE: 8443:8080
         entrypoint: ["/bin/bash", "-c"]
         command:
@@ -36,7 +36,7 @@ services:
                 trap 'kill -TERM "$$pid" 2>/dev/null; wait "$$pid"; exit 0' TERM INT
                 # Retry until the keycloak database exists, the realm import is skipped when the realm exists
                 while true; do
-                    /opt/keycloak/bin/kc.sh start-dev --import-realm &
+                    /opt/keycloak/bin/kc.sh start --import-realm &
                     pid=$$!
                     wait "$$pid"
                     echo "Keycloak stopped, retrying in 5s. Run 'ddev create_passbolt_db' if the keycloak database is missing."

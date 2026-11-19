@@ -17,19 +17,21 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'passbolt')\gexec
 SELECT 'CREATE DATABASE test_passbolt OWNER db'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'test_passbolt')\gexec
 
-SELECT 'CREATE DATABASE keycloak OWNER db'
+SELECT 'CREATE ROLE keycloak LOGIN PASSWORD ''keycloak'''
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'keycloak')\gexec
+
+SELECT 'CREATE DATABASE keycloak OWNER keycloak'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'keycloak')\gexec
 
 GRANT ALL PRIVILEGES ON DATABASE passbolt TO db;
 GRANT ALL PRIVILEGES ON DATABASE test_passbolt TO db;
-GRANT ALL PRIVILEGES ON DATABASE keycloak TO db;
 SQL
 elif [[ "${DDEV_DATABASE}" == "mariadb"* ]] && command -v mariadb >/dev/null 2>&1; then
     mariadb -e "CREATE DATABASE IF NOT EXISTS passbolt; GRANT ALL PRIVILEGES ON passbolt.* TO 'db'@'%'; FLUSH PRIVILEGES;"
     mariadb -e "CREATE DATABASE IF NOT EXISTS test_passbolt; GRANT ALL PRIVILEGES ON test_passbolt.* TO 'db'@'%'; FLUSH PRIVILEGES;"
-    mariadb -e "CREATE DATABASE IF NOT EXISTS keycloak CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON keycloak.* TO 'db'@'%'; FLUSH PRIVILEGES;"
+    mariadb -e "CREATE DATABASE IF NOT EXISTS keycloak CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER IF NOT EXISTS 'keycloak'@'%' IDENTIFIED BY 'keycloak'; GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'%'; FLUSH PRIVILEGES;"
 else
     mysql -e "CREATE DATABASE IF NOT EXISTS passbolt; GRANT ALL PRIVILEGES ON passbolt.* TO 'db'@'%'; FLUSH PRIVILEGES;"
     mysql -e "CREATE DATABASE IF NOT EXISTS test_passbolt; GRANT ALL PRIVILEGES ON test_passbolt.* TO 'db'@'%'; FLUSH PRIVILEGES;"
-    mysql -e "CREATE DATABASE IF NOT EXISTS keycloak CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON keycloak.* TO 'db'@'%'; FLUSH PRIVILEGES;"
+    mysql -e "CREATE DATABASE IF NOT EXISTS keycloak CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER IF NOT EXISTS 'keycloak'@'%' IDENTIFIED BY 'keycloak'; GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'%'; FLUSH PRIVILEGES;"
 fi
