@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+## Description: DEV ONLY. Create the keycloak database and user, then start the local Keycloak (safe to re-run, e.g. after ddev stop). The passbolt SSO settings come with the test data
+## Usage: init_keycloak
+## Example: "ddev init_keycloak"
+## DBTypes: mysql,mariadb,postgres
+## ExecRaw: true
+
+set -eo pipefail
+
+ddev create_passbolt_db
+ddev start --profiles=keycloak
