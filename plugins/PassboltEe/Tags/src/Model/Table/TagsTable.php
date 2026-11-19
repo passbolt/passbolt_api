@@ -47,6 +47,7 @@ use Passbolt\Metadata\Model\Rule\MetadataKeyIdExistsInRule;
 use Passbolt\Metadata\Model\Rule\MetadataKeyIdNotExpiredRule;
 use Passbolt\Tags\Model\Dto\MetadataTagDto;
 use Passbolt\Tags\Model\Entity\Tag;
+use Passbolt\Tags\Model\Rule\IsSharedTagMetadataKeyTypeSharedRule;
 use Passbolt\Tags\Service\Metadata\MetadataTagsRenderService;
 
 /**
@@ -205,6 +206,11 @@ class TagsTable extends Table
         $rules->addUpdate(new IsV4ToV5UpgradeAllowedRule(), 'v4_to_v5_upgrade_allowed', [
             'errorField' => 'metadata',
             'message' => __('The settings selected by your administrator prevent from upgrading v4 to v5.'),
+        ]);
+
+        $rules->add(new IsSharedTagMetadataKeyTypeSharedRule(), 'isSharedTagMetadataKeyTypeShared', [
+            'errorField' => 'metadata_key_type',
+            'message' => __('Shared tags must use a shared metadata key.'),
         ]);
 
         return $rules;
