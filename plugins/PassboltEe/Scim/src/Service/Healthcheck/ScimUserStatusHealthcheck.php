@@ -21,6 +21,7 @@ use App\Model\Entity\User;
 use App\Service\Healthcheck\HealthcheckCliInterface;
 use App\Service\Healthcheck\HealthcheckServiceCollector;
 use App\Service\Healthcheck\HealthcheckServiceInterface;
+use App\Service\Healthcheck\SkipHealthcheckInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\Validation\Validation;
 use Passbolt\Ee\Service\Healthcheck\EeHealthcheckServiceCollector;
@@ -28,15 +29,20 @@ use Passbolt\Scim\Service\ScimGetSettingsService;
 use Throwable;
 
 /**
- * Error when the SCIM user is deleted (SCIM stops working),
+ * Error when the SCIM user is not defined, not active or deleted (SCIM stops working),
  * warning when it is not an administrator anymore or is suspended (SCIM still works).
- * The level is set by check(), healthcheck consumers only read it after running the check.
+ * Skipped when the SCIM settings are not found or cannot be decrypted.
  */
-class ScimUserHealthcheck implements HealthcheckServiceInterface, HealthcheckCliInterface
+class ScimUserStatusHealthcheck implements
+    HealthcheckServiceInterface,
+    HealthcheckCliInterface,
+    SkipHealthcheckInterface
 {
     use LocatorAwareTrait;
 
-    private bool $status = true;
+    private bool $status = false;
+
+    private bool $isSkipped = false;
 
     private string $level = HealthcheckServiceCollector::LEVEL_ERROR;
 
@@ -47,44 +53,60 @@ class ScimUserHealthcheck implements HealthcheckServiceInterface, HealthcheckCli
      */
     public function check(): HealthcheckServiceInterface
     {
-        $this->status = true;
-        $this->level = HealthcheckServiceCollector::LEVEL_ERROR;
-
         try {
             $settings = (new ScimGetSettingsService())->getSettingsDecryptedValue();
         } catch (Throwable $e) {
+            $this->markAsSkipped();
+
             return $this;
         }
 
         if (empty($settings)) {
+            $this->markAsSkipped();
+
             return $this;
         }
 
         $scimUser = $this->getScimUser($settings['scim_user_id'] ?? null);
-        if ($scimUser === null || $scimUser->isDeleted()) {
-            $this->status = false;
+        if (is_null($scimUser)) {
+            $this->failureMessage = __('The SCIM user is not defined, SCIM provisioning no longer works.');
+
+            return $this;
+        } elseif (!$scimUser->isActive()) {
+            $this->failureMessage = __('The SCIM user is not active, SCIM provisioning no longer works.');
+
+            return $this;
+        } elseif ($scimUser->isDeleted()) {
             $this->failureMessage = __('The SCIM user is deleted, SCIM provisioning no longer works.');
 
             return $this;
         }
 
-        if ($scimUser->role->name !== Role::ADMIN || $scimUser->isDisabled()) {
-            $this->status = false;
-            $this->level = HealthcheckServiceCollector::LEVEL_WARNING;
-            $this->failureMessage = __('The SCIM user is not an administrator anymore or is suspended.');
+        $this->level = HealthcheckServiceCollector::LEVEL_WARNING;
+
+        if ($scimUser->role->name !== Role::ADMIN) {
+            $this->failureMessage = __('The SCIM user is not an administrator.');
+
+            return $this;
+        } elseif ($scimUser->isDisabled()) {
+            $this->failureMessage = __('The SCIM user is suspended.');
+
+            return $this;
         }
+
+        $this->status = true;
 
         return $this;
     }
 
     /**
-     * @param mixed $scimUserId SCIM user id stored in the settings.
+     * @param string|null $scimUserId SCIM user id stored in the settings.
      * @return \App\Model\Entity\User|null
      */
-    private function getScimUser(mixed $scimUserId): ?User
+    private function getScimUser(?string $scimUserId): ?User
     {
         // Avoid querying an invalid uuid, it throws on Postgres
-        if (!is_string($scimUserId) || !Validation::uuid($scimUserId)) {
+        if (is_null($scimUserId) || !Validation::uuid($scimUserId)) {
             return null;
         }
 
@@ -96,6 +118,22 @@ class ScimUserHealthcheck implements HealthcheckServiceInterface, HealthcheckCli
             ->first();
 
         return $user;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function markAsSkipped(): void
+    {
+        $this->isSkipped = true;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function isSkipped(): bool
+    {
+        return $this->isSkipped;
     }
 
     /**
@@ -127,7 +165,7 @@ class ScimUserHealthcheck implements HealthcheckServiceInterface, HealthcheckCli
      */
     public function getSuccessMessage(): string
     {
-        return __('The SCIM user is an administrator, not deleted and not suspended.');
+        return __('The SCIM user is an active administrator, not deleted and not suspended.');
     }
 
     /**
@@ -167,6 +205,6 @@ class ScimUserHealthcheck implements HealthcheckServiceInterface, HealthcheckCli
      */
     public function getKey(): string
     {
-        return 'scim-user';
+        return 'scim-user-status';
     }
 }
