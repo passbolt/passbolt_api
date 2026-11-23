@@ -22,7 +22,7 @@ use Cake\Core\Configure;
     <?= $this->Html->charset() ?>
     <title><?= Configure::read('passbolt.meta.title'); ?> | <?= $this->fetch('title') ?></title>
     <?= $this->element('Header/meta') ?>
-    <?= $this->Html->css('themes/default/api_reports.min.css?v=' . Configure::read('passbolt.version')); ?>
+    <?= $this->Html->css('themes/default/api_main.min.css?v=' . Configure::read('passbolt.version')); ?>
 </head>
 <body spellcheck="false" class="report report-html">
     <div id="container" class="report report-html <?php echo $this->fetch('page_classes') ?>">
