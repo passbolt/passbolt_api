@@ -20,14 +20,14 @@ services:
             KC_DB_PASSWORD: keycloak
             KC_BOOTSTRAP_ADMIN_USERNAME: admin
             KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-            KC_HOSTNAME: https://${DDEV_SITENAME}.${DDEV_TLD}:8443
+            KC_HOSTNAME: https://${DDEV_SITENAME}.${DDEV_TLD}:9104
             KC_PROXY_HEADERS: xforwarded
             KC_HTTP_ENABLED: "true"
             KC_CACHE: local
             # Used by the realm import placeholders (redirect URI and web origin)
             PASSBOLT_URL: https://${DDEV_SITENAME}.${DDEV_TLD}
             VIRTUAL_HOST: $DDEV_HOSTNAME
-            HTTPS_EXPOSE: 8443:8080
+            HTTPS_EXPOSE: 9104:8080
         entrypoint: ["/bin/bash", "-c"]
         command:
             - |
