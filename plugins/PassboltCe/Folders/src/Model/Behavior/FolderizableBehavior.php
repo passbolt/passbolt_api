@@ -19,12 +19,9 @@ namespace Passbolt\Folders\Model\Behavior;
 
 use App\Model\Event\TableFindIndexBefore;
 use App\Utility\Application\FeaturePluginAwareTrait;
-use Cake\Collection\CollectionInterface;
-use Cake\Core\Configure;
 use Cake\Core\InstanceConfigTrait;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Datasource\EntityInterface;
-use Cake\Datasource\ResultSetInterface;
 use Cake\Event\Event;
 use Cake\ORM\Behavior;
 use Cake\ORM\Query\SelectQuery;
@@ -148,19 +145,14 @@ class FolderizableBehavior extends Behavior
             ->whereNotNull('FoldersRelations.folder_parent_id')
             ->limit(1);
 
-        // Count the number of folder relations for each entry (resource or folder, depending on the table being queried)
-        // If the entry has only one folder relation, it is then known as personal. The personal property is set to 1.
-        // If it has more than one folder relation, it is not personal, the property is set to 0
-        // Else, the property is NULL
-        $countSubQuery = $this->foldersRelationsTable->selectQuery();
+        $firstRelationSubQuery = $this->foldersRelationsTable->selectQuery()
+            ->select(['existing' => 1])
+            ->where(['FoldersRelations.foreign_id' => $foreignId])
+            ->limit(1);
+        $secondRelationSubQuery = (clone $firstRelationSubQuery)->offset(1);
         $personal = $query->expr()->case()
-            ->when($query->expr()->eq('COUNT(*)', 1, 'integer'))
-            ->then($query->expr('TRUE'), 'boolean')
-            ->when($query->expr()->gt('COUNT(*)', 1, 'integer'))
-            ->then($query->expr('FALSE'), 'boolean');
-        $countSubQuery->select([
-            self::PERSONAL_PROPERTY => $personal,
-        ])->where(['FoldersRelations.foreign_id' => $foreignId]);
+            ->when($query->expr()->isNotNull($firstRelationSubQuery))
+            ->then($query->expr()->isNull($secondRelationSubQuery), 'boolean');
         $selectTypeMap = $query->getSelectTypeMap();
         $selectTypeMap->addDefaults([
             self::PERSONAL_PROPERTY => 'boolean',
@@ -169,37 +161,8 @@ class FolderizableBehavior extends Behavior
 
         return $query->selectAlso([
             self::FOLDER_PARENT_ID_PROPERTY => $folderParentIdSubQuery,
-            self::PERSONAL_PROPERTY => $countSubQuery,
+            self::PERSONAL_PROPERTY => $personal,
         ]);
-    }
-
-    /**
-     * @param array $entity entity on which the personal property should be unset if null
-     * @return array
-     * @deprecated in v4.10 remove this method once the null value is allowed for the field personal. As of now, this is not supported by the browser extension.
-     */
-    public static function unsetPersonalPropertyIfNull(array $entity): array
-    {
-        if (!Configure::read('passbolt.plugins.folders.enabled')) {
-            return $entity;
-        }
-        if (array_key_exists(self::PERSONAL_PROPERTY, $entity) && is_null($entity[self::PERSONAL_PROPERTY])) {
-            unset($entity[self::PERSONAL_PROPERTY]);
-        }
-
-        return $entity;
-    }
-
-    /**
-     * @param \Cake\Datasource\ResultSetInterface $entities Entities on which the personal property should be unset if null
-     * @return \Cake\Collection\CollectionInterface
-     * @deprecated in v4.10 remove this method once the null value is allowed for the field personal. As of now, this is not supported by the browser extension.
-     */
-    public static function unsetPersonalPropertyIfNullOnResultSet(ResultSetInterface $entities): CollectionInterface
-    {
-        return $entities->map(function ($row) {
-            return self::unsetPersonalPropertyIfNull($row);
-        });
     }
 
     /**

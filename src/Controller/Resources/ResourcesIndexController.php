@@ -25,7 +25,6 @@ use Cake\Core\Configure;
 use Cake\Http\Exception\InternalErrorException;
 use Cake\Utility\Hash;
 use Exception;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Metadata\Service\MetadataResourcesRenderService;
 
 /**
@@ -95,9 +94,8 @@ class ResourcesIndexController extends AppController
         // Performance improvement: map query result datetime properties to string.
         ISOFormatDateTimeType::mapDatetimeTypesToMe();
         $resources = $this->Resources->findIndex($this->User->id(), $options)->enableHydration(false);
+        /** @var \Cake\Datasource\ResultSetInterface $resources */
         $resources = $this->paginate($resources)->items();
-        /** @psalm-suppress InvalidArgument **/
-        $resources = FolderizableBehavior::unsetPersonalPropertyIfNullOnResultSet($resources);
         ISOFormatDateTimeType::remapDatetimeTypesToDefault();
         $this->_logSecretAccesses($resources, $options);
         $resources = (new MetadataResourcesRenderService())->renderResources($resources->toArray());

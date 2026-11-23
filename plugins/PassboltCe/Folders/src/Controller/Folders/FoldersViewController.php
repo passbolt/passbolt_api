@@ -21,7 +21,6 @@ use App\Controller\AppController;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Validation\Validation;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Metadata\Model\Dto\MetadataFolderDto;
 use Passbolt\Metadata\Service\Folders\MetadataFoldersRenderService;
 
@@ -72,7 +71,7 @@ class FoldersViewController extends AppController
             throw new NotFoundException('The folder does not exist.');
         }
 
-        $folder = FolderizableBehavior::unsetPersonalPropertyIfNull($folder->toArray());
+        $folder = $folder->toArray();
         $folderDto = MetadataFolderDto::createFromArray($folder);
         $folder = (new MetadataFoldersRenderService())->renderFolder($folder, $folderDto->isV5());
 
