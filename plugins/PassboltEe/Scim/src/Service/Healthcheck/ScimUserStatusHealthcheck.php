@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Passbolt\Scim\Service\Healthcheck;
 
-use App\Model\Entity\Role;
 use App\Model\Entity\User;
 use App\Service\Healthcheck\HealthcheckCliInterface;
 use App\Service\Healthcheck\HealthcheckServiceCollector;
@@ -55,7 +54,7 @@ class ScimUserStatusHealthcheck implements
     {
         try {
             $settings = (new ScimGetSettingsService())->getSettingsDecryptedValue();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $this->markAsSkipped();
 
             return $this;
@@ -72,11 +71,15 @@ class ScimUserStatusHealthcheck implements
             $this->failureMessage = __('The SCIM user is not defined, SCIM provisioning no longer works.');
 
             return $this;
-        } elseif (!$scimUser->isActive()) {
+        }
+
+        if (!$scimUser->isActive()) {
             $this->failureMessage = __('The SCIM user is not active, SCIM provisioning no longer works.');
 
             return $this;
-        } elseif ($scimUser->isDeleted()) {
+        }
+
+        if ($scimUser->isDeleted()) {
             $this->failureMessage = __('The SCIM user is deleted, SCIM provisioning no longer works.');
 
             return $this;
@@ -84,11 +87,13 @@ class ScimUserStatusHealthcheck implements
 
         $this->level = HealthcheckServiceCollector::LEVEL_WARNING;
 
-        if ($scimUser->role->name !== Role::ADMIN) {
+        if (!$scimUser->role->isAdmin()) {
             $this->failureMessage = __('The SCIM user is not an administrator.');
 
             return $this;
-        } elseif ($scimUser->isDisabled()) {
+        }
+
+        if ($scimUser->isDisabled()) {
             $this->failureMessage = __('The SCIM user is suspended.');
 
             return $this;
