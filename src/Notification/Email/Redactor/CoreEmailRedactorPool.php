@@ -75,9 +75,7 @@ class CoreEmailRedactorPool extends AbstractSubscribedEmailRedactorPool
         $redactors[] = new UserRoleUpdatedEmailRedactor();
         $redactors[] = new RoleCreatedAdminEmailRedactor();
         $redactors[] = new RoleUpdatedAdminEmailRedactor();
-        if (Configure::read('passbolt.plugins.log.enabled')) {
-            $redactors[] = new AdminUserSetupCompleteEmailRedactor();
-        }
+        $redactors[] = new AdminUserSetupCompleteEmailRedactor();
         if (Configure::read(UserAdminRoleRevokedEmailRedactor::CONFIG_KEY_EMAIL_ENABLED)) {
             $redactors[] = new UserAdminRoleRevokedEmailRedactor();
         }

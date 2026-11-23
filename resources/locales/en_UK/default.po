@@ -7463,10 +7463,19 @@ msgstr ""
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr ""
 
-msgid "This user was invited by you {0}."
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr ""
+
+msgid "This user was invited by SCIM provisioning."
+msgstr ""
+
+msgid "This user was invited from the command line."
 msgstr ""
 
 msgid "This user signed up themselves, since the public registration is enabled."
+msgstr ""
+
+msgid "This user was invited by you {0}."
 msgstr ""
 
 msgid "This user was invited by {0} {1}."

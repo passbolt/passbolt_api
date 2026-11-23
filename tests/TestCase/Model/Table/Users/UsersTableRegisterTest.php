@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Test\TestCase\Model\Table\Users;
 
 use App\Error\Exception\ValidationException;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\AuthenticationToken;
 use App\Model\Entity\User;
 use App\Model\Table\UsersTable;
@@ -29,6 +30,7 @@ use Cake\Core\Configure;
 use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 use CakephpTestSuiteLight\Fixture\TruncateDirtyTables;
+use InvalidArgumentException;
 
 /**
  * @group emailValidation
@@ -65,7 +67,7 @@ class UsersTableRegisterTest extends TestCase
             'ab',
         ];
         foreach ($validUsernames as $username) {
-            $this->Users->register(compact('username', 'profile'));
+            $this->Users->register(compact('username', 'profile'), RegistrationOriginDto::SOURCE_SELF_REGISTRATION);
         }
         $this->assertSame(count($validUsernames), UserFactory::count());
     }
@@ -84,7 +86,7 @@ class UsersTableRegisterTest extends TestCase
         $username = 'b@test.test';
         $this->expectException(ValidationException::class);
         $this->expectExceptionMessage('Could not validate user data.');
-        $this->Users->register(compact('username', 'profile'));
+        $this->Users->register(compact('username', 'profile'), RegistrationOriginDto::SOURCE_SELF_REGISTRATION);
     }
 
     /**
@@ -103,7 +105,7 @@ class UsersTableRegisterTest extends TestCase
 
         $this->expectException(ValidationException::class);
         $this->expectExceptionMessage('Could not validate user data.');
-        $this->Users->register(compact('username', 'profile'));
+        $this->Users->register(compact('username', 'profile'), RegistrationOriginDto::SOURCE_SELF_REGISTRATION);
     }
 
     /**
@@ -124,7 +126,7 @@ class UsersTableRegisterTest extends TestCase
             'last_name' => '苹',
         ];
 
-        $registeredUser = $this->Users->register(compact('username', 'profile'));
+        $registeredUser = $this->Users->register(compact('username', 'profile'), RegistrationOriginDto::SOURCE_SELF_REGISTRATION);
         $this->assertInstanceOf(User::class, $registeredUser);
         $this->assertSame(2, UserFactory::count());
         $token = AuthenticationTokenFactory::firstOrFail([
@@ -132,5 +134,22 @@ class UsersTableRegisterTest extends TestCase
             'type' => AuthenticationToken::TYPE_REGISTER,
         ]);
         $this->assertInstanceOf(AuthenticationToken::class, $token);
+    }
+
+    public function testUsersTableRegister_Error_InvalidRegistrationSource(): void
+    {
+        RoleFactory::make()->user()->persist();
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The registration source is not valid.');
+
+        try {
+            $this->Users->register([
+                'username' => 'ada@passbolt.com',
+                'profile' => ['first_name' => 'Ada', 'last_name' => 'Lovelace'],
+            ], 'not-a-source');
+        } finally {
+            $this->assertSame(0, UserFactory::count());
+        }
     }
 }
