@@ -52,16 +52,20 @@ class SecretRevisionsResourceGetService
             throw new NotFoundException(__('The resource does not exist.'));
         }
 
+        $secretsConditions = [
+            'Secrets.user_id' => $userId,
+            'Secrets.resource_id' => $resourceId,
+        ];
         $secretRevisionsBaseQuery = $this->Resources->SecretRevisions
             ->find()
-            ->innerJoinWith('Secrets', function (SelectQuery $q) use ($userId) {
-                return $q->where(['Secrets.user_id' => $userId]);
+            ->innerJoinWith('Secrets', function (SelectQuery $q) use ($secretsConditions) {
+                return $q->where($secretsConditions);
             })
             ->where(['SecretRevisions.resource_id' => $resourceId]);
 
         if ($options['contain']['secret'] ?? false) {
-            $secretRevisionsBaseQuery->contain('Secrets', function (SelectQuery $q) use ($userId) {
-                return $q->where(['Secrets.user_id' => $userId]);
+            $secretRevisionsBaseQuery->contain('Secrets', function (SelectQuery $q) use ($secretsConditions) {
+                return $q->where($secretsConditions);
             });
         }
         if ($options['contain']['creator'] ?? false) {

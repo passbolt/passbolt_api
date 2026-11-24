@@ -147,6 +147,37 @@ class SecretRevisionsResourceGetServiceTest extends AppTestCase
         $this->assertSame($pastSecret->id, $pastRevision->secrets[0]->id);
     }
 
+    public function testSecretRevisionsResourceGetService_Success_Contain_Secret_Of_Requested_Resource_Only(): void
+    {
+        $uac = UserFactory::make()->user()->persistedUAC();
+        $user = UserFactory::get($uac->getId());
+        /** @var \App\Model\Entity\Resource $resource */
+        $resource = ResourceFactory::make()
+            ->withPermissionsFor([$user])
+            ->withSecretRevisions(SecretRevisionFactory::make())
+            ->persist();
+        $secretRevision = $resource->secret_revisions[0];
+        /** @var \App\Model\Entity\Secret $secret */
+        $secret = SecretFactory::make()
+            ->with('Resources', $resource)
+            ->with('Users', $user)
+            ->with('SecretRevisions', $secretRevision)
+            ->persist();
+        SecretFactory::make()
+            ->with('Resources', ResourceFactory::make()->withPermissionsFor([$user]))
+            ->with('Users', $user)
+            ->with('SecretRevisions', $secretRevision)
+            ->persist();
+
+        $result = $this->service->get($uac, $resource->id, ['contain' => ['secret' => true]]);
+
+        $this->assertCount(1, $result);
+        /** @var \Passbolt\SecretRevisions\Model\Entity\SecretRevision $activeRevision */
+        $activeRevision = $result[0];
+        $this->assertCount(1, $activeRevision->secrets);
+        $this->assertSame($secret->id, $activeRevision->secrets[0]->id);
+    }
+
     public function testSecretRevisionsResourceGetService_Success_Contain_Creator(): void
     {
         $uac = UserFactory::make()->user()->persistedUAC();
