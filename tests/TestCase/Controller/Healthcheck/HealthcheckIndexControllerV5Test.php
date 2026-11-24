@@ -150,6 +150,7 @@ class HealthcheckIndexControllerV5Test extends TestCase
         'scim-plugin-enabled',
         'scim-secret-token-expiry',
         'scim-secret-token-expiry-warning',
+        'scim-user-status',
         'passbolt-config-writable-web-installer',
         'public-key-writable-web-installer',
         'private-key-writable-web-installer',
