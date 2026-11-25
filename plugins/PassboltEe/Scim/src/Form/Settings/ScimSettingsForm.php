@@ -53,7 +53,21 @@ class ScimSettingsForm extends Form
             ->add('secret_token', 'correctFormat', new ScimTokenFormatRule());
 
         $validator
-            ->uuid('scim_user_id', __('The identifier of the default user should be a valid UUID.'))
+            ->uuid('scim_user_id', __('The identifier of the default user should be a valid UUID.'));
+
+        return $validator;
+    }
+
+    /**
+     * Ensure the SCIM user is active and not disabled, on create and update only:
+     * reading settings with a broken SCIM user must work so that it can be replaced.
+     *
+     * @param \Cake\Validation\Validator $validator validator
+     * @return \Cake\Validation\Validator
+     */
+    protected function validationScimUser(Validator $validator): Validator
+    {
+        $validator
             ->add('scim_user_id', 'activeAndEnabled', [
                 'rule' => function (string $userId) {
                     if (!Validation::uuid($userId)) {
@@ -87,6 +101,7 @@ class ScimSettingsForm extends Form
     public function validationUpdate(Validator $validator): Validator
     {
         $validator = $this->validationDefault($validator);
+        $validator = $this->validationScimUser($validator);
 
         $validator->allowEmptyString('secret_token');
         $validator
@@ -109,6 +124,7 @@ class ScimSettingsForm extends Form
     public function validationExtended(Validator $validator): Validator
     {
         $validator = $this->validationDefault($validator);
+        $validator = $this->validationScimUser($validator);
 
         $validator->notEmptyString('secret_token', __('The secret token should not be empty.'));
 
