@@ -25,14 +25,15 @@ use Passbolt\AuditLog\Utility\BaseActionLogsFinder;
 
 abstract class BaseLogsController extends AppController
 {
+    public const DEFAULT_PAGINATION_LIMIT = 5;
+    public const MAX_PAGINATION_LIMIT = 20;
+
     /**
      * Paginator options
      *
      * @var array<string, mixed>
      */
     public array $paginate = [
-        'limit' => 5,
-        'maxLimit' => 20,
         'sortableFields' => [
             'ActionLogs.created',
         ],
@@ -59,6 +60,8 @@ abstract class BaseLogsController extends AppController
         parent::initialize();
         $this->loadComponent('ApiPagination', [
             'model' => 'ActionLogs',
+            'limit' => self::DEFAULT_PAGINATION_LIMIT,
+            'maxLimit' => self::MAX_PAGINATION_LIMIT,
         ]);
     }
 
