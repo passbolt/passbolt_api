@@ -63,8 +63,6 @@ class HttpProxyMiddleware implements MiddlewareInterface
             return;
         }
 
-        $request->trustProxy = true;
-
         $trustedProxies = $this->getTrustedProxies();
         if (!empty($trustedProxies)) {
             $request->setTrustedProxies($trustedProxies);
@@ -87,7 +85,7 @@ class HttpProxyMiddleware implements MiddlewareInterface
     /**
      * @return array
      */
-    private function getTrustedProxies(): array
+    public function getTrustedProxies(): array
     {
         $trustedProxiesConfig = Configure::read(self::PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES_CONFIG_NAME);
 
@@ -101,12 +99,16 @@ class HttpProxyMiddleware implements MiddlewareInterface
             $proxies = $trustedProxiesConfig;
         }
 
+        if (!is_array($proxies) || empty($proxies)) {
+            return [];
+        }
+
         $result = [];
         foreach ($proxies as $proxy) {
-            $proxy = trim($proxy);
-            if (Validation::ip($proxy)) {
-                $result[] = $proxy;
+            if (!is_string($proxy) || !Validation::ip($proxy)) {
+                continue;
             }
+            $result[] = trim($proxy);
         }
 
         return $result;

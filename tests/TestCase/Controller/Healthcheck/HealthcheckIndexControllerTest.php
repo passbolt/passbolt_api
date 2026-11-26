@@ -145,6 +145,7 @@ class HealthcheckIndexControllerTest extends AppIntegrationTestCase
                 'latestVersion' => null, // value mismatch - false
                 'schema' => true,
                 'robotsIndexDisabled' => true,
+                'trustedProxiesDefined' => true,
                 'sslForce' => false,
                 'sslFullBaseUrl' => ($https !== false),
                 'configPath' => CONFIG . 'passbolt.php',
