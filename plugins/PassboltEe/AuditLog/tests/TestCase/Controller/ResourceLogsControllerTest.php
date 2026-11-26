@@ -19,6 +19,8 @@ namespace Passbolt\AuditLog\Test\TestCase\Controller;
 
 use App\Test\Factory\ResourceFactory;
 use App\Test\Factory\UserFactory;
+use Passbolt\Log\Test\Factory\ActionLogFactory;
+use Passbolt\Log\Test\Factory\EntitiesHistoryFactory;
 use Passbolt\Log\Test\Lib\LogIntegrationTestCase;
 
 /**
@@ -45,5 +47,33 @@ class ResourceLogsControllerTest extends LogIntegrationTestCase
         $this->logInAs($user);
         $this->getJson("/actionlog/resource/{$resource->id}.json?api-version=v2");
         $this->assertError(404, 'The resource does not exist.');
+    }
+
+    public function testResourceLogsController_Success_PaginatedLogsWithSameCreatedDateFillEveryPage()
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        /** @var \App\Model\Entity\Resource $resource */
+        $resource = ResourceFactory::make()->withCreatorAndPermission($user)->persist();
+        $actionLog = ActionLogFactory::make(['created' => '2026-01-01 10:00:00'])
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        EntitiesHistoryFactory::make(24)
+            ->resources()
+            ->create()
+            ->with('Resources', $resource)
+            ->with('ActionLogs', $actionLog)
+            ->persist();
+
+        $this->logInAs($user);
+        $itemsPerPage = [];
+        for ($page = 1; $page <= 5; $page++) {
+            $this->getJson('/actionlog/resource/' . $resource->id . '.json?limit=5&page=' . $page);
+            $this->assertResponseOk();
+            $itemsPerPage[$page] = count($this->getResponseBodyAsArray());
+        }
+
+        $this->assertSame([1 => 5, 2 => 5, 3 => 5, 4 => 5, 5 => 4], $itemsPerPage);
     }
 }

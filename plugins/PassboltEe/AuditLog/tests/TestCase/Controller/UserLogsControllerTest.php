@@ -103,4 +103,30 @@ class UserLogsControllerTest extends LogIntegrationTestCase
             $this->assertNotNull($actionLog['creator']);
         }
     }
+
+    public function testUserLogsController_Success_PaginatedLogsWithSameCreatedDateFillEveryPage()
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        $actionLog = ActionLogFactory::make(['created' => '2026-01-01 10:00:00'])
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        EntitiesHistoryFactory::make(24)
+            ->users()
+            ->create()
+            ->with('ActionLogs', $actionLog)
+            ->with('Users', $user)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $itemsPerPage = [];
+        for ($page = 1; $page <= 5; $page++) {
+            $this->getJson('/actionlog/user/' . $user->id . '.json?limit=5&page=' . $page);
+            $this->assertResponseOk();
+            $itemsPerPage[$page] = count($this->getResponseBodyAsArray());
+        }
+
+        $this->assertSame([1 => 5, 2 => 5, 3 => 5, 4 => 5, 5 => 4], $itemsPerPage);
+    }
 }
