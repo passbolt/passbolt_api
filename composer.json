@@ -67,7 +67,7 @@
         "ext-ldap": "*",
         "ext-iconv": "*",
         "composer/composer": "^2.10.1",
-        "cakephp/cakephp": "^5.4.1",
+        "cakephp/cakephp": "^5.4.5",
         "cakephp/migrations": "^4.9.6",
         "cakephp/plugin-installer": "^2.0",
         "mobiledetect/mobiledetectlib": "^4.11.0",

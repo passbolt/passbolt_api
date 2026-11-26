@@ -29,6 +29,7 @@ use App\Service\Healthcheck\Application\SelfRegistrationPublicRemovedApplication
 use App\Service\Healthcheck\Application\SessionProviderApplicationHealthcheck;
 use App\Service\Healthcheck\Application\SslForceApplicationHealthcheck;
 use App\Service\Healthcheck\Application\SslFullBaseUrlApplicationHealthcheck;
+use App\Service\Healthcheck\Application\TrustedProxiesDefinedApplicationHealthcheck;
 use App\Service\Healthcheck\ConfigFiles\AppConfigFileHealthcheck;
 use App\Service\Healthcheck\ConfigFiles\PassboltConfigFileHealthcheck;
 use App\Service\Healthcheck\Core\CacheConfigCoreHealthcheck;
@@ -116,6 +117,7 @@ class HealthcheckServiceProvider extends ServiceProvider
         SslFullBaseUrlApplicationHealthcheck::class,
         SeleniumDisabledApplicationHealthcheck::class,
         RobotsIndexDisabledApplicationHealthcheck::class,
+        TrustedProxiesDefinedApplicationHealthcheck::class,
         SelfRegistrationHealthcheckService::class,
         SelfRegistrationPluginEnabledApplicationHealthcheck::class,
         SelfRegistrationProviderApplicationHealthcheck::class,
@@ -208,6 +210,7 @@ class HealthcheckServiceProvider extends ServiceProvider
         $container->add(SslFullBaseUrlApplicationHealthcheck::class);
         $container->add(SeleniumDisabledApplicationHealthcheck::class);
         $container->add(RobotsIndexDisabledApplicationHealthcheck::class);
+        $container->add(TrustedProxiesDefinedApplicationHealthcheck::class);
         $container->addShared(SelfRegistrationHealthcheckService::class);
         $container
             ->add(SelfRegistrationPluginEnabledApplicationHealthcheck::class)
@@ -282,6 +285,7 @@ class HealthcheckServiceProvider extends ServiceProvider
             ->addMethodCall('addService', [SslFullBaseUrlApplicationHealthcheck::class])
             ->addMethodCall('addService', [SeleniumDisabledApplicationHealthcheck::class])
             ->addMethodCall('addService', [RobotsIndexDisabledApplicationHealthcheck::class])
+            ->addMethodCall('addService', [TrustedProxiesDefinedApplicationHealthcheck::class])
             ->addMethodCall('addService', [SelfRegistrationPluginEnabledApplicationHealthcheck::class])
             ->addMethodCall('addService', [SelfRegistrationProviderApplicationHealthcheck::class])
             ->addMethodCall('addService', [SelfRegistrationPublicRemovedApplicationHealthcheck::class])

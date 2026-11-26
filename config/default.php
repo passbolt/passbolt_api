@@ -427,7 +427,9 @@ return [
             // Only set to true if your instance runs behind load balancers/proxies that you control.
             'proxies' => [
                 'active' => filter_var(env('PASSBOLT_SECURITY_PROXIES_ACTIVE', false), FILTER_VALIDATE_BOOLEAN),
-                // If your instance is behind multiple proxies, redefine the list of IP addresses of proxies in your control via passbolt.php or env var
+                // List of IP addresses of proxies in your control, set via passbolt.php or env var
+                // If proxies are active but this list is empty (''), the client IP is REMOTE_ADDR (load balancer's IP)
+                // instead of the IP from the X-Forwarded-For header (user's real IP)
                 // Example via env var: PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES="127.1.1.1, 127.0.0.2"
                 'trustedProxies' => env('PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES', ''),
             ],

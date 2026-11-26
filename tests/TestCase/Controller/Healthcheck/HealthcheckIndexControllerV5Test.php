@@ -114,6 +114,7 @@ class HealthcheckIndexControllerV5Test extends TestCase
         'ssl-full-base-url',
         'selenium-disabled',
         'robots-index-disabled',
+        'trusted-proxies-defined',
         'self-registration-plugin-enabled',
         'self-registration-provider',
         'self-registration-public-removed',
