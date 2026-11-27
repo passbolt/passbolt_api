@@ -16,25 +16,144 @@ declare(strict_types=1);
  */
 namespace App\Service\EmailQueue;
 
-use Cake\ORM\TableRegistry;
+use App\Model\Dto\EmailQueuePurgePreviewDto;
+use App\Model\Dto\EmailQueuePurgeResultDto;
+use Cake\ORM\Locator\LocatorAwareTrait;
+use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\Table;
+use InvalidArgumentException;
 
 class PurgeEmailQueueService
 {
-    /**
-     * Purge the email queue
-     * Remove the emails that were sent or email that will to be sent because of too many
-     * failed attempts.
-     *
-     * @return int the number of deleted emails
-     */
-    public function purge(): int
-    {
-        /** @var \EmailQueue\Model\Table\EmailQueueTable $EmailQueueTable */
-        $EmailQueueTable = TableRegistry::getTableLocator()->get('EmailQueue.EmailQueue');
+    use LocatorAwareTrait;
 
-        return $EmailQueueTable->deleteAll(['OR' => [
-            'sent' => true,
-            'send_tries >=' => 3,
-        ]]);
+    public const MAX_SEND_TRIES = 3;
+    public const MAX_CHUNK_SIZE = 1000;
+
+    /**
+     * @param int $maxRows maximum number of emails deleted by this run
+     * @param int $chunkSize maximum number of emails deleted per statement
+     * @return \App\Model\Dto\EmailQueuePurgeResultDto
+     * @throws \InvalidArgumentException if $maxRows is lower than 1 or $chunkSize is not between 1 and MAX_CHUNK_SIZE
+     */
+    public function purge(int $maxRows, int $chunkSize): EmailQueuePurgeResultDto
+    {
+        $this->assertMaxRows($maxRows);
+        $this->assertChunkSize($chunkSize);
+
+        $emailQueueTable = $this->fetchTable('EmailQueue.EmailQueue');
+
+        $deletedCount = 0;
+        $lastId = 0;
+        while ($deletedCount < $maxRows) {
+            $idsToPurge = $this->findPurgeableAfter($emailQueueTable, $lastId)
+                ->limit(min($chunkSize, $maxRows - $deletedCount))
+                ->all()
+                ->extract('id')
+                ->toList();
+            if (empty($idsToPurge)) {
+                break;
+            }
+
+            $deletedCount += $emailQueueTable->deleteAll(['id IN' => $idsToPurge]);
+            $lastId = (int)end($idsToPurge);
+        }
+
+        $hasRemaining = $deletedCount >= $maxRows
+            && !$this->findPurgeableAfter($emailQueueTable, $lastId)->limit(1)->all()->isEmpty();
+
+        return new EmailQueuePurgeResultDto($deletedCount, $hasRemaining);
+    }
+
+    /**
+     * Report what purge() would delete with the same limit, without deleting anything.
+     *
+     * @param int $maxRows maximum number of emails deleted by this run
+     * @return \App\Model\Dto\EmailQueuePurgePreviewDto
+     * @throws \InvalidArgumentException if $maxRows is lower than 1
+     */
+    public function preview(int $maxRows): EmailQueuePurgePreviewDto
+    {
+        $this->assertMaxRows($maxRows);
+
+        [$totalCount, $purgeableCount] = $this->countEmails($this->fetchTable('EmailQueue.EmailQueue'));
+        $deletedCount = min($purgeableCount, $maxRows);
+
+        return new EmailQueuePurgePreviewDto(
+            deletedCount: $deletedCount,
+            remainingCount: $purgeableCount - $deletedCount,
+            notPurgeableCount: $totalCount - $purgeableCount,
+        );
+    }
+
+    /**
+     * @param int $maxRows maximum number of emails deleted by this run
+     * @return void
+     * @throws \InvalidArgumentException if $maxRows is lower than 1
+     */
+    private function assertMaxRows(int $maxRows): void
+    {
+        if ($maxRows < 1) {
+            throw new InvalidArgumentException(__('The maximum number of emails to delete must be greater than zero.'));
+        }
+    }
+
+    /**
+     * @param int $chunkSize maximum number of emails deleted per statement
+     * @return void
+     * @throws \InvalidArgumentException if $chunkSize is not between 1 and MAX_CHUNK_SIZE
+     */
+    private function assertChunkSize(int $chunkSize): void
+    {
+        if ($chunkSize < 1 || $chunkSize > self::MAX_CHUNK_SIZE) {
+            throw new InvalidArgumentException(__('The chunk size must be between 1 and {0}.', self::MAX_CHUNK_SIZE));
+        }
+    }
+
+    /**
+     * @param \Cake\ORM\Table $emailQueueTable email queue table
+     * @return array
+     */
+    private function getPurgeableConditions(Table $emailQueueTable): array
+    {
+        return ['OR' => [
+            $emailQueueTable->aliasField('sent') => true,
+            $emailQueueTable->aliasField('send_tries') . ' >' => self::MAX_SEND_TRIES,
+        ]];
+    }
+
+    /**
+     * @param \Cake\ORM\Table $emailQueueTable email queue table
+     * @param int $lastId id of the last email deleted by the previous chunk
+     * @return \Cake\ORM\Query\SelectQuery
+     */
+    private function findPurgeableAfter(Table $emailQueueTable, int $lastId): SelectQuery
+    {
+        return $emailQueueTable->find()
+            ->select(['id'])
+            ->where($this->getPurgeableConditions($emailQueueTable))
+            ->where([$emailQueueTable->aliasField('id') . ' >' => $lastId])
+            ->orderByAsc($emailQueueTable->aliasField('id'));
+    }
+
+    /**
+     * @param \Cake\ORM\Table $emailQueueTable email queue table
+     * @return array{0: int, 1: int} total number of emails, number of emails eligible for deletion
+     */
+    private function countEmails(Table $emailQueueTable): array
+    {
+        $query = $emailQueueTable->find();
+        $counts = $query
+            ->select([
+                'total_count' => $query->func()->count('*'),
+                'purgeable_count' => $query->func()->count(
+                    $query->expr()->case()
+                        ->when($this->getPurgeableConditions($emailQueueTable))
+                        ->then($query->expr('TRUE'), 'boolean'),
+                ),
+            ])
+            ->firstOrFail();
+
+        return [(int)$counts['total_count'], (int)$counts['purgeable_count']];
     }
 }
