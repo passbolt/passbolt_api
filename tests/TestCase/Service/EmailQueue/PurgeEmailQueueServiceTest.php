@@ -18,50 +18,236 @@ declare(strict_types=1);
 namespace App\Test\TestCase\Service\EmailQueue;
 
 use App\Service\EmailQueue\PurgeEmailQueueService;
-use Cake\ORM\TableRegistry;
-use Cake\TestSuite\TestCase;
+use App\Test\Lib\AppTestCase;
+use InvalidArgumentException;
+use Passbolt\EmailDigest\Test\Factory\EmailQueueFactory;
 
-class PurgeEmailQueueServiceTest extends TestCase
+/**
+ * @covers \App\Service\EmailQueue\PurgeEmailQueueService
+ */
+class PurgeEmailQueueServiceTest extends AppTestCase
 {
-    public function testPurgeEmailQueueService_SuccessEmptyQueue(): void
+    private PurgeEmailQueueService $service;
+
+    public function setUp(): void
     {
-        $this->assertEquals(0, (new PurgeEmailQueueService())->purge());
+        parent::setUp();
+        $this->service = new PurgeEmailQueueService();
     }
 
-    public function testPurgeEmailQueueService_SuccessSent(): void
+    public function tearDown(): void
     {
-        /** @var EmailQueueTable $EmailQueueTable */
-        $EmailQueueTable = TableRegistry::getTableLocator()->get('EmailQueue.EmailQueue');
-        $this->assertTrue($EmailQueueTable->enqueue('test@passbolt.com', ['test email']));
-
-        // Keep unsent
-        $this->assertEquals(0, (new PurgeEmailQueueService())->purge());
-
-        // Delete sent
-        $email = $EmailQueueTable->find()->firstOrFail();
-        $EmailQueueTable->patchEntity($email, ['sent' => 1]);
-        $EmailQueueTable->saveOrFail($email);
-
-        $this->assertEquals(1, (new PurgeEmailQueueService())->purge());
+        unset($this->service);
+        parent::tearDown();
     }
 
-    public function testPurgeEmailQueueService_SuccessSendTries(): void
+    public static function invalidMaxRowsProvider(): array
     {
-        /** @var EmailQueueTable $EmailQueueTable */
-        $EmailQueueTable = TableRegistry::getTableLocator()->get('EmailQueue.EmailQueue');
-        $this->assertTrue($EmailQueueTable->enqueue('test@passbolt.com', ['test email']));
+        return [
+            'zero' => [0],
+            'negative' => [-1],
+        ];
+    }
 
-        // Keep retry < 3
-        $email = $EmailQueueTable->find()->firstOrFail();
-        $EmailQueueTable->patchEntity($email, ['send_tries' => 1]);
-        $EmailQueueTable->saveOrFail($email);
-        $this->assertEquals(0, (new PurgeEmailQueueService())->purge());
+    public static function invalidChunkSizeProvider(): array
+    {
+        return [
+            'zero' => [0],
+            'negative' => [-1],
+            'above maximum' => [PurgeEmailQueueService::MAX_CHUNK_SIZE + 1],
+        ];
+    }
 
-        // Delete retry >= 3
-        $email = $EmailQueueTable->find()->firstOrFail();
-        $EmailQueueTable->patchEntity($email, ['send_tries' => 3]);
-        $EmailQueueTable->saveOrFail($email);
+    public function testPurgeEmailQueueService_Purge_Success_EmptyQueue(): void
+    {
+        $result = $this->service->purge(10, 5);
 
-        $this->assertEquals(1, (new PurgeEmailQueueService())->purge());
+        $this->assertSame(0, $result->deletedCount);
+        $this->assertFalse($result->hasRemaining);
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_DeletesSentAndExhaustedOnly(): void
+    {
+        $sent = EmailQueueFactory::make(['sent' => true])->persist();
+        $exhausted = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES + 1])->persist();
+        $lastTry = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES])->persist();
+        $pending = EmailQueueFactory::make(['send_tries' => 0])->persist();
+
+        $result = $this->service->purge(10, 5);
+
+        $this->assertSame(2, $result->deletedCount);
+        $this->assertFalse($result->hasRemaining);
+        $this->assertSame(0, EmailQueueFactory::find()->where(['id IN' => [$sent->id, $exhausted->id]])->count());
+        $this->assertSame(2, EmailQueueFactory::find()->where(['id IN' => [$lastTry->id, $pending->id]])->count());
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_DeletesOldestFirst(): void
+    {
+        $pending = EmailQueueFactory::make(['send_tries' => 0])->persist();
+        EmailQueueFactory::make(['sent' => true], 2)->persist();
+        $newer = EmailQueueFactory::make(['sent' => true])->persist();
+        $newest = EmailQueueFactory::make(['sent' => true])->persist();
+
+        $result = $this->service->purge(2, 1);
+
+        $this->assertSame(2, $result->deletedCount);
+        $this->assertTrue($result->hasRemaining);
+        $remainingIds = EmailQueueFactory::find()->orderByAsc('id')->all()->extract('id')->toList();
+        $this->assertSame([$pending->id, $newer->id, $newest->id], $remainingIds);
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_SkipsNotPurgeableEmailsBetweenChunks(): void
+    {
+        $first = EmailQueueFactory::make(['sent' => true])->persist();
+        $pending = EmailQueueFactory::make(['send_tries' => 0])->persist();
+        $second = EmailQueueFactory::make(['sent' => true])->persist();
+        $lastTry = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES])->persist();
+        $third = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES + 1])->persist();
+
+        $result = $this->service->purge(10, 1);
+
+        $this->assertSame(3, $result->deletedCount);
+        $this->assertFalse($result->hasRemaining);
+        $this->assertSame(0, EmailQueueFactory::find()->where(['id IN' => [$first->id, $second->id, $third->id]])->count());
+        $remainingIds = EmailQueueFactory::find()->orderByAsc('id')->all()->extract('id')->toList();
+        $this->assertSame([$pending->id, $lastTry->id], $remainingIds);
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_MaxChunkSizeAccepted(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 2)->persist();
+
+        $result = $this->service->purge(10, PurgeEmailQueueService::MAX_CHUNK_SIZE);
+
+        $this->assertSame(2, $result->deletedCount);
+        $this->assertSame(0, EmailQueueFactory::count());
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_LimitReachedWithEmailsRemaining(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 5)->persist();
+        EmailQueueFactory::make(['send_tries' => 0])->persist();
+
+        $result = $this->service->purge(3, 2);
+
+        $this->assertSame(3, $result->deletedCount);
+        $this->assertTrue($result->hasRemaining);
+        $this->assertSame(3, EmailQueueFactory::count());
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_LimitReachedWithNothingRemaining(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 3)->persist();
+        EmailQueueFactory::make(['send_tries' => 0])->persist();
+
+        $result = $this->service->purge(3, 2);
+
+        $this->assertSame(3, $result->deletedCount);
+        $this->assertFalse($result->hasRemaining);
+        $this->assertSame(1, EmailQueueFactory::count());
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_QueueEmptiedBeforeLimit(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 3)->persist();
+
+        $result = $this->service->purge(10, 2);
+
+        $this->assertSame(3, $result->deletedCount);
+        $this->assertFalse($result->hasRemaining);
+        $this->assertSame(0, EmailQueueFactory::count());
+    }
+
+    public function testPurgeEmailQueueService_Purge_Success_ChunkSizeLargerThanLimit(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 4)->persist();
+
+        $result = $this->service->purge(2, 100);
+
+        $this->assertSame(2, $result->deletedCount);
+        $this->assertTrue($result->hasRemaining);
+        $this->assertSame(2, EmailQueueFactory::count());
+    }
+
+    /**
+     * @dataProvider invalidMaxRowsProvider
+     */
+    public function testPurgeEmailQueueService_Purge_Error_InvalidMaxRows(int $maxRows): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The maximum number of emails to delete must be greater than zero.');
+
+        $this->service->purge($maxRows, 10);
+    }
+
+    /**
+     * @dataProvider invalidChunkSizeProvider
+     */
+    public function testPurgeEmailQueueService_Purge_Error_InvalidChunkSize(int $chunkSize): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The chunk size must be between 1 and 1000.');
+
+        $this->service->purge(10, $chunkSize);
+    }
+
+    public function testPurgeEmailQueueService_Preview_Success_EmptyQueue(): void
+    {
+        $result = $this->service->preview(10);
+
+        $this->assertSame(0, $result->deletedCount);
+        $this->assertSame(0, $result->remainingCount);
+        $this->assertSame(0, $result->notPurgeableCount);
+    }
+
+    public function testPurgeEmailQueueService_Preview_Success_ReportsWithoutDeleting(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 3)->persist();
+        EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES + 1])->persist();
+        EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES])->persist();
+        EmailQueueFactory::make(['send_tries' => 0])->persist();
+
+        $result = $this->service->preview(3);
+
+        $this->assertSame(3, $result->deletedCount);
+        $this->assertSame(1, $result->remainingCount);
+        $this->assertSame(2, $result->notPurgeableCount);
+        $this->assertSame(6, EmailQueueFactory::count());
+    }
+
+    public function testPurgeEmailQueueService_Preview_Success_LimitAboveEligibleEmails(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 2)->persist();
+        EmailQueueFactory::make(['send_tries' => 0])->persist();
+
+        $result = $this->service->preview(10);
+
+        $this->assertSame(2, $result->deletedCount);
+        $this->assertSame(0, $result->remainingCount);
+        $this->assertSame(1, $result->notPurgeableCount);
+    }
+
+    public function testPurgeEmailQueueService_Preview_Success_MatchesPurgeWithSameLimit(): void
+    {
+        EmailQueueFactory::make(['sent' => true], 4)->persist();
+        EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES + 1], 3)->persist();
+        EmailQueueFactory::make(['send_tries' => 0], 2)->persist();
+
+        $preview = $this->service->preview(5);
+        $purge = $this->service->purge(5, 2);
+
+        $this->assertSame($preview->deletedCount, $purge->deletedCount);
+        $this->assertSame($preview->remainingCount > 0, $purge->hasRemaining);
+    }
+
+    /**
+     * @dataProvider invalidMaxRowsProvider
+     */
+    public function testPurgeEmailQueueService_Preview_Error_InvalidMaxRows(int $maxRows): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The maximum number of emails to delete must be greater than zero.');
+
+        $this->service->preview($maxRows);
     }
 }

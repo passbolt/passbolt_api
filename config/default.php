@@ -266,6 +266,13 @@ return [
 
         // Which plugins are enabled
         'plugins' => [
+            'emailQueue' => [
+                'purge' => [
+                    'limit' => filter_var(env('PASSBOLT_PLUGINS_EMAIL_QUEUE_PURGE_LIMIT', '100000'), FILTER_VALIDATE_INT),
+                    'chunkSize' => filter_var(env('PASSBOLT_PLUGINS_EMAIL_QUEUE_PURGE_CHUNK_SIZE', '500'), FILTER_VALIDATE_INT),
+                    'dryRun' => filter_var(env('PASSBOLT_PLUGINS_EMAIL_QUEUE_PURGE_DRY_RUN', false), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+                ],
+            ],
             'rbacs' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_RBACS_ENABLED', true), FILTER_VALIDATE_BOOLEAN)
             ],
