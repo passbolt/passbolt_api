@@ -309,6 +309,11 @@ return [
             'totpResourceTypes' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_TOTP_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
             ],
+            'passkeyResourceTypes' => [
+                // false: the passkey resource type is left out of the resource types list and the clients hide
+                // everything related to passkeys; existing passkeys stay in the database.
+                'enabled' => filter_var(env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+            ],
             'mobile' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_MOBILE_ENABLED', true), FILTER_VALIDATE_BOOLEAN)
             ],

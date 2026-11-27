@@ -18,7 +18,9 @@ declare(strict_types=1);
 namespace Passbolt\TotpResourceTypes\Test\TestCase\Service;
 
 use App\Test\Lib\AppTestCase;
+use Cake\Utility\Hash;
 use CakephpFixtureFactories\Scenario\ScenarioAwareTrait;
+use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Test\Scenario\ResourceTypesScenario;
 use Passbolt\TotpResourceTypes\Service\TotpResourceTypesFinderService;
 use Passbolt\TotpResourceTypes\Test\Scenario\TotpResourceTypesScenario;
@@ -42,6 +44,7 @@ class TotpResourceTypesFinderServiceTest extends AppTestCase
     {
         parent::setUp();
 
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
         $this->service = new TotpResourceTypesFinderService();
     }
 
@@ -53,5 +56,20 @@ class TotpResourceTypesFinderServiceTest extends AppTestCase
         $result = $this->service->find();
 
         $this->assertCount(7, $result->toArray());
+    }
+
+    public function testFindExcludesPasskeyWhenPasskeyResourceTypesDisabled()
+    {
+        $this->disableFeaturePlugin('PasskeyResourceTypes');
+        $this->loadFixtureScenario(ResourceTypesScenario::class);
+        $this->loadFixtureScenario(TotpResourceTypesScenario::class);
+
+        $result = $this->service->find()->all()->toArray();
+
+        $this->assertCount(6, $result);
+        $slugs = Hash::extract($result, '{n}.slug');
+        $this->assertNotContains(ResourceType::SLUG_V5_PASSKEY, $slugs);
+        $this->assertContains(ResourceType::SLUG_STANDALONE_TOTP, $slugs);
+        $this->assertContains(ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP, $slugs);
     }
 }

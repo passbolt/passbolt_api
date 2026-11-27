@@ -19,6 +19,7 @@ namespace Passbolt\TotpResourceTypes\Test\TestCase\Service;
 
 use App\Test\Factory\ResourceFactory;
 use App\Test\Lib\AppTestCase;
+use Cake\Utility\Hash;
 use Passbolt\ResourceTypes\Service\ResourceTypesFinderService;
 use Passbolt\ResourceTypes\Test\Factory\ResourceTypeFactory;
 
@@ -86,6 +87,33 @@ class ResourceTypesFinderServiceTest extends AppTestCase
 
         $this->assertCount(1, $resourceTypes);
         $this->assertSame($resourceTypeNotDeletedId, $resourceTypes[0]['id']);
+    }
+
+    public function testResourceTypesFinderService_Find_Passkey_ResourceTypes_Enabled()
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        $passkeyResourceTypeId = ResourceTypeFactory::make()->v5Passkey()->persist()->get('id');
+        $otherResourceTypeId = ResourceTypeFactory::make()->persist()->get('id');
+
+        $resourceTypes = $this->service->find()->all()->toArray();
+
+        $this->assertCount(2, $resourceTypes);
+        $this->assertEqualsCanonicalizing(
+            [$passkeyResourceTypeId, $otherResourceTypeId],
+            Hash::extract($resourceTypes, '{n}.id'),
+        );
+    }
+
+    public function testResourceTypesFinderService_Find_Passkey_ResourceTypes_Disabled()
+    {
+        $this->disableFeaturePlugin('PasskeyResourceTypes');
+        ResourceTypeFactory::make()->v5Passkey()->persist();
+        $otherResourceTypeId = ResourceTypeFactory::make()->persist()->get('id');
+
+        $resourceTypes = $this->service->find()->all()->toArray();
+
+        $this->assertCount(1, $resourceTypes);
+        $this->assertSame($otherResourceTypeId, $resourceTypes[0]['id']);
     }
 
     public function testResourceTypesFinderService_Contain_Resources_Count()

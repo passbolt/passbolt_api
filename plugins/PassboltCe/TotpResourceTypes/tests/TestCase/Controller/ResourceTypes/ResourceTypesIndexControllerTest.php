@@ -36,6 +36,7 @@ class ResourceTypesIndexControllerTest extends AppIntegrationTestCase
         parent::setUp();
         $this->enableFeaturePlugin(TotpResourceTypesPlugin::class);
         $this->enableFeaturePlugin(ResourceTypesPlugin::class);
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
     }
 
     public function testResourceTypesIndex_Success_WithTotpResourceTypes()

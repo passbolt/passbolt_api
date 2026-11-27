@@ -16,21 +16,21 @@ declare(strict_types=1);
  */
 namespace Passbolt\TotpResourceTypes\Service;
 
-use Cake\ORM\Query\SelectQuery;
-use Passbolt\ResourceTypes\Model\Table\ResourceTypesTable;
+use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Service\ResourceTypesFinderService;
 
 class TotpResourceTypesFinderService extends ResourceTypesFinderService
 {
     /**
-     * Returns all the available resource types (mainly including TOTP related).
+     * Returns the slugs of the resource types to leave out, the TOTP resource types being available.
      *
-     * @return \Cake\ORM\Query\SelectQuery
+     * @return array<string>
      */
-    public function find(): SelectQuery
+    protected function getExcludedSlugs(): array
     {
-        return $this->resourceTypesTable
-            ->find()
-            ->formatResults(ResourceTypesTable::resultFormatter());
+        return array_values(array_diff(parent::getExcludedSlugs(), [
+            ResourceType::SLUG_STANDALONE_TOTP,
+            ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
+        ]));
     }
 }

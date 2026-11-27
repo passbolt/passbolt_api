@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Passbolt\ResourceTypes\Service;
 
+use App\Utility\Application\FeaturePluginAwareTrait;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Query\SelectQuery;
@@ -25,6 +26,8 @@ use Passbolt\ResourceTypes\Model\Table\ResourceTypesTable;
 
 class ResourceTypesFinderService implements ResourceTypesFinderInterface
 {
+    use FeaturePluginAwareTrait;
+
     protected ResourceTypesTable $resourceTypesTable;
 
     /**
@@ -36,21 +39,41 @@ class ResourceTypesFinderService implements ResourceTypesFinderInterface
     }
 
     /**
-     * Returns resource types without TOTP resource types.
+     * Returns resource types without the excluded ones.
      *
      * @return \Cake\ORM\Query\SelectQuery
      */
     public function find(): SelectQuery
     {
-        return $this->resourceTypesTable
+        $query = $this->resourceTypesTable
             ->find()
-            ->where([
-                'slug NOT IN' => [
-                    ResourceType::SLUG_STANDALONE_TOTP,
-                    ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
-                ],
-            ])
             ->formatResults(ResourceTypesTable::resultFormatter());
+
+        $excludedSlugs = $this->getExcludedSlugs();
+        if (!empty($excludedSlugs)) {
+            $query->where(['slug NOT IN' => $excludedSlugs]);
+        }
+
+        return $query;
+    }
+
+    /**
+     * Returns the slugs of the resource types to leave out: the TOTP resource types, and the passkey resource type
+     * when the passkey resource types are disabled.
+     *
+     * @return array<string>
+     */
+    protected function getExcludedSlugs(): array
+    {
+        $excludedSlugs = [
+            ResourceType::SLUG_STANDALONE_TOTP,
+            ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
+        ];
+        if (!$this->isFeaturePluginEnabled('PasskeyResourceTypes', true)) {
+            $excludedSlugs[] = ResourceType::SLUG_V5_PASSKEY;
+        }
+
+        return $excludedSlugs;
     }
 
     /**
