@@ -23,6 +23,7 @@ use App\Test\Lib\AppIntegrationTestCase;
 use App\Test\Lib\Utility\PaginationTestTrait;
 use Cake\Utility\Hash;
 use Passbolt\Folders\FoldersPlugin;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ResourcesIndexControllerPaginationTest extends AppIntegrationTestCase
 {
@@ -180,5 +181,58 @@ class ResourcesIndexControllerPaginationTest extends AppIntegrationTestCase
         $this->assertSuccess();
         $this->assertCountPaginatedEntitiesEquals($limit);
         $this->assertBodyContentIsSorted('modified');
+    }
+
+    public static function resourcesIndexSuccessPaginationValuesProvider(): array
+    {
+        return [
+            'no params' => ['', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+            'limit' => ['limit=3', 3, ['limit' => 3, 'page' => 1, 'count' => 10]],
+            'limit and page' => ['limit=3&page=2', 3, ['limit' => 3, 'page' => 2, 'count' => 10]],
+            'limit equal to max' => ['limit=1000000', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+            'limit zero' => ['limit=0', 1, ['limit' => 1, 'page' => 1, 'count' => 10]],
+            'limit not numeric' => ['limit=abc', 1, ['limit' => 1, 'page' => 1, 'count' => 10]],
+            'sort' => ['sort=%1$s.name&direction=desc', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+            'legacy order' => ['order[]=%1$s.name DESC', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+        ];
+    }
+
+    #[DataProvider('resourcesIndexSuccessPaginationValuesProvider')]
+    public function testResourcesIndexController_Success_Pagination(
+        string $query,
+        int $expectedItems,
+        array $expectedPagination,
+    ): void {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        ResourceFactory::make(10)->withCreatorAndPermission($user)->persist();
+
+        $this->logInAs($user);
+        $this->getJson('/resources.json?' . sprintf($query, 'Resources'));
+
+        $this->assertSuccess();
+        $this->assertCount($expectedItems, $this->getResponseBodyAsArray());
+        $this->assertSame($expectedPagination, $this->getHeadersAsArray()['pagination']);
+    }
+
+    public static function resourcesIndexErrorPaginationValuesProvider(): array
+    {
+        return [
+            'page without limit' => ['page=2'],
+            'page past the end' => ['limit=3&page=9'],
+        ];
+    }
+
+    #[DataProvider('resourcesIndexErrorPaginationValuesProvider')]
+    public function testResourcesIndexController_Error_Pagination(string $query): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        ResourceFactory::make(10)->withCreatorAndPermission($user)->persist();
+        $this->logInAs($user);
+
+        $this->getJson('/resources.json?' . $query);
+
+        $this->assertResponseCode(404);
     }
 }

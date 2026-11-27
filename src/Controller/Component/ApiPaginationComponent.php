@@ -22,6 +22,7 @@ use Cake\Event\Event;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Http\ServerRequest;
 use Cake\Utility\Inflector;
+use InvalidArgumentException;
 
 /**
  * @method \App\Controller\AppController getController()
@@ -42,6 +43,8 @@ class ApiPaginationComponent extends BaseApiComponent
             'count' => 'current',
             'totalCount' => 'count',
         ],
+        'limit' => self::MAX_LIMIT,
+        'maxLimit' => self::MAX_LIMIT,
     ];
 
     /**
@@ -138,8 +141,25 @@ class ApiPaginationComponent extends BaseApiComponent
             $this->getController()->setPaginateValue('order', $order);
         }
 
-        $this->getController()->setPaginateValue('limit', self::MAX_LIMIT);
-        $this->getController()->setPaginateValue('maxLimit', self::MAX_LIMIT);
+        $this->getController()->setPaginateValue('limit', $this->getLimitFromConfig('limit'));
+        $this->getController()->setPaginateValue('maxLimit', $this->getLimitFromConfig('maxLimit'));
+    }
+
+    /**
+     * @param string $key Config key to get.
+     * @return int
+     * @throws \InvalidArgumentException if the configured value is not a positive integer.
+     */
+    private function getLimitFromConfig(string $key): int
+    {
+        $limit = $this->getConfig($key);
+        if (!is_int($limit) || $limit < 1) {
+            throw new InvalidArgumentException(
+                sprintf('The pagination "%s" config should be a positive integer.', $key) // phpcs:ignore
+            );
+        }
+
+        return $limit;
     }
 
     /**

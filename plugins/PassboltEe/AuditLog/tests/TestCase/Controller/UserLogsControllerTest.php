@@ -20,6 +20,7 @@ namespace Passbolt\AuditLog\Test\TestCase\Controller;
 use App\Test\Factory\UserFactory;
 use App\Utility\UuidFactory;
 use Cake\Utility\Hash;
+use Passbolt\AuditLog\Controller\BaseLogsController;
 use Passbolt\Log\Test\Factory\ActionLogFactory;
 use Passbolt\Log\Test\Factory\EntitiesHistoryFactory;
 use Passbolt\Log\Test\Lib\LogIntegrationTestCase;
@@ -102,5 +103,75 @@ class UserLogsControllerTest extends LogIntegrationTestCase
             $this->assertSame($expectedData, $actionLog['data']);
             $this->assertNotNull($actionLog['creator']);
         }
+    }
+
+    public function testUserLogsController_Success_PaginatedLogsWithSameCreatedDateFillEveryPage()
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        $actionLog = ActionLogFactory::make(['created' => '2026-01-01 10:00:00'])
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        EntitiesHistoryFactory::make(24)
+            ->users()
+            ->create()
+            ->with('ActionLogs', $actionLog)
+            ->with('Users', $user)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $itemsPerPage = [];
+        for ($page = 1; $page <= 5; $page++) {
+            $this->getJson('/actionlog/user/' . $user->id . '.json?limit=5&page=' . $page);
+            $this->assertResponseOk();
+            $itemsPerPage[$page] = count($this->getResponseBodyAsArray());
+        }
+
+        $this->assertSame([1 => 5, 2 => 5, 3 => 5, 4 => 5, 5 => 4], $itemsPerPage);
+    }
+
+    public function testUserLogsController_Success_DefaultPaginationLimit(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        $actionLog = ActionLogFactory::make()
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        EntitiesHistoryFactory::make(random_int(21, 25))
+            ->users()
+            ->create()
+            ->with('ActionLogs', $actionLog)
+            ->with('Users', $user)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('/actionlog/user/' . $user->id . '.json');
+
+        $this->assertResponseOk();
+        $this->assertCount(BaseLogsController::DEFAULT_PAGINATION_LIMIT, $this->getResponseBodyAsArray());
+    }
+
+    public function testUserLogsController_Success_MaxPaginationLimit(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        $actionLog = ActionLogFactory::make()
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        EntitiesHistoryFactory::make(random_int(21, 25))
+            ->users()
+            ->create()
+            ->with('ActionLogs', $actionLog)
+            ->with('Users', $user)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('/actionlog/user/' . $user->id . '.json?limit=50');
+
+        $this->assertResponseOk();
+        $this->assertCount(BaseLogsController::MAX_PAGINATION_LIMIT, $this->getResponseBodyAsArray());
     }
 }

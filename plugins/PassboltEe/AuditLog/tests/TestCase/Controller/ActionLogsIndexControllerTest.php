@@ -20,6 +20,7 @@ namespace Passbolt\AuditLog\Test\TestCase\Controller;
 use App\Test\Lib\Utility\PaginationTestTrait;
 use App\Utility\UuidFactory;
 use Cake\I18n\DateTime;
+use Passbolt\AuditLog\Controller\ActionLogsIndexController;
 use Passbolt\Log\Test\Factory\ActionLogFactory;
 use Passbolt\Log\Test\Lib\LogIntegrationTestCase;
 
@@ -131,5 +132,36 @@ class ActionLogsIndexControllerTest extends LogIntegrationTestCase
         $this->logInAsUser();
         $this->getJson('actionlog/logs.json');
         $this->assertForbiddenError('Access restricted to administrators.');
+    }
+
+    public function testActionLogsIndexController_Success_DefaultPaginationLimit(): void
+    {
+        $numOfActionLogs = random_int(101, 110);
+        ActionLogFactory::make($numOfActionLogs)->with('Users.Profiles')->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('actionlog/logs.json');
+
+        $this->assertSuccess();
+        $this->assertCount(ActionLogsIndexController::DEFAULT_PAGINATION_LIMIT, $this->getResponseBodyAsArray());
+        $headers = $this->getHeadersAsArray();
+        $this->assertSame(['limit' => null, 'page' => 1, 'count' => $numOfActionLogs], $headers['pagination']);
+    }
+
+    public function testActionLogsIndexController_Success_MaxPaginationLimit(): void
+    {
+        $numOfActionLogs = random_int(101, 110);
+        ActionLogFactory::make($numOfActionLogs)->with('Users.Profiles')->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('actionlog/logs.json?limit=5000');
+
+        $this->assertSuccess();
+        $this->assertCount($numOfActionLogs, $this->getResponseBodyAsArray());
+        $headers = $this->getHeadersAsArray();
+        $this->assertSame(
+            ['limit' => ActionLogsIndexController::MAX_PAGINATION_LIMIT, 'page' => 1, 'count' => $numOfActionLogs],
+            $headers['pagination'],
+        );
     }
 }
