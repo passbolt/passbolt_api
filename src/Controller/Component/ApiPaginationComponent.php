@@ -155,7 +155,7 @@ class ApiPaginationComponent extends BaseApiComponent
         $limit = $this->getConfig($key);
         if (!is_int($limit) || $limit < 1) {
             throw new InvalidArgumentException(
-                sprintf('The pagination "%s" config should be a positive integer.', $key) // phpcs:ignore
+                __('The pagination "{0}" config should be a positive integer.', $key), // phpcs:ignore
             );
         }
 

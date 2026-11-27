@@ -20,6 +20,7 @@ namespace Passbolt\AuditLog\Controller;
 use App\Controller\AppController;
 use App\Error\Exception\FeaturePluginDisabledException;
 use Cake\Datasource\Paging\Exception\PageOutOfBoundsException;
+use Cake\Http\Exception\NotFoundException;
 use Passbolt\AuditLog\Utility\ActionLogResultsParser;
 use Passbolt\AuditLog\Utility\BaseActionLogsFinder;
 
@@ -39,6 +40,7 @@ abstract class BaseLogsController extends AppController
         ],
         'order' => [
             'ActionLogs.created' => 'desc', // Default sorted field
+            'ActionLogs.id' => 'desc', // tie-breaker - to return unique list when created is exact same for multiple records
         ],
     ];
 
@@ -79,7 +81,12 @@ abstract class BaseLogsController extends AppController
             /** @psalm-suppress InvalidArgument **/
             $resultParser = new ActionLogResultsParser($logs, [lcfirst($this->getModelName()) => [$entityId]]);
             $logs = $resultParser->parse();
-        } catch (PageOutOfBoundsException | FeaturePluginDisabledException $e) {
+        } catch (FeaturePluginDisabledException $e) {
+            $logs = [];
+        } catch (NotFoundException $e) {
+            if (!$e->getPrevious() instanceof PageOutOfBoundsException) {
+                throw $e;
+            }
             $logs = [];
         }
 

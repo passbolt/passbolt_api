@@ -105,7 +105,7 @@ class UserLogsControllerTest extends LogIntegrationTestCase
         }
     }
 
-    public function testUserLogsController_Success_PaginatedLogsWithSameCreatedDateFillEveryPage()
+    public function testUserLogsController_Success_PaginatedLogsWithSameCreatedDateAreAllReturned()
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->user()->persist();
@@ -113,7 +113,8 @@ class UserLogsControllerTest extends LogIntegrationTestCase
             ->with('Actions')
             ->with('Users')
             ->success();
-        EntitiesHistoryFactory::make(24)
+        /** @var \Passbolt\Log\Model\Entity\EntityHistory[] $entityHistories */
+        $entityHistories = EntitiesHistoryFactory::make(24)
             ->users()
             ->create()
             ->with('ActionLogs', $actionLog)
@@ -122,13 +123,18 @@ class UserLogsControllerTest extends LogIntegrationTestCase
 
         $this->logInAsAdmin();
         $itemsPerPage = [];
+        $actionLogIds = [];
         for ($page = 1; $page <= 5; $page++) {
             $this->getJson('/actionlog/user/' . $user->id . '.json?limit=5&page=' . $page);
             $this->assertResponseOk();
-            $itemsPerPage[$page] = count($this->getResponseBodyAsArray());
+            $actionLogs = $this->getResponseBodyAsArray();
+            $itemsPerPage[$page] = count($actionLogs);
+            $actionLogIds = array_merge($actionLogIds, Hash::extract($actionLogs, '{n}.action_log_id'));
         }
 
         $this->assertSame([1 => 5, 2 => 5, 3 => 5, 4 => 5, 5 => 4], $itemsPerPage);
+        $expectedActionLogIds = Hash::extract($entityHistories, '{n}.action_log_id');
+        $this->assertEqualsCanonicalizing($expectedActionLogIds, $actionLogIds);
     }
 
     public function testUserLogsController_Success_DefaultPaginationLimit(): void
@@ -173,5 +179,52 @@ class UserLogsControllerTest extends LogIntegrationTestCase
 
         $this->assertResponseOk();
         $this->assertCount(BaseLogsController::MAX_PAGINATION_LIMIT, $this->getResponseBodyAsArray());
+    }
+
+    public function testUserLogsController_Success_TotalCountWhenLimitEqualsMax(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        $actionLog = ActionLogFactory::make()
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        $numOfActionLogs = random_int(21, 25);
+        EntitiesHistoryFactory::make($numOfActionLogs)
+            ->users()
+            ->create()
+            ->with('ActionLogs', $actionLog)
+            ->with('Users', $user)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('/actionlog/user/' . $user->id . '.json?limit=' . BaseLogsController::MAX_PAGINATION_LIMIT);
+
+        $this->assertResponseOk();
+        $this->assertCount(BaseLogsController::MAX_PAGINATION_LIMIT, $this->getResponseBodyAsArray());
+        $headers = $this->getHeadersAsArray();
+        $this->assertSame($numOfActionLogs, $headers['pagination']['count']);
+    }
+
+    public function testUserLogsController_Success_PagePastTheEndReturnsEmptyList(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->user()->persist();
+        $actionLog = ActionLogFactory::make()
+            ->with('Actions')
+            ->with('Users')
+            ->success();
+        EntitiesHistoryFactory::make(random_int(1, 5))
+            ->users()
+            ->create()
+            ->with('ActionLogs', $actionLog)
+            ->with('Users', $user)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('/actionlog/user/' . $user->id . '.json?limit=5&page=2');
+
+        $this->assertResponseOk();
+        $this->assertEmpty($this->getResponseBodyAsArray());
     }
 }

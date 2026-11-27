@@ -1850,11 +1850,6 @@
       <code><![CDATA[\Passbolt\Tags\Model\Entity\Tag getEntity()]]></code>
     </MoreSpecificImplementedParamType>
   </file>
-  <file src="src/Datasource/Paging/NumericCountAwarePaginator.php">
-    <InvalidArgument>
-      <code><![CDATA[$data['options']['maxLimit'] ?? $data['defaults']['maxLimit']]]></code>
-    </InvalidArgument>
-  </file>
   <file src="src/Model/Table/AuthenticationTokensTable.php">
     <ImplementedReturnTypeMismatch>
       <code><![CDATA[\App\Model\Entity\AuthenticationToken]]></code>
