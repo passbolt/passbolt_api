@@ -14,7 +14,6 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         2.8.0
  */
-
 namespace Passbolt\Log\Test\TestCase\Controller\Resources;
 
 use App\Test\Factory\ResourceFactory;
@@ -35,6 +34,12 @@ class ResourcesControllerLogTest extends LogIntegrationTestCase
     {
         parent::setUp();
         $this->enableFeaturePlugin(SecretRevisionsPlugin::class);
+    }
+
+    public function tearDown(): void
+    {
+        parent::tearDown();
+        putenv('PASSBOLT_PLUGINS_LOG_CONFIG_BLACKLIST_EXTENSION');
     }
 
     /**
@@ -237,5 +242,27 @@ class ResourcesControllerLogTest extends LogIntegrationTestCase
         ];
         $this->assertOneEntityHistory();
         $this->assertEntityHistoryExists($expectedEntityHistory);
+    }
+
+    public function testResourcesControllerLog_NoLogOnBlacklistedItem()
+    {
+        $user = UserFactory::make()->user()->persist();
+        $resource = ResourceFactory::make()->withCreatorAndPermission($user)->persist();
+        /** @var \App\Model\Entity\Resource $resource */
+        $resourceId = $resource->id;
+        $this->logInAs($user);
+        putenv('PASSBOLT_PLUGINS_LOG_CONFIG_BLACKLIST_EXTENSION=ResourcesUpdate.update');
+
+        $resource = [
+            'id' => $resourceId,
+            'name' => 'updated name',
+            'username' => 'www-data',
+            'uri' => 'http://www.apache.org/',
+            'description' => 'Apache description udpated.',
+        ];
+
+        $this->putJson("/resources/$resourceId.json?api-version=2", $resource);
+
+        $this->assertActionLogsEmpty();
     }
 }
