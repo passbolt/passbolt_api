@@ -189,6 +189,7 @@ class ResourcesIndexControllerPaginationTest extends AppIntegrationTestCase
             'no params' => ['', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
             'limit' => ['limit=3', 3, ['limit' => 3, 'page' => 1, 'count' => 10]],
             'limit and page' => ['limit=3&page=2', 3, ['limit' => 3, 'page' => 2, 'count' => 10]],
+            'limit above items count' => ['limit=50', 10, ['limit' => 50, 'page' => 1, 'count' => 10]],
             'limit equal to max' => ['limit=1000000', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
             'limit zero' => ['limit=0', 1, ['limit' => 1, 'page' => 1, 'count' => 10]],
             'limit not numeric' => ['limit=abc', 1, ['limit' => 1, 'page' => 1, 'count' => 10]],

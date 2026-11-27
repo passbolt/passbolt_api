@@ -43,6 +43,7 @@ class ActionLogsIndexController extends AppController
         ],
         'order' => [
             'ActionLogs.created' => 'desc', // Default sorted field
+            'ActionLogs.id' => 'desc', // tie-breaker - to return unique list when created is exact same for multiple records
         ],
     ];
 
