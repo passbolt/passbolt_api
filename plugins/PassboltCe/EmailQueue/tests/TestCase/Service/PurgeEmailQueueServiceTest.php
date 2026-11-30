@@ -15,15 +15,15 @@ declare(strict_types=1);
  * @since         4.2.0
  */
 
-namespace App\Test\TestCase\Service\EmailQueue;
+namespace EmailQueue\Test\TestCase\Service;
 
-use App\Service\EmailQueue\PurgeEmailQueueService;
 use App\Test\Lib\AppTestCase;
+use EmailQueue\Service\PurgeEmailQueueService;
 use InvalidArgumentException;
 use Passbolt\EmailDigest\Test\Factory\EmailQueueFactory;
 
 /**
- * @covers \App\Service\EmailQueue\PurgeEmailQueueService
+ * @covers \EmailQueue\Service\PurgeEmailQueueService
  */
 class PurgeEmailQueueServiceTest extends AppTestCase
 {
@@ -68,24 +68,31 @@ class PurgeEmailQueueServiceTest extends AppTestCase
 
     public function testPurgeEmailQueueService_Purge_Success_DeletesSentAndExhaustedOnly(): void
     {
+        /** @var \Cake\ORM\Entity $sent */
         $sent = EmailQueueFactory::make(['sent' => true])->persist();
+        /** @var \Cake\ORM\Entity $exhausted */
         $exhausted = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES + 1])->persist();
+        /** @var \Cake\ORM\Entity $lastTry */
         $lastTry = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES])->persist();
+        /** @var \Cake\ORM\Entity $pending */
         $pending = EmailQueueFactory::make(['send_tries' => 0])->persist();
 
         $result = $this->service->purge(10, 5);
 
         $this->assertSame(2, $result->deletedCount);
         $this->assertFalse($result->hasRemaining);
-        $this->assertSame(0, EmailQueueFactory::find()->where(['id IN' => [$sent->id, $exhausted->id]])->count());
-        $this->assertSame(2, EmailQueueFactory::find()->where(['id IN' => [$lastTry->id, $pending->id]])->count());
+        $this->assertSame(0, EmailQueueFactory::find()->where(['id IN' => [$sent->get('id'), $exhausted->get('id')]])->count());
+        $this->assertSame(2, EmailQueueFactory::find()->where(['id IN' => [$lastTry->get('id'), $pending->get('id')]])->count());
     }
 
     public function testPurgeEmailQueueService_Purge_Success_DeletesOldestFirst(): void
     {
+        /** @var \Cake\ORM\Entity $pending */
         $pending = EmailQueueFactory::make(['send_tries' => 0])->persist();
         EmailQueueFactory::make(['sent' => true], 2)->persist();
+        /** @var \Cake\ORM\Entity $newer */
         $newer = EmailQueueFactory::make(['sent' => true])->persist();
+        /** @var \Cake\ORM\Entity $newest */
         $newest = EmailQueueFactory::make(['sent' => true])->persist();
 
         $result = $this->service->purge(2, 1);
@@ -93,24 +100,29 @@ class PurgeEmailQueueServiceTest extends AppTestCase
         $this->assertSame(2, $result->deletedCount);
         $this->assertTrue($result->hasRemaining);
         $remainingIds = EmailQueueFactory::find()->orderByAsc('id')->all()->extract('id')->toList();
-        $this->assertSame([$pending->id, $newer->id, $newest->id], $remainingIds);
+        $this->assertSame([$pending->get('id'), $newer->get('id'), $newest->get('id')], $remainingIds);
     }
 
     public function testPurgeEmailQueueService_Purge_Success_SkipsNotPurgeableEmailsBetweenChunks(): void
     {
+        /** @var \Cake\ORM\Entity $first */
         $first = EmailQueueFactory::make(['sent' => true])->persist();
+        /** @var \Cake\ORM\Entity $pending */
         $pending = EmailQueueFactory::make(['send_tries' => 0])->persist();
+        /** @var \Cake\ORM\Entity $second */
         $second = EmailQueueFactory::make(['sent' => true])->persist();
+        /** @var \Cake\ORM\Entity $lastTry */
         $lastTry = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES])->persist();
+        /** @var \Cake\ORM\Entity $third */
         $third = EmailQueueFactory::make(['send_tries' => PurgeEmailQueueService::MAX_SEND_TRIES + 1])->persist();
 
         $result = $this->service->purge(10, 1);
 
         $this->assertSame(3, $result->deletedCount);
         $this->assertFalse($result->hasRemaining);
-        $this->assertSame(0, EmailQueueFactory::find()->where(['id IN' => [$first->id, $second->id, $third->id]])->count());
+        $this->assertSame(0, EmailQueueFactory::find()->where(['id IN' => [$first->get('id'), $second->get('id'), $third->get('id')]])->count());
         $remainingIds = EmailQueueFactory::find()->orderByAsc('id')->all()->extract('id')->toList();
-        $this->assertSame([$pending->id, $lastTry->id], $remainingIds);
+        $this->assertSame([$pending->get('id'), $lastTry->get('id')], $remainingIds);
     }
 
     public function testPurgeEmailQueueService_Purge_Success_MaxChunkSizeAccepted(): void

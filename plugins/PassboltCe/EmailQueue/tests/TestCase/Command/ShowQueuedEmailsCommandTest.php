@@ -14,7 +14,7 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         4.8.0
  */
-namespace App\Test\TestCase\Command;
+namespace EmailQueue\Test\TestCase\Command;
 
 use App\Test\Lib\AppTestCase;
 use Cake\Chronos\Chronos;
@@ -22,7 +22,7 @@ use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Passbolt\EmailDigest\Test\Factory\EmailQueueFactory;
 
 /**
- * @covers \App\Command\ShowQueuedEmailsCommand
+ * @covers \EmailQueue\Command\ShowQueuedEmailsCommand
  */
 class ShowQueuedEmailsCommandTest extends AppTestCase
 {
@@ -81,6 +81,7 @@ class ShowQueuedEmailsCommandTest extends AppTestCase
     public function testShowQueuedEmailsCommand_Success_LimitOption(): void
     {
         $emails = EmailQueueFactory::make(['created' => Chronos::now()], 2)->persist();
+        /** @var array<\Cake\Datasource\EntityInterface> $oldEmails */
         $oldEmails = EmailQueueFactory::make(['created' => Chronos::now()->subYears(35)], 2)->persist();
 
         $this->exec('passbolt show_queued_emails --limit=2');
@@ -97,6 +98,7 @@ class ShowQueuedEmailsCommandTest extends AppTestCase
     public function testShowQueuedEmailsCommand_Success_FailedOption(): void
     {
         $email = EmailQueueFactory::make()->persist();
+        /** @var array<\Cake\Datasource\EntityInterface> $errorEmails */
         $errorEmails = EmailQueueFactory::make(['error' => 'something went wrong'], 2)->persist();
 
         $this->exec('passbolt show_queued_emails --failed');
@@ -113,7 +115,9 @@ class ShowQueuedEmailsCommandTest extends AppTestCase
 
     public function testShowQueuedEmailsCommand_Success_OldestOption(): void
     {
+        /** @var array<\Cake\Datasource\EntityInterface> $latestEmails */
         $latestEmails = EmailQueueFactory::make(['created' => Chronos::now()], 2)->persist();
+        /** @var array<\Cake\Datasource\EntityInterface> $oldEmails */
         $oldEmails = EmailQueueFactory::make(['created' => Chronos::now()->subMonths(5)], 2)->persist();
 
         $this->exec('passbolt show_queued_emails --limit=2 --oldest');

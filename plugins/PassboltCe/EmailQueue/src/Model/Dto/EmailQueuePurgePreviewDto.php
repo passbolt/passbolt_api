@@ -14,17 +14,19 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         5.19.0
  */
-namespace App\Model\Dto;
+namespace EmailQueue\Model\Dto;
 
-class EmailQueuePurgeResultDto
+class EmailQueuePurgePreviewDto
 {
     /**
-     * @param int $deletedCount emails deleted
-     * @param bool $hasRemaining true if the limit was reached and emails are still eligible for deletion
+     * @param int $deletedCount emails that would be deleted
+     * @param int $remainingCount emails that would remain eligible for deletion
+     * @param int $notPurgeableCount emails not eligible for deletion
      */
     public function __construct(
         public readonly int $deletedCount,
-        public readonly bool $hasRemaining,
+        public readonly int $remainingCount,
+        public readonly int $notPurgeableCount,
     ) {
     }
 }

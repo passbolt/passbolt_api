@@ -14,7 +14,7 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         5.19.0
  */
-namespace App\Test\TestCase\Service\Healthcheck\EmailQueue;
+namespace EmailQueue\Test\TestCase\Service\Healthcheck;
 
 use App\Test\Lib\AppIntegrationTestCase;
 use App\Test\Lib\Utility\PassboltCommandTestTrait;

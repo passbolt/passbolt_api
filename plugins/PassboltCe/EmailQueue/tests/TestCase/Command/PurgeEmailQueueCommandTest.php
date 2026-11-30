@@ -14,18 +14,18 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         4.2.0
  */
-namespace App\Test\TestCase\Command;
+namespace EmailQueue\Test\TestCase\Command;
 
-use App\Command\PurgeEmailQueueCommand;
-use App\Service\EmailQueue\PurgeEmailQueueService;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
 use CakephpTestSuiteLight\Fixture\TruncateDirtyTables;
+use EmailQueue\Command\PurgeEmailQueueCommand;
+use EmailQueue\Service\PurgeEmailQueueService;
 use Passbolt\EmailDigest\Test\Factory\EmailQueueFactory;
 
 /**
- * @covers \App\Command\PurgeEmailQueueCommand
+ * @covers \EmailQueue\Command\PurgeEmailQueueCommand
  */
 class PurgeEmailQueueCommandTest extends TestCase
 {

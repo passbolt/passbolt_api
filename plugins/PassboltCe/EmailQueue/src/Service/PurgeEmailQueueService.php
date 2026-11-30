@@ -14,13 +14,13 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         4.2.0
  */
-namespace App\Service\EmailQueue;
+namespace EmailQueue\Service;
 
-use App\Model\Dto\EmailQueuePurgePreviewDto;
-use App\Model\Dto\EmailQueuePurgeResultDto;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
+use EmailQueue\Model\Dto\EmailQueuePurgePreviewDto;
+use EmailQueue\Model\Dto\EmailQueuePurgeResultDto;
 use InvalidArgumentException;
 
 class PurgeEmailQueueService
@@ -33,7 +33,7 @@ class PurgeEmailQueueService
     /**
      * @param int $maxRows maximum number of emails deleted by this run
      * @param int $chunkSize maximum number of emails deleted per statement
-     * @return \App\Model\Dto\EmailQueuePurgeResultDto
+     * @return \EmailQueue\Model\Dto\EmailQueuePurgeResultDto
      * @throws \InvalidArgumentException if $maxRows is lower than 1 or $chunkSize is not between 1 and MAX_CHUNK_SIZE
      */
     public function purge(int $maxRows, int $chunkSize): EmailQueuePurgeResultDto
@@ -69,7 +69,7 @@ class PurgeEmailQueueService
      * Report what purge() would delete with the same limit, without deleting anything.
      *
      * @param int $maxRows maximum number of emails deleted by this run
-     * @return \App\Model\Dto\EmailQueuePurgePreviewDto
+     * @return \EmailQueue\Model\Dto\EmailQueuePurgePreviewDto
      * @throws \InvalidArgumentException if $maxRows is lower than 1
      */
     public function preview(int $maxRows): EmailQueuePurgePreviewDto
