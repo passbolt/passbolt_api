@@ -14,15 +14,16 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         4.2.0
  */
-namespace App\Command;
+namespace EmailQueue\Command;
 
-use App\Model\Dto\EmailQueuePurgePreviewDto;
-use App\Model\Dto\EmailQueuePurgeResultDto;
-use App\Service\EmailQueue\PurgeEmailQueueService;
+use App\Command\PassboltCommand;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 use Cake\Core\Configure;
+use EmailQueue\Model\Dto\EmailQueuePurgePreviewDto;
+use EmailQueue\Model\Dto\EmailQueuePurgeResultDto;
+use EmailQueue\Service\PurgeEmailQueueService;
 
 class PurgeEmailQueueCommand extends PassboltCommand
 {
@@ -111,7 +112,7 @@ class PurgeEmailQueueCommand extends PassboltCommand
     }
 
     /**
-     * @param \App\Model\Dto\EmailQueuePurgeResultDto $result purge result
+     * @param \EmailQueue\Model\Dto\EmailQueuePurgeResultDto $result purge result
      * @param \Cake\Console\ConsoleIo $io Console IO
      * @return void
      */
@@ -129,7 +130,7 @@ class PurgeEmailQueueCommand extends PassboltCommand
     }
 
     /**
-     * @param \App\Model\Dto\EmailQueuePurgePreviewDto $result dry run result
+     * @param \EmailQueue\Model\Dto\EmailQueuePurgePreviewDto $result dry run result
      * @param int $limit maximum number of emails deleted per run
      * @param \Cake\Console\ConsoleIo $io Console IO
      * @return void

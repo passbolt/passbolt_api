@@ -14,7 +14,7 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         5.19.0
  */
-namespace App\Service\Healthcheck\EmailQueue;
+namespace EmailQueue\Service\Healthcheck;
 
 use App\Service\Healthcheck\HealthcheckCliInterface;
 use App\Service\Healthcheck\HealthcheckServiceCollector;

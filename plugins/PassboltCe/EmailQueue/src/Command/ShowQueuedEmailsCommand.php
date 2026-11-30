@@ -15,8 +15,9 @@ declare(strict_types=1);
  * @since         4.8.0
  */
 
-namespace App\Command;
+namespace EmailQueue\Command;
 
+use App\Command\PassboltCommand;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;

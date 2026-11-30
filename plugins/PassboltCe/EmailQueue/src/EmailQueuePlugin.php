@@ -11,8 +11,23 @@ declare(strict_types=1);
 
 namespace EmailQueue;
 
+use App\Service\Healthcheck\HealthcheckServiceCollector;
 use Cake\Core\BasePlugin;
+use Cake\Core\ContainerInterface;
+use EmailQueue\Service\Healthcheck\EmailQueueCronStatusHealthcheck;
 
 class EmailQueuePlugin extends BasePlugin
 {
+    /**
+     * @inheritDoc
+     */
+    public function services(ContainerInterface $container): void
+    {
+        parent::services($container);
+
+        $container->add(EmailQueueCronStatusHealthcheck::class);
+        $container
+            ->extend(HealthcheckServiceCollector::class)
+            ->addMethodCall('addService', [EmailQueueCronStatusHealthcheck::class]);
+    }
 }
