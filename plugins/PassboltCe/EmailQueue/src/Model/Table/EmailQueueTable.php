@@ -13,7 +13,6 @@ namespace EmailQueue\Model\Table;
 
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
-use Cake\Core\Configure;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Schema\TableSchemaInterface;
 use Cake\Database\TypeFactory;
@@ -21,7 +20,6 @@ use Cake\Datasource\EntityInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Table;
 use EmailQueue\Database\Type\JsonType;
-use EmailQueue\Database\Type\SerializeType;
 use LengthException;
 use Traversable;
 
@@ -38,7 +36,6 @@ class EmailQueueTable extends Table
     public function initialize(array $config = []): void
     {
         TypeFactory::map('email_queue.json', JsonType::class);
-        TypeFactory::map('email_queue.serialize', SerializeType::class);
         $this->addBehavior(
             'Timestamp',
             [
@@ -205,10 +202,9 @@ class EmailQueueTable extends Table
     {
         $schema = parent::getSchema();
 
-        $type = Configure::read('EmailQueue.serialization_type') ?: 'email_queue.serialize';
-        $schema->setColumnType('template_vars', $type);
-        $schema->setColumnType('headers', $type);
-        $schema->setColumnType('attachments', $type);
+        $schema->setColumnType('template_vars', 'email_queue.json');
+        $schema->setColumnType('headers', 'email_queue.json');
+        $schema->setColumnType('attachments', 'email_queue.json');
 
         return $schema;
     }
