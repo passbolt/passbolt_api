@@ -47,11 +47,6 @@
             "type": "vcs",
             "url": "https://github.com/passbolt/cakephp-api-pagination.git",
             "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/passbolt/cakephp-email-queue.git",
-            "no-api": true
         }
     ],
     "require": {
@@ -74,7 +69,6 @@
         "ramsey/uuid": "^4.2.3",
         "singpolyma/openpgp-php": "^0.7",
         "donatj/phpuseragentparser": "^1.10.0",
-        "lorenzo/cakephp-email-queue": "dev-master#30c24a0dbebd5a91ce7db9ce3a67db1a0d4711e3",
         "imagine/imagine": "^1.5.1",
         "league/flysystem": "^3.29.1",
         "cakephp/authentication": "^3.0",
@@ -121,6 +115,7 @@
             "Passbolt\\AuditLog\\": "./plugins/PassboltEe/AuditLog/src",
             "Passbolt\\EmailNotificationSettings\\": "./plugins/PassboltCe/EmailNotificationSettings/src",
             "Passbolt\\EmailDigest\\": "./plugins/PassboltCe/EmailDigest/src",
+            "EmailQueue\\": "./plugins/PassboltCe/EmailQueue/src",
             "Passbolt\\Reports\\": "./plugins/PassboltCe/Reports/src",
             "Passbolt\\Folders\\": "./plugins/PassboltCe/Folders/src",
             "Passbolt\\Mobile\\": "./plugins/PassboltCe/Mobile/src",
@@ -171,6 +166,7 @@
             "Passbolt\\AuditLog\\Test\\": "./plugins/PassboltEe/AuditLog/tests",
             "Passbolt\\EmailNotificationSettings\\Test\\": "./plugins/PassboltCe/EmailNotificationSettings/tests",
             "Passbolt\\EmailDigest\\Test\\": "./plugins/PassboltCe/EmailDigest/tests",
+            "EmailQueue\\Test\\": "./plugins/PassboltCe/EmailQueue/tests",
             "Passbolt\\Reports\\Test\\": "./plugins/PassboltCe/Reports/tests",
             "Passbolt\\Folders\\Test\\": "./plugins/PassboltCe/Folders/tests",
             "Passbolt\\Mobile\\Test\\": "./plugins/PassboltCe/Mobile/tests",
