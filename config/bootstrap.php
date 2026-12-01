@@ -252,11 +252,6 @@ $user = posix_getpwuid($uid);
 define('PROCESS_USER', $user['name']);
 
 /**
- * Set email queue plugin serialization type to JSON.
- */
-Configure::write('EmailQueue.serialization_type', 'email_queue.json');
-
-/**
  * Log various errors occurred during bootstrap process.
  *
  * Note: Make sure to do this after logger is set(`Log::setConfig(...)`).

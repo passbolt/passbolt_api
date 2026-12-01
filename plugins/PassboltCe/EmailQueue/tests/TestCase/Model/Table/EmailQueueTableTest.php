@@ -121,6 +121,35 @@ class EmailQueueTableTest extends AppTestCase
         $this->assertSame('email', $email->get('layout'));
     }
 
+    public function testEmailQueueTable_Enqueue_StoresJson(): void
+    {
+        $this->EmailQueue->enqueue('a@example.com', ['a' => 'b'], ['headers' => ['X-FOO' => 'bar']]);
+
+        $row = $this->EmailQueue->getConnection()
+            ->selectQuery(['template_vars', 'headers', 'attachments'], $this->EmailQueue->getTable())
+            ->execute()
+            ->fetch('assoc');
+
+        $this->assertSame('{"a":"b"}', $row['template_vars']);
+        $this->assertSame('{"X-FOO":"bar"}', $row['headers']);
+        $this->assertSame('[]', $row['attachments']);
+    }
+
+    public function testEmailQueueTable_Get_LegacySerializedDataIsNull(): void
+    {
+        $email = EmailQueueFactory::make()->persist();
+        $this->EmailQueue->getConnection()->update(
+            $this->EmailQueue->getTable(),
+            ['template_vars' => serialize(['a' => 'b']), 'headers' => serialize(['X-FOO' => 'bar'])],
+            ['id' => $email->get('id')],
+        );
+
+        $email = $this->EmailQueue->get($email->get('id'));
+
+        $this->assertNull($email->get('template_vars'));
+        $this->assertNull($email->get('headers'));
+    }
+
     public function testEmailQueueTable_Enqueue_TemplateTooLong(): void
     {
         $this->expectException(LengthException::class);
