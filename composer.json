@@ -130,6 +130,7 @@
             "Passbolt\\Sso\\": "./plugins/PassboltEe/Sso/src",
             "Passbolt\\SsoRecover\\": "./plugins/PassboltEe/SsoRecover/src",
             "Passbolt\\TotpResourceTypes\\": "./plugins/PassboltCe/TotpResourceTypes/src",
+            "Passbolt\\PasskeyResourceTypes\\": "./plugins/PassboltCe/PasskeyResourceTypes/src",
             "Passbolt\\Rbacs\\": "./plugins/PassboltCe/Rbacs/src",
             "Passbolt\\OfflineMode\\": "./plugins/PassboltCe/OfflineMode/src",
             "Passbolt\\PasswordPolicies\\": "./plugins/PassboltCe/PasswordPolicies/src",

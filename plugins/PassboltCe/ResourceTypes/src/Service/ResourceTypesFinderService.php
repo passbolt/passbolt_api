@@ -16,19 +16,28 @@ declare(strict_types=1);
  */
 namespace Passbolt\ResourceTypes\Service;
 
-use App\Utility\Application\FeaturePluginAwareTrait;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\TableRegistry;
+use InvalidArgumentException;
 use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Model\Table\ResourceTypesTable;
 
 class ResourceTypesFinderService implements ResourceTypesFinderInterface
 {
-    use FeaturePluginAwareTrait;
-
     protected ResourceTypesTable $resourceTypesTable;
+
+    public const OPTIONAL_SLUGS = [
+        ResourceType::SLUG_STANDALONE_TOTP,
+        ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
+        ResourceType::SLUG_V5_PASSKEY,
+    ];
+
+    /**
+     * @var array<string>
+     */
+    protected array $excludedSlugs = self::OPTIONAL_SLUGS;
 
     /**
      * Instantiate the service.
@@ -49,31 +58,22 @@ class ResourceTypesFinderService implements ResourceTypesFinderInterface
             ->find()
             ->formatResults(ResourceTypesTable::resultFormatter());
 
-        $excludedSlugs = $this->getExcludedSlugs();
-        if (!empty($excludedSlugs)) {
-            $query->where(['slug NOT IN' => $excludedSlugs]);
+        if (!empty($this->excludedSlugs)) {
+            $query->where(['slug NOT IN' => $this->excludedSlugs]);
         }
 
         return $query;
     }
 
     /**
-     * Returns the slugs of the resource types to leave out: the TOTP resource types, and the passkey resource type
-     * when the passkey resource types are disabled.
-     *
-     * @return array<string>
+     * @inheritDoc
      */
-    protected function getExcludedSlugs(): array
+    public function includeSlug(string $slug): void
     {
-        $excludedSlugs = [
-            ResourceType::SLUG_STANDALONE_TOTP,
-            ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
-        ];
-        if (!$this->isFeaturePluginEnabled('PasskeyResourceTypes', true)) {
-            $excludedSlugs[] = ResourceType::SLUG_V5_PASSKEY;
+        if (!in_array($slug, self::OPTIONAL_SLUGS, true)) {
+            throw new InvalidArgumentException(__('The resource type slug should be one of the optional ones.'));
         }
-
-        return $excludedSlugs;
+        $this->excludedSlugs = array_values(array_diff($this->excludedSlugs, [$slug]));
     }
 
     /**

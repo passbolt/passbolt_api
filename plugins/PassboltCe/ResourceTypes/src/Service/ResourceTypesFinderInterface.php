@@ -28,6 +28,15 @@ interface ResourceTypesFinderInterface
     public function find(): SelectQuery;
 
     /**
+     * Include an optional resource type, excluded by default.
+     *
+     * @param string $slug resource type slug to include
+     * @return void
+     * @throws \InvalidArgumentException if the slug is not an optional resource type slug
+     */
+    public function includeSlug(string $slug): void;
+
+    /**
      * @param \Cake\ORM\Query\SelectQuery $query query to filter
      * @param array $options options with the filter option
      * @return void

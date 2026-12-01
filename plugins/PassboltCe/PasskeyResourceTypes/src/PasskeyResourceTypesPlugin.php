@@ -12,25 +12,26 @@ declare(strict_types=1);
  * @copyright     Copyright (c) Passbolt SA (https://www.passbolt.com)
  * @license       https://opensource.org/licenses/AGPL-3.0 AGPL License
  * @link          https://www.passbolt.com Passbolt(tm)
- * @since         4.0.0
+ * @since         5.18.0
  */
-namespace Passbolt\TotpResourceTypes\Service;
+namespace Passbolt\PasskeyResourceTypes;
 
+use Cake\Core\BasePlugin;
+use Cake\Core\ContainerInterface;
 use Passbolt\ResourceTypes\Model\Entity\ResourceType;
-use Passbolt\ResourceTypes\Service\ResourceTypesFinderService;
+use Passbolt\ResourceTypes\Service\ResourceTypesFinderInterface;
 
-class TotpResourceTypesFinderService extends ResourceTypesFinderService
+class PasskeyResourceTypesPlugin extends BasePlugin
 {
     /**
-     * Returns the slugs of the resource types to leave out, the TOTP resource types being available.
-     *
-     * @return array<string>
+     * @inheritDoc
      */
-    protected function getExcludedSlugs(): array
+    public function services(ContainerInterface $container): void
     {
-        return array_values(array_diff(parent::getExcludedSlugs(), [
-            ResourceType::SLUG_STANDALONE_TOTP,
-            ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
-        ]));
+        if ($container->has(ResourceTypesFinderInterface::class)) {
+            $container
+                ->extend(ResourceTypesFinderInterface::class)
+                ->addMethodCall('includeSlug', [ResourceType::SLUG_V5_PASSKEY]);
+        }
     }
 }

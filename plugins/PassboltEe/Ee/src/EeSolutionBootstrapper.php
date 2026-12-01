@@ -63,6 +63,7 @@ class EeSolutionBootstrapper extends BaseSolutionBootstrapper
         $this->addFeaturePluginIfEnabled($app, 'PasswordExpiry');
         $this->addFeaturePluginIfEnabled($app, 'ResourceTypes');
         $this->addFeaturePluginIfEnabled($app, 'TotpResourceTypes', ['bootstrap' => true, 'routes' => false]);
+        $this->addFeaturePluginIfEnabled($app, 'PasskeyResourceTypes', ['bootstrap' => false, 'routes' => false]);
         $app->addPlugin('Passbolt/RememberMe', ['bootstrap' => true, 'routes' => false]);
         $app->addPlugin('Passbolt/EmailNotificationSettings', ['bootstrap' => true, 'routes' => true]);
         $this->addFeaturePluginIfEnabled($app, 'EmailDigest');

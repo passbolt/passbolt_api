@@ -20,8 +20,7 @@ class SlugDefinition
 {
     private const BASE64URL_PATTERN = '^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$';
 
-    // Lowercase domain name: labels of 1 to 63 characters from a-z, 0-9, "-" and "_", without a hyphen at
-    // either end; "_" is allowed except in the last label, which starts with a letter (excludes IP addresses).
+    // Lowercase domain name whose last label starts with a letter, which excludes IP addresses.
     private const RP_ID_HOST_PATTERN = '(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\\.)*'
         . '[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?';
 

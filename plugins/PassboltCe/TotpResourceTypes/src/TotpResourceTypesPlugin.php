@@ -18,8 +18,8 @@ namespace Passbolt\TotpResourceTypes;
 
 use Cake\Core\BasePlugin;
 use Cake\Core\ContainerInterface;
+use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Service\ResourceTypesFinderInterface;
-use Passbolt\TotpResourceTypes\Service\TotpResourceTypesFinderService;
 
 class TotpResourceTypesPlugin extends BasePlugin
 {
@@ -31,7 +31,8 @@ class TotpResourceTypesPlugin extends BasePlugin
         if ($container->has(ResourceTypesFinderInterface::class)) {
             $container
                 ->extend(ResourceTypesFinderInterface::class)
-                ->setConcrete(TotpResourceTypesFinderService::class);
+                ->addMethodCall('includeSlug', [ResourceType::SLUG_STANDALONE_TOTP])
+                ->addMethodCall('includeSlug', [ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP]);
         }
     }
 }
