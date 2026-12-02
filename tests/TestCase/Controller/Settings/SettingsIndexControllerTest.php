@@ -53,7 +53,6 @@ class SettingsIndexControllerTest extends AppIntegrationTestCase
         $this->assertTrue(isset($this->_responseJsonBody->passbolt->plugins->log->enabled));
         $this->assertTrue(isset($this->_responseJsonBody->passbolt->plugins->multiFactorAuthentication->enabled));
         $this->assertTrue(isset($this->_responseJsonBody->passbolt->plugins->folders->enabled));
-        $this->assertTrue($this->_responseJsonBody->passbolt->plugins->passkeys->interceptionEnabled);
         foreach ($plugins as $plugin) {
             $this->assertTrue($this->_responseJsonBody->passbolt->plugins->{$plugin}->enabled);
         }
@@ -142,14 +141,26 @@ class SettingsIndexControllerTest extends AppIntegrationTestCase
         $this->assertSame('strict', $this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->userVerificationPolicy);
     }
 
-    public function testSettingsIndexController_SuccessAsLU_PasskeysInterceptionDisabled(): void
+    public function testSettingsIndexController_SuccessAsLU_PasskeyInterceptionEnabledByDefault(): void
     {
-        Configure::write('passbolt.plugins.passkeys.interceptionEnabled', false);
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
         $this->logInAsUser();
         $this->getJson('/settings.json');
         $this->assertSuccess();
 
-        $this->assertFalse($this->_responseJsonBody->passbolt->plugins->passkeys->interceptionEnabled);
+        $this->assertTrue($this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->interceptionEnabled);
+        $this->assertFalse(isset($this->_responseJsonBody->passbolt->plugins->passkeys));
+    }
+
+    public function testSettingsIndexController_SuccessAsLU_PasskeyInterceptionDisabled(): void
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        Configure::write('passbolt.plugins.passkeyResourceTypes.interceptionEnabled', false);
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertFalse($this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->interceptionEnabled);
     }
 
     public function testSettingsIndexController_SuccessAsAN_With_Email_Regex_Defined(): void

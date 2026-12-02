@@ -312,6 +312,10 @@ return [
             'passkeyResourceTypes' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
                 'userVerificationPolicy' => env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_USER_VERIFICATION_POLICY', 'strict'),
+                'interceptionEnabled' => filter_var(
+                    env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_INTERCEPTION_ENABLED', true),
+                    FILTER_VALIDATE_BOOLEAN,
+                ),
             ],
             'mobile' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_MOBILE_ENABLED', true), FILTER_VALIDATE_BOOLEAN)
@@ -373,19 +377,6 @@ return [
                 'settingsVisibility' => [
                     'whiteListPublic' => [
                         'enabled',
-                    ],
-                ],
-            ],
-            'passkeys' => [
-                // false: the browser extension stops intercepting the passkey requests of web pages
-                // and hides its passkey sign-in actions; existing passkeys stay listed and viewable.
-                'interceptionEnabled' => filter_var(
-                    env('PASSBOLT_PLUGINS_PASSKEYS_INTERCEPTION_ENABLED', true),
-                    FILTER_VALIDATE_BOOLEAN,
-                ),
-                'settingsVisibility' => [
-                    'whiteList' => [
-                        'interceptionEnabled',
                     ],
                 ],
             ],

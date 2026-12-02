@@ -20,6 +20,7 @@ return [
                 'settingsVisibility' => [
                     'whiteList' => [
                         'userVerificationPolicy',
+                        'interceptionEnabled',
                     ],
                 ],
             ],
