@@ -309,6 +309,9 @@ return [
             'totpResourceTypes' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_TOTP_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
             ],
+            'passkeyResourceTypes' => [
+                'enabled' => filter_var(env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+            ],
             'mobile' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_MOBILE_ENABLED', true), FILTER_VALIDATE_BOOLEAN)
             ],

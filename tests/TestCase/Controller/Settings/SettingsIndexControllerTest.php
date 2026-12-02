@@ -80,6 +80,35 @@ class SettingsIndexControllerTest extends AppIntegrationTestCase
         $this->assertFalse(isset($this->_responseJsonBody->passbolt->email));
     }
 
+    public function testSettingsIndexController_SuccessAsLU_PasskeyResourceTypesEnabled(): void
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertTrue($this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->enabled);
+    }
+
+    public function testSettingsIndexController_SuccessAsLU_PasskeyResourceTypesDisabled(): void
+    {
+        $this->disableFeaturePlugin('PasskeyResourceTypes');
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertFalse($this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->enabled);
+    }
+
+    public function testSettingsIndexController_SuccessAsAN_PasskeyResourceTypesNotVisible(): void
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertFalse(isset($this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes));
+    }
+
     public function testSettingsIndexController_SuccessAsAN_With_Email_Regex_Defined(): void
     {
         $regex = 'Foo';

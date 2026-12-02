@@ -19,6 +19,9 @@ namespace Passbolt\TotpResourceTypes\Test\TestCase\Service;
 
 use App\Test\Factory\ResourceFactory;
 use App\Test\Lib\AppTestCase;
+use Cake\Utility\Hash;
+use InvalidArgumentException;
+use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Service\ResourceTypesFinderService;
 use Passbolt\ResourceTypes\Test\Factory\ResourceTypeFactory;
 
@@ -86,6 +89,80 @@ class ResourceTypesFinderServiceTest extends AppTestCase
 
         $this->assertCount(1, $resourceTypes);
         $this->assertSame($resourceTypeNotDeletedId, $resourceTypes[0]['id']);
+    }
+
+    public function testResourceTypesFinderService_Find_Excludes_Optional_Resource_Types_By_Default()
+    {
+        ResourceTypeFactory::make()->standaloneTotp()->persist();
+        ResourceTypeFactory::make()->passwordDescriptionTotp()->persist();
+        ResourceTypeFactory::make()->v5Passkey()->persist();
+        $otherResourceTypeId = ResourceTypeFactory::make()->persist()->get('id');
+
+        $resourceTypes = $this->service->find()->all()->toArray();
+
+        $this->assertCount(1, $resourceTypes);
+        $this->assertSame($otherResourceTypeId, $resourceTypes[0]['id']);
+    }
+
+    public function testResourceTypesFinderService_IncludeSlugs_Passkey()
+    {
+        ResourceTypeFactory::make()->standaloneTotp()->persist();
+        $passkeyResourceTypeId = ResourceTypeFactory::make()->v5Passkey()->persist()->get('id');
+        $otherResourceTypeId = ResourceTypeFactory::make()->persist()->get('id');
+
+        $this->service->includeSlug(ResourceType::SLUG_V5_PASSKEY);
+        $resourceTypes = $this->service->find()->all()->toArray();
+
+        $this->assertEqualsCanonicalizing(
+            [$passkeyResourceTypeId, $otherResourceTypeId],
+            Hash::extract($resourceTypes, '{n}.id'),
+        );
+    }
+
+    public function testResourceTypesFinderService_IncludeSlugs_Totp_And_Passkey()
+    {
+        $standaloneTotpId = ResourceTypeFactory::make()->standaloneTotp()->persist()->get('id');
+        $passwordDescriptionTotpId = ResourceTypeFactory::make()->passwordDescriptionTotp()->persist()->get('id');
+        $passkeyResourceTypeId = ResourceTypeFactory::make()->v5Passkey()->persist()->get('id');
+
+        $this->service->includeSlug(ResourceType::SLUG_STANDALONE_TOTP);
+        $this->service->includeSlug(ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP);
+        $this->service->includeSlug(ResourceType::SLUG_V5_PASSKEY);
+        $resourceTypes = $this->service->find()->all()->toArray();
+
+        $this->assertEqualsCanonicalizing(
+            [$standaloneTotpId, $passwordDescriptionTotpId, $passkeyResourceTypeId],
+            Hash::extract($resourceTypes, '{n}.id'),
+        );
+    }
+
+    public function testResourceTypesFinderService_IncludeSlug_Twice()
+    {
+        $passkeyResourceTypeId = ResourceTypeFactory::make()->v5Passkey()->persist()->get('id');
+
+        $this->service->includeSlug(ResourceType::SLUG_V5_PASSKEY);
+        $this->service->includeSlug(ResourceType::SLUG_V5_PASSKEY);
+        $resourceTypes = $this->service->find()->all()->toArray();
+
+        $this->assertSame([$passkeyResourceTypeId], Hash::extract($resourceTypes, '{n}.id'));
+    }
+
+    public static function nonOptionalSlugs(): array
+    {
+        return [
+            [ResourceType::SLUG_V5_DEFAULT],
+            [ResourceType::SLUG_PASSWORD_AND_DESCRIPTION],
+            ['foo'],
+        ];
+    }
+
+    /**
+     * @dataProvider nonOptionalSlugs
+     */
+    public function testResourceTypesFinderService_IncludeSlug_Error_Not_Optional(string $slug)
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->service->includeSlug($slug);
     }
 
     public function testResourceTypesFinderService_Contain_Resources_Count()
