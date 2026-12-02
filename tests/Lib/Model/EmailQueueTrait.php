@@ -80,7 +80,6 @@ trait EmailQueueTrait
 
     /**
      * Not all email notifications are activated per default.
-     * Particularly on the cloud.
      * This method enables the activation of the provided email notification setting
      *
      * @param string $notificationSettingPath Notification path
