@@ -109,6 +109,38 @@ class SettingsIndexControllerTest extends AppIntegrationTestCase
         $this->assertFalse(isset($this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes));
     }
 
+    public function testSettingsIndexController_SuccessAsLU_PasskeyUserVerificationPolicyDefault(): void
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertSame('strict', $this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->userVerificationPolicy);
+    }
+
+    public function testSettingsIndexController_SuccessAsLU_PasskeyUserVerificationPolicyUserChoice(): void
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        Configure::write('passbolt.plugins.passkeyResourceTypes.userVerificationPolicy', 'user_choice');
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertSame('user_choice', $this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->userVerificationPolicy);
+    }
+
+    public function testSettingsIndexController_SuccessAsLU_PasskeyUserVerificationPolicyInvalidFallsBackToStrict(): void
+    {
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
+        Configure::write('passbolt.plugins.passkeyResourceTypes.userVerificationPolicy', 'sometimes');
+        $this->logInAsUser();
+        $this->getJson('/settings.json');
+        $this->assertSuccess();
+
+        $this->assertSame('strict', $this->_responseJsonBody->passbolt->plugins->passkeyResourceTypes->userVerificationPolicy);
+    }
+
     public function testSettingsIndexController_SuccessAsAN_With_Email_Regex_Defined(): void
     {
         $regex = 'Foo';
