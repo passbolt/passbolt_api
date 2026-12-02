@@ -97,7 +97,7 @@ class TestDataInsertCommandTest extends TestCase
         // Resources
         $this->assertEquals(50, ResourceFactory::count());
         // Resources Types
-        $this->assertEquals(11, ResourceTypeFactory::count());
+        $this->assertEquals(12, ResourceTypeFactory::count());
         // Permissions
         $this->assertEquals(861, PermissionFactory::count());
         // 32 of Permissions are Folders Permissions
@@ -210,7 +210,7 @@ class TestDataInsertCommandTest extends TestCase
         // Resources
         $this->assertEquals(32, ResourceFactory::count());
         // Resources Types
-        $this->assertEquals(11, ResourceTypeFactory::count());
+        $this->assertEquals(12, ResourceTypeFactory::count());
         // Permissions
         $this->assertEquals(60, PermissionFactory::count());
 
