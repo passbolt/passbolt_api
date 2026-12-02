@@ -90,7 +90,7 @@ class PasskeyVerificationSettingsPostControllerTest extends AppIntegrationTestCa
     {
         $this->disableFeaturePlugin('PasskeyResourceTypes');
         $this->logInAsUser();
-        $this->postJson('/account/settings/passkey-verification.json', ['value' => 'strict']);
+        $this->post('/account/settings/passkey-verification.json', ['value' => 'strict']);
 
         $this->assertResponseCode(404);
     }

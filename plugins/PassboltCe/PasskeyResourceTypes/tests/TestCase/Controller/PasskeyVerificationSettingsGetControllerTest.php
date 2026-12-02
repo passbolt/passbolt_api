@@ -64,7 +64,7 @@ class PasskeyVerificationSettingsGetControllerTest extends AppIntegrationTestCas
     {
         $this->disableFeaturePlugin('PasskeyResourceTypes');
         $this->logInAsUser();
-        $this->getJson('/account/settings/passkey-verification.json');
+        $this->get('/account/settings/passkey-verification.json');
 
         $this->assertResponseCode(404);
     }
