@@ -17,12 +17,39 @@ declare(strict_types=1);
 namespace Passbolt\PasskeyResourceTypes;
 
 use Cake\Core\BasePlugin;
+use Cake\Core\Configure;
 use Cake\Core\ContainerInterface;
+use Cake\Core\PluginApplicationInterface;
+use Passbolt\PasskeyResourceTypes\Service\PasskeyVerificationSettingsPostService;
 use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Service\ResourceTypesFinderInterface;
 
 class PasskeyResourceTypesPlugin extends BasePlugin
 {
+    public const PASSKEY_VERIFICATION_PROPERTY = 'passkey_verification';
+    public const PASSKEY_VERIFICATION_STRICT = 'strict';
+    public const PASSKEY_VERIFICATION_NON_STRICT = 'non_strict';
+    public const PASSKEY_VERIFICATION_PREFERENCES = [
+        self::PASSKEY_VERIFICATION_STRICT,
+        self::PASSKEY_VERIFICATION_NON_STRICT,
+    ];
+
+    /**
+     * @inheritDoc
+     */
+    public function bootstrap(PluginApplicationInterface $app): void
+    {
+        parent::bootstrap($app);
+
+        $policy = Configure::read(PasskeyVerificationSettingsPostService::USER_VERIFICATION_POLICY_CONFIG_KEY);
+        if (!in_array($policy, PasskeyVerificationSettingsPostService::USER_VERIFICATION_POLICIES, true)) {
+            Configure::write(
+                PasskeyVerificationSettingsPostService::USER_VERIFICATION_POLICY_CONFIG_KEY,
+                PasskeyVerificationSettingsPostService::USER_VERIFICATION_POLICY_STRICT,
+            );
+        }
+    }
+
     /**
      * @inheritDoc
      */
