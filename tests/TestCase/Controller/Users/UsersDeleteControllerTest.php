@@ -498,9 +498,9 @@ class UsersDeleteControllerTest extends AppIntegrationTestCase
         $groupUser = $this->GroupsUsers
             ->find()
             ->where([
-            'user_id' => $userB->id,
-            'group_id' => $group->id,
-        ])->firstOrFail();
+                'user_id' => $userB->id,
+                'group_id' => $group->id,
+            ])->firstOrFail();
 
         $transfer['managers'][] = ['id' => $groupUser->id, 'group_id' => $group->id];
         $this->deleteJson("/users/$userA->id.json", ['transfer' => $transfer]);
