@@ -95,7 +95,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Create_Error_Unauthenticated()
+    public function testScimSetSettingsController_Create_Error_Unauthenticated(): void
     {
         $this->postJson('/scim/settings.json');
 
@@ -107,7 +107,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testGetSettings_Error_NotJson()
+    public function testScimSetSettingsController_Error_NotJson(): void
     {
         $this->logInAsAdmin();
         $this->post('/scim/settings');
@@ -119,7 +119,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Create_SettingsAlreadySet()
+    public function testScimSetSettingsController_Create_SettingsAlreadySet(): void
     {
         $this->setupUpdate();
         $this->logInAsAdmin();
@@ -144,7 +144,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Create_Success()
+    public function testScimSetSettingsController_Create_Success(): void
     {
         $this->logInAsAdmin();
 
@@ -274,7 +274,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Update_Error_Unauthenticated()
+    public function testScimSetSettingsController_Update_Error_Unauthenticated(): void
     {
         $this->setupUpdate();
         $this->putJson("/scim/settings/{$this->current->id}.json");
@@ -287,7 +287,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Update_WrongUUID()
+    public function testScimSetSettingsController_Update_WrongUUID(): void
     {
         $this->setupUpdate();
         $this->logInAsAdmin();
@@ -312,7 +312,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Update_NotUUID()
+    public function testScimSetSettingsController_Update_NotUUID(): void
     {
         $this->setupUpdate();
         $this->logInAsAdmin();
@@ -336,7 +336,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimSetSettingsController_Update_Success()
+    public function testScimSetSettingsController_Update_Success(): void
     {
         $this->setupUpdate();
         $this->logInAsAdmin();
@@ -379,7 +379,7 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      * @return void
      * @throws \Exception
      */
-    public function testScimSetSettingsController_Update_Success_NoSecretToken()
+    public function testScimSetSettingsController_Update_Success_NoSecretToken(): void
     {
         $this->setupUpdate();
         $this->logInAsAdmin();
@@ -515,5 +515,50 @@ class ScimSetSettingsControllerTest extends ScimSettingsIntegrationTestCase
         $this->assertSuccess();
         $response = $this->_responseJsonBody;
         $this->assertSame($previousValues['expired'], $response->expired);
+    }
+
+    /**
+     * Test setSettings method: update operation success when the saved SCIM user is deleted
+     *
+     * @return void
+     * @throws \Exception
+     */
+    public function testScimSetSettingsController_Update_Success_ReplacesDeletedScimUser(): void
+    {
+        /** @var \App\Model\Entity\User $deletedUser */
+        $deletedUser = UserFactory::make(['deleted' => true])->admin()->persist();
+        $this->setupUpdate(['scim_user_id' => $deletedUser->id]);
+        $this->logInAsAdmin();
+
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->admin()->persist();
+
+        $this->putJson("/scim/settings/{$this->current->id}.json", ['scim_user_id' => $user->id]);
+
+        $this->assertSuccess();
+        $this->assertSame($user->id, $this->_responseJsonBody->scim_user_id);
+    }
+
+    /**
+     * Test setSettings method: update operation error when the selected SCIM user is deleted
+     *
+     * @return void
+     * @throws \Exception
+     */
+    public function testScimSetSettingsController_Update_Error_DeletedScimUser(): void
+    {
+        $this->setupUpdate();
+        $this->logInAsAdmin();
+
+        /** @var \App\Model\Entity\User $deletedUser */
+        $deletedUser = UserFactory::make(['deleted' => true])->admin()->persist();
+
+        $this->putJson("/scim/settings/{$this->current->id}.json", ['scim_user_id' => $deletedUser->id]);
+
+        $this->assertBadRequestError('Could not validate the SCIM settings.');
+        $this->assertSame(
+            ['activeAndEnabled' => 'The user is not active, disabled or does not exist.'],
+            $this->getResponseBodyAsArray()['scim_user_id'],
+        );
     }
 }

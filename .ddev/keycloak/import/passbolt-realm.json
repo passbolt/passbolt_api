@@ -1,0 +1,75 @@
+{
+    "realm": "passbolt",
+    "displayName": "Passbolt local development (DEV ONLY)",
+    "enabled": true,
+    "sslRequired": "external",
+    "registrationAllowed": false,
+    "loginWithEmailAllowed": true,
+    "duplicateEmailsAllowed": false,
+    "resetPasswordAllowed": false,
+    "clients": [
+        {
+            "clientId": "passbolt-client",
+            "name": "Passbolt local development",
+            "enabled": true,
+            "protocol": "openid-connect",
+            "publicClient": false,
+            "clientAuthenticatorType": "client-secret",
+            "secret": "passbolt-dev-only-client-secret",
+            "standardFlowEnabled": true,
+            "implicitFlowEnabled": false,
+            "directAccessGrantsEnabled": false,
+            "serviceAccountsEnabled": false,
+            "redirectUris": [
+                "${PASSBOLT_URL}/sso/oauth2/redirect"
+            ],
+            "webOrigins": [
+                "${PASSBOLT_URL}"
+            ],
+            "attributes": {
+                "oauth2.device.authorization.grant.enabled": "false",
+                "oidc.ciba.grant.enabled": "false"
+            }
+        }
+    ],
+    "users": [
+        {
+            "username": "admin@passbolt.com",
+            "email": "admin@passbolt.com",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Admin",
+            "lastName": "User",
+            "realmRoles": [
+                "default-roles-passbolt"
+            ],
+            "requiredActions": [],
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "admin@passbolt.com",
+                    "temporary": false
+                }
+            ]
+        },
+        {
+            "username": "ada@passbolt.com",
+            "email": "ada@passbolt.com",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Ada",
+            "lastName": "Lovelace",
+            "realmRoles": [
+                "default-roles-passbolt"
+            ],
+            "requiredActions": [],
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "ada@passbolt.com",
+                    "temporary": false
+                }
+            ]
+        }
+    ]
+}

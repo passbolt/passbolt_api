@@ -100,7 +100,7 @@ class AbstractMaxRecordsStrategyTest extends AppTestCase
         $strategy = new NonDeletedUsersMaxRecordsStrategy();
         $this->assertTrue($this->isAllowed($strategy));
 
-        // E.g. overwritten by the cloud after the strategy was created
+        // Configuration changed after the strategy was created
         Configure::write(NonDeletedUsersMaxRecordsStrategy::CONFIG_KEY, 1);
         $this->assertFalse($this->isAllowed($strategy));
     }

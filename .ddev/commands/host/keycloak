@@ -1,0 +1,25 @@
+#!/bin/bash
+
+## Description: Start or stop keycloak (IAM/SSO provider). The passbolt SSO settings come with the test data.
+## Usage: keycloak start|stop
+## Example: "ddev keycloak" (default is "start"), "ddev keycloak start", "ddev keycloak stop"
+## ExecRaw: false
+## Flags: []
+## AutocompleteTerms: ["start","stop"]
+
+if [ $# -eq 0 ]; then
+  ddev start --profiles=keycloak
+  exit
+fi
+
+case $1 in
+start)
+  ddev start --profiles=keycloak
+  ;;
+stop)
+  ddev stop --profiles=keycloak
+  ;;
+*)
+  echo "Invalid argument: $1"
+  ;;
+esac

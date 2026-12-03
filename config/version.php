@@ -1,8 +1,8 @@
 <?php
 return [
     'passbolt' => [
-        'version' => '5.18.0',
-        'name' => 'Superstylin',
+        'version' => '5.19.0-rc.1',
+        'name' => 'TBD',
     ],
     'php' => [
         'minVersion' => '8.2',

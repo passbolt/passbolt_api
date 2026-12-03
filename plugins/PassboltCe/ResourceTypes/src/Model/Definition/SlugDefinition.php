@@ -18,6 +18,14 @@ namespace Passbolt\ResourceTypes\Model\Definition;
 
 class SlugDefinition
 {
+    private const BASE64URL_PATTERN = '^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$';
+
+    // Lowercase domain name whose last label starts with a letter, which excludes IP addresses.
+    private const RP_ID_HOST_PATTERN = '(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\\.)*'
+        . '[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?';
+
+    private const RP_ID_MAX_LENGTH = 253;
+
     private static array $nameMetadataPropertySchemaV5 = [
         'type' => 'string',
         'maxLength' => 255,
@@ -189,6 +197,106 @@ class SlugDefinition
         'minLength' => 4,
         'maxLength' => 12,
         'pattern' => '^\d+$',
+    ];
+
+    private static array $passkeyUsernameMetadataPropertySchemaV5 = [
+        'type' => 'string',
+        'maxLength' => 255,
+    ];
+
+    private static array $passkeyMetadataPropertySchemaV5 = [
+        'type' => 'object',
+        'required' => ['rp_id', 'credential_id', 'user_handle', 'prf_support'],
+        'properties' => [
+            'rp_id' => [
+                'type' => 'string',
+                'minLength' => 1,
+                'maxLength' => self::RP_ID_MAX_LENGTH,
+                'pattern' => '^' . self::RP_ID_HOST_PATTERN . '$',
+            ],
+            'credential_id' => [
+                'type' => 'string',
+                'minLength' => 22,
+                'maxLength' => 1364,
+                'pattern' => self::BASE64URL_PATTERN,
+            ],
+            'user_handle' => [
+                'type' => 'string',
+                'minLength' => 2,
+                'maxLength' => 86,
+                'pattern' => self::BASE64URL_PATTERN,
+            ],
+            'prf_support' => [
+                'type' => 'boolean',
+            ],
+        ],
+    ];
+
+    private static array $passkeyResourceTypeSlugSecretPropertySchemaV5 = [
+        'type' => 'string',
+        'enum' => ['v5-passkey'],
+    ];
+
+    private static array $usernameSecretPropertySchemaV5 = [
+        'type' => 'string',
+        'maxLength' => 255,
+    ];
+
+    private static array $passkeySecretPropertySchemaV5 = [
+        'type' => 'object',
+        'required' => ['rp_id', 'credential_id', 'algorithm', 'private_key'],
+        'properties' => [
+            'rp_id' => [
+                'type' => 'string',
+                'minLength' => 1,
+                'maxLength' => self::RP_ID_MAX_LENGTH,
+                'pattern' => '^' . self::RP_ID_HOST_PATTERN . '$',
+            ],
+            'credential_id' => [
+                'type' => 'string',
+                'minLength' => 22,
+                'maxLength' => 1364,
+                'pattern' => self::BASE64URL_PATTERN,
+            ],
+            'algorithm' => [
+                'type' => 'integer',
+                'enum' => [-7],
+            ],
+            'private_key' => [
+                'type' => 'string',
+                'minLength' => 90,
+                'maxLength' => 256,
+                'pattern' => self::BASE64URL_PATTERN,
+            ],
+            'user_display_name' => [
+                'anyOf' => [
+                    ['type' => 'string', 'maxLength' => 255],
+                    ['type' => 'null'],
+                ],
+            ],
+            'hmac_credentials' => [
+                'type' => 'object',
+                'required' => ['algorithm', 'cred_with_uv', 'cred_without_uv'],
+                'properties' => [
+                    'algorithm' => [
+                        'type' => 'string',
+                        'enum' => ['hmac-sha256'],
+                    ],
+                    'cred_with_uv' => [
+                        'type' => 'string',
+                        'minLength' => 43,
+                        'maxLength' => 43,
+                        'pattern' => self::BASE64URL_PATTERN,
+                    ],
+                    'cred_without_uv' => [
+                        'type' => 'string',
+                        'minLength' => 43,
+                        'maxLength' => 43,
+                        'pattern' => self::BASE64URL_PATTERN,
+                    ],
+                ],
+            ],
+        ],
     ];
 
     /**
@@ -662,6 +770,37 @@ class SlugDefinition
                     'object_type' => self::$objectTypeSecretPropertySchemaV5,
                     'pin_code' => self::$pinCodeSecretPropertySchemaV5,
                     'description' => self::$descriptionSecretPropertySchemaV5,
+                ],
+            ],
+        ]);
+    }
+
+    /**
+     * @return string|false
+     */
+    public static function v5Passkey(): string|false
+    {
+        return json_encode([
+            'resource' => [
+                'type' => 'object',
+                'required' => ['name', 'username', 'passkey'],
+                'properties' => [
+                    'name' => self::$nameMetadataPropertySchemaV5,
+                    'username' => self::$passkeyUsernameMetadataPropertySchemaV5,
+                    'passkey' => self::$passkeyMetadataPropertySchemaV5,
+                    'uris' => self::$urisMetadataPropertySchemaV5,
+                    'description' => self::$descriptionMetadataPropertySchemaV5,
+                    'icon' => self::$iconMetadataPropertySchemaV5,
+                ],
+            ],
+            'secret' => [
+                'type' => 'object',
+                'required' => ['object_type', 'resource_type_slug', 'username', 'passkey'],
+                'properties' => [
+                    'object_type' => self::$objectTypeSecretPropertySchemaV5,
+                    'resource_type_slug' => self::$passkeyResourceTypeSlugSecretPropertySchemaV5,
+                    'username' => self::$usernameSecretPropertySchemaV5,
+                    'passkey' => self::$passkeySecretPropertySchemaV5,
                 ],
             ],
         ]);

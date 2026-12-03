@@ -21,7 +21,6 @@ use App\Controller\AppController;
 use App\Service\RecordsStrategy\ResourcesAddRecordsStrategyInterface;
 use App\Service\Resources\ResourcesAddService;
 use Cake\Core\Configure;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Metadata\Controller\Attribute\MetadataRequestToDto;
 use Passbolt\Metadata\Model\Dto\MetadataResourceDto;
 use Passbolt\Metadata\Service\MetadataResourcesRenderService;
@@ -90,7 +89,7 @@ class ResourcesAddController extends AppController
         /** @var \App\Model\Table\ResourcesTable $Resources */
         $Resources = $this->fetchTable('Resources');
         $resource = $Resources->findView($this->User->id(), $resource->id, $options)->firstOrFail();
-        $resource = FolderizableBehavior::unsetPersonalPropertyIfNull($resource->toArray());
+        $resource = $resource->toArray();
         $resource = (new MetadataResourcesRenderService())->renderResource($resource, $resourceDto->isV5());
 
         $this->success(__('The resource has been added successfully.'), $resource);

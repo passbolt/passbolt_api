@@ -50,12 +50,11 @@ class PermissionsHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\Permission> $records */
-        $records = $this->table->find()->all();
+        $query = $this->table->find();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-        }
+        $this->processInBatches($query, function (Permission $permission): void {
+            $this->canValidate($permission);
+        });
 
         return $this->getHealthchecks();
     }

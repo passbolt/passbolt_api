@@ -17,10 +17,12 @@ declare(strict_types=1);
 
 namespace Passbolt\Folders\Test\TestCase\Controller\Folders;
 
+use App\Test\Factory\UserFactory;
 use App\Test\Lib\Utility\PaginationTestTrait;
 use Cake\Utility\Hash;
 use Passbolt\Folders\Test\Factory\FolderFactory;
 use Passbolt\Folders\Test\Lib\FoldersIntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class FoldersIndexControllerPaginationTest extends FoldersIntegrationTestCase
 {
@@ -85,5 +87,56 @@ class FoldersIndexControllerPaginationTest extends FoldersIntegrationTestCase
         $this->assertSuccess();
         $this->assertCountPaginatedEntitiesEquals($expectedCurrent);
         $this->assertBodyContentIsSorted($path ?? 'name', $direction);
+    }
+
+    public static function foldersIndexSuccessPaginationValuesProvider(): array
+    {
+        return [
+            'no params' => ['', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+            'limit' => ['limit=3', 3, ['limit' => 3, 'page' => 1, 'count' => 10]],
+            'limit and page' => ['limit=3&page=2', 3, ['limit' => 3, 'page' => 2, 'count' => 10]],
+            'limit above items count' => ['limit=50', 10, ['limit' => 50, 'page' => 1, 'count' => 10]],
+            'limit equal to max' => ['limit=1000000', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+            'limit zero' => ['limit=0', 1, ['limit' => 1, 'page' => 1, 'count' => 10]],
+            'limit not numeric' => ['limit=abc', 1, ['limit' => 1, 'page' => 1, 'count' => 10]],
+            'sort' => ['sort=%1$s.name&direction=desc', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+            'legacy order' => ['order[]=%1$s.name DESC', 10, ['limit' => null, 'page' => 1, 'count' => 10]],
+        ];
+    }
+
+    #[DataProvider('foldersIndexSuccessPaginationValuesProvider')]
+    public function testFoldersIndexController_Success_Pagination(
+        string $query,
+        int $expectedItems,
+        array $expectedPagination,
+    ): void {
+        $user = UserFactory::make()->user()->persist();
+        FolderFactory::make(10)->withPermissionsFor([$user])->withFoldersRelationsFor([$user])->persist();
+
+        $this->logInAs($user);
+        $this->getJson('/folders.json?' . sprintf($query, 'Folders'));
+
+        $this->assertSuccess();
+        $this->assertCount($expectedItems, $this->getResponseBodyAsArray());
+        $this->assertSame($expectedPagination, $this->getHeadersAsArray()['pagination']);
+    }
+
+    public static function foldersIndexErrorPaginationValuesProvider(): array
+    {
+        return [
+            'page without limit' => ['page=2'],
+            'page past the end' => ['limit=3&page=9'],
+        ];
+    }
+
+    #[DataProvider('foldersIndexErrorPaginationValuesProvider')]
+    public function testFoldersIndexController_Error_Pagination(string $query): void
+    {
+        $user = $this->logInAsUser();
+        FolderFactory::make(10)->withPermissionsFor([$user])->withFoldersRelationsFor([$user])->persist();
+
+        $this->getJson('/folders.json?' . $query);
+
+        $this->assertResponseCode(404);
     }
 }

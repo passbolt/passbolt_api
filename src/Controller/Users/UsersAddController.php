@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace App\Controller\Users;
 
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\Role;
 use App\Model\Table\UsersTable;
 use App\Service\RecordsStrategy\UsersAddRecordsStrategyInterface;
@@ -58,7 +59,11 @@ class UsersAddController extends UsersRegisterController
         }
         $recordsStrategy->assertAllowed($this->User->getAccessControl());
         $data = $this->request->getData();
-        $user = $this->Users->register($data, $this->User->getAccessControl());
+        $user = $this->Users->register(
+            $data,
+            RegistrationOriginDto::SOURCE_MANUAL,
+            $this->User->getAccessControl(),
+        );
         $user = $this->Users->findView($user->id, Role::ADMIN)->first();
         $msg = __('The user was successfully added. This user now need to complete the setup.');
         $this->success($msg, $user);

@@ -43,7 +43,7 @@ class ScimSettingsFormTest extends AppTestCase
         unset($this->form);
     }
 
-    public function testExecuteDefault_EmptyData()
+    public function testScimSettingsForm_Default_Error_EmptyData(): void
     {
         $this->assertFalse($this->form->execute([]));
         $this->assertSame([
@@ -56,26 +56,24 @@ class ScimSettingsFormTest extends AppTestCase
         ], $this->form->getErrors());
     }
 
-    public function testExecuteDefault_InvalidData()
+    public function testScimSettingsForm_Default_Error_InvalidData_ScimUserNotChecked(): void
     {
         $this->assertFalse($this->form->execute([
             'scim_user_id' => 'b31c8ff3-805d-4f26-a690-15f5216ef9fc',
             'secret_token' => 'B4fncWvw5ha2brpcCh7NVSTMPa1AnEoufFonPMSy9fN',
         ]));
+        // The SCIM user is not checked, so settings with a broken SCIM user can be read
         $this->assertSame(
             [
             'secret_token' => [
                 'correctFormat' => 'The secret token format is incorrect.',
-            ],
-            'scim_user_id' => [
-                'activeAndEnabled' => 'The user is not active, disabled or does not exist.',
             ],
             ],
             $this->form->getErrors(),
         );
     }
 
-    public function testExecuteDefault_Valid()
+    public function testScimSettingsForm_Default_Success(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->active()->notDisabled()->admin()->persist();
@@ -87,7 +85,7 @@ class ScimSettingsFormTest extends AppTestCase
         $this->assertSame([], $this->form->getErrors());
     }
 
-    public function testExecuteUpdate_EmptyData()
+    public function testScimSettingsForm_Update_Error_EmptyData(): void
     {
         $this->assertFalse($this->form->execute([], ['validate' => 'update']));
         $this->assertSame([
@@ -97,7 +95,7 @@ class ScimSettingsFormTest extends AppTestCase
         ], $this->form->getErrors());
     }
 
-    public function testExecuteUpdate_InvalidData()
+    public function testScimSettingsForm_Update_Error_InvalidData(): void
     {
         $this->assertFalse($this->form->execute([
             'scim_user_id' => 'b31c8ff3-805d-4f26-a690-15f5216ef9fc',
@@ -117,7 +115,7 @@ class ScimSettingsFormTest extends AppTestCase
         ], $this->form->getErrors());
     }
 
-    public function testExecuteUpdate_Valid()
+    public function testScimSettingsForm_Update_Success(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->active()->notDisabled()->admin()->persist();
@@ -126,5 +124,19 @@ class ScimSettingsFormTest extends AppTestCase
             'secret_token' => 'pb_B4fncWvw5ha2brpcCh7NVSTMPa1AnEoufFonPMSy9fN',
         ], ['validate' => 'update']));
         $this->assertSame([], $this->form->getErrors());
+    }
+
+    public function testScimSettingsForm_Extended_Error_NonExistingScimUser(): void
+    {
+        $this->assertFalse($this->form->execute([
+            'scim_user_id' => 'b31c8ff3-805d-4f26-a690-15f5216ef9fc',
+            'setting_id' => '3a0132f2-99ec-477c-8696-e951bd6ae521',
+            'secret_token' => 'pb_B4fncWvw5ha2brpcCh7NVSTMPa1AnEoufFonPMSy9fN',
+        ], ['validate' => 'extended']));
+        $this->assertSame([
+            'scim_user_id' => [
+                'activeAndEnabled' => 'The user is not active, disabled or does not exist.',
+            ],
+        ], $this->form->getErrors());
     }
 }

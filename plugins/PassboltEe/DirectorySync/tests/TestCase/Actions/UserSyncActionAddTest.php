@@ -16,7 +16,9 @@ declare(strict_types=1);
  */
 namespace Passbolt\DirectorySync\Test\TestCase\Actions;
 
+use App\Model\Entity\AuthenticationToken;
 use App\Service\Resources\ResourcesExpireResourcesFallbackServiceService;
+use App\Test\Lib\Model\EmailQueueTrait;
 use App\Utility\UuidFactory;
 use Cake\I18n\DateTime;
 use Cake\ORM\TableRegistry;
@@ -25,10 +27,12 @@ use Passbolt\DirectorySync\Test\Utility\DirectorySyncDeprecatedIntegrationTestCa
 use Passbolt\DirectorySync\Test\Utility\Traits\AssertUsersTrait;
 use Passbolt\DirectorySync\Utility\Alias;
 use Passbolt\DirectorySync\Utility\DirectoryInterface;
+use PHPUnit\Framework\Attributes\Group;
 
 class UserSyncActionAddTest extends DirectorySyncDeprecatedIntegrationTestCase
 {
     use AssertUsersTrait;
+    use EmailQueueTrait;
 
     public function setUp(): void
     {
@@ -57,6 +61,31 @@ class UserSyncActionAddTest extends DirectorySyncDeprecatedIntegrationTestCase
         $this->assertUserExist($data->id, ['username' => 'neil@passbolt.com', 'active' => false, 'deleted' => false]);
         $this->assertDirectoryEntryExistsForUser(['username' => 'neil@passbolt.com', 'deleted' => false]);
         $this->assertDirectoryIgnoreEmpty();
+    }
+
+    #[Group('DirectorySync')]
+    #[Group('DirectorySyncUser')]
+    #[Group('DirectorySyncUserAdd')]
+    public function testDirectorySyncUserAdd_SetupComplete_AdminEmail(): void
+    {
+        $this->mockDirectoryUserData('neil', 'armstrong', 'neil@passbolt.com');
+        $reports = $this->action->execute();
+        $userId = $reports[0]->getData()->id;
+
+        $token = TableRegistry::getTableLocator()->get('AuthenticationTokens')->find()
+            ->where(['user_id' => $userId, 'type' => AuthenticationToken::TYPE_REGISTER, 'active' => true])
+            ->firstOrFail();
+        $this->postJson('/setup/complete/' . $userId . '.json', [
+            'authentication_token' => ['token' => $token->get('token')],
+            'gpgkey' => ['armored_key' => file_get_contents(FIXTURES . DS . 'Gpgkeys' . DS . 'ruth_public.key')],
+        ]);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited by the users directory synchronization (LDAP).',
+            'admin@passbolt.com',
+            template: 'AD/user_setup_complete',
+        );
     }
 
     /**

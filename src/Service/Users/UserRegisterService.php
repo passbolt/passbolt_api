@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Service\Users;
 
 use App\Controller\Users\UsersRegisterController;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\User;
 use App\Model\Table\UsersTable;
 use Cake\Event\EventDispatcherTrait;
@@ -58,7 +59,7 @@ class UserRegisterService implements UserRegisterServiceInterface
     public function register(): User
     {
         $data = $this->request->getData();
-        $user = $this->Users->register($data);
+        $user = $this->Users->register($data, RegistrationOriginDto::SOURCE_SELF_REGISTRATION);
 
         $this->dispatchEvent(UsersRegisterController::USERS_REGISTER_EVENT_NAME, [
             'user' => $user,
