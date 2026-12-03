@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## [5.19.0-test.1] - 2026-12-03
+## [5.19.0-rc.1] - 2026-12-03
 ### Added
 - PB-39524 Display a warning in the healthcheck if emails are stuck in the queue
 - PB-55614 Add the v5-passkey resource type

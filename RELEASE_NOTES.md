@@ -1,6 +1,6 @@
 Release song: TBD
 
-## [5.19.0-test.1] - 2026-12-03
+## [5.19.0-rc.1] - 2026-12-03
 ### Added
 - PB-39524 Display a warning in the healthcheck if emails are stuck in the queue
 - PB-55614 Add the v5-passkey resource type
