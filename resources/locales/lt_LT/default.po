@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
-"POT-Creation-Date: 2026-09-11 06:26+0000\n"
-"PO-Revision-Date: 2026-10-14 16:18\n"
+"POT-Creation-Date: 2026-12-03 11:34+0000\n"
+"PO-Revision-Date: 2026-12-03 15:17\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Lithuanian\n"
 "MIME-Version: 1.0\n"
@@ -136,6 +136,21 @@ msgstr "Buvo atnaujinti organizacijos pranešimų nustatymai."
 msgid "The supplied email notification settings are not valid"
 msgstr "Pateikti el. pašto pranešimų nustatymai negalioja"
 
+msgid "The email queue cron is healthy."
+msgstr ""
+
+msgid "There are unsent emails in the queue."
+msgstr ""
+
+msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
+msgstr ""
+
+msgid "The maximum number of emails to delete must be greater than zero."
+msgstr ""
+
+msgid "The chunk size must be between 1 and {0}."
+msgstr ""
+
 msgid "The allow CSV format setting is required."
 msgstr "Reikalingas CSV formato leidimo nustatymas."
 
@@ -160,6 +175,9 @@ msgstr "Objekto tipas turi būti vienas iš šių: {0}."
 msgid "The object identifier should be a valid UUID."
 msgstr "Objekto identifikatorius turi būti galiojantis UUID."
 
+msgid "Could not validate move data."
+msgstr "Nepavyko patvirtinti perkeltų duomenų."
+
 msgid "The object has been moved successfully."
 msgstr "Objektas sėkmingai perkeltas."
 
@@ -168,9 +186,6 @@ msgstr "Būtinas aplanko pirminis identifikatorius."
 
 msgid "The folder parent identifier should be a valid UUID."
 msgstr "Pirminio aplanko identifikatorius turi būti galiojantis UUID."
-
-msgid "Could not validate move data."
-msgstr "Nepavyko patvirtinti perkeltų duomenų."
 
 msgid "The folder identifier should be a valid UUID."
 msgstr "Aplanko identifikatorius turi būti galiojantis UUID."
@@ -925,6 +940,9 @@ msgstr "Bežinių raktų bendrinimas"
 msgid "The metadata private key data must be an array."
 msgstr "Metaduomenų privataus rakto duomenys turi būti masyvas."
 
+msgid "Resource metadata key type is invalid."
+msgstr "Ištekliaus metaduomenų rakto tipas neteisingas."
+
 msgid "No resource type mapping for ID '{0}'"
 msgstr "Nerasta ištekliaus tipo atitikties ID \"{0}\""
 
@@ -1516,6 +1534,12 @@ msgstr "Autentifikavimo prieigos raktas neaktyvus."
 msgid "The authentication token is expired."
 msgstr "Baigėsi autentifikavimo prieigos raktas."
 
+msgid "A delegated state is required."
+msgstr ""
+
+msgid "The delegated state is not valid."
+msgstr ""
+
 msgid "Unable to authenticate to Duo."
 msgstr "Nepavyko autentifikuoti su „Duo“."
 
@@ -1588,6 +1612,18 @@ msgstr "Nenustatyti kelių veiksnių autentifikavimo nustatymai vartotojui."
 msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "Kelių veiksnių autentifikavimo nustatymai vartotojui buvo ištrinti."
 
+msgid "The delegated token is not valid."
+msgstr ""
+
+msgid "The delegated secret is not valid."
+msgstr ""
+
+msgid "Page not found."
+msgstr "Puslapis nerastas."
+
+msgid "The credential identifier should be a valid UUID."
+msgstr ""
+
 msgid "Please setup the Yubikey settings."
 msgstr "Nustatykite „Yubikey“ nustatymus."
 
@@ -1636,6 +1672,63 @@ msgstr "Vienkartinis slaptažodis turi būti sudarytas tik iš skaičių."
 msgid "The OTP should be at least {0} characters long."
 msgstr "Vienkartinis slaptažodis turi būti bent {0} simbolių ilgio."
 
+msgid "A credential id is required."
+msgstr ""
+
+msgid "The credential id should not be empty."
+msgstr ""
+
+msgid "A credential raw id is required."
+msgstr ""
+
+msgid "The credential raw id should not be empty."
+msgstr ""
+
+msgid "A credential type is required."
+msgstr ""
+
+msgid "The credential type should be \"public-key\"."
+msgstr ""
+
+msgid "A credential response is required."
+msgstr ""
+
+msgid "The credential response should not be empty."
+msgstr ""
+
+msgid "The ceremony handle should be a valid UUID."
+msgstr ""
+
+msgid "A ceremony handle is required."
+msgstr ""
+
+msgid "The ceremony handle should not be empty."
+msgstr ""
+
+msgid "The credential payload should be a valid WebAuthn response."
+msgstr ""
+
+msgid "A credential payload is required."
+msgstr ""
+
+msgid "The credential payload should not be empty."
+msgstr ""
+
+msgid "The name should be a valid UTF-8 string."
+msgstr ""
+
+msgid "A credential name is required."
+msgstr ""
+
+msgid "The credential name should not be empty."
+msgstr ""
+
+msgid "The WebAuthn setup payload is not valid."
+msgstr ""
+
+msgid "The WebAuthn verify payload is not valid."
+msgstr ""
+
 msgid "This yubikey is not associated with this user."
 msgstr "Šis yubikey nesusietas su šiuo vartotoju."
 
@@ -1645,6 +1738,12 @@ msgstr "Nepateikta \"Duo\" klaida"
 msgid "No Duo error description provided"
 msgstr "Nepateiktas \"Duo\" klaidos aprašymas"
 
+msgid "{0} has been suspended"
+msgstr "{0} buvo sustabdyta"
+
+msgid "Your account has been suspended"
+msgstr "Jūsų paskyra buvo sustabdyta"
+
 msgid "Your multi-factor authentication settings were reset by you."
 msgstr "Jūs iš naujo nustatėte kelių veiksnių autentifikavimo nustatymus."
 
@@ -1653,6 +1752,24 @@ msgstr "Kelių veiksnių autentifikavimo nustatymai buvo nustatyti iš naujo."
 
 msgid "Your multi-factor authentication settings were reset by an administrator."
 msgstr "Administratorius iš naujo nustatė kelių veiksnių autentifikavimo nustatymus."
+
+msgid "A new MFA passkey was added to your account."
+msgstr ""
+
+msgid "New MFA passkey enrolled."
+msgstr ""
+
+msgid "An MFA passkey was removed from your account."
+msgstr ""
+
+msgid "MFA passkey removed."
+msgstr ""
+
+msgid "The send on MFA disabled user setting should be a boolean."
+msgstr ""
+
+msgid "The send on MFA disabled admin setting should be a boolean."
+msgstr ""
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "Tokenas turėtų nurodyti aktyvų „Duo“ atgalinio iškvietimo autentifikavimo tokeną."
@@ -1684,8 +1801,29 @@ msgstr "Nepavyko patvirtinti „Duo“ kodo su „Duo“ paslauga."
 msgid "The duo authentication origin endpoint does not match the organization setting duo hostname."
 msgstr "„Duo“ autentifikacijos kilmės įėjimo taškas nesutampa su organizacijos nustatytu „Duo“ pagrindinio kompiuterio pavadinimu."
 
-msgid "The duo authentication subscriber does not match the operator username."
-msgstr "„Duo“ autentifikacijos prenumeratorius nesutampa su operatoriaus vartotojo vardu."
+msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
+msgstr ""
+
+msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
+msgstr ""
+
+msgid "Duo is not enabled, the Duo subscriber verification does not apply."
+msgstr ""
+
+msgid "Duo subscriber verification is enabled."
+msgstr ""
+
+msgid "Duo is enabled but the Duo subscriber verification is disabled."
+msgstr ""
+
+msgid "Enable it in Administration > Multi-factor authentication > Duo."
+msgstr ""
+
+msgid "Users whose Duo account does not match their passbolt username will be locked out."
+msgstr ""
+
+msgid "Read the documentation before enabling it: {0}"
+msgstr ""
 
 msgid "No configuration set for Duo client ID."
 msgstr "Nenustatyta konfigūracija „Duo“ kliento identifikatoriui."
@@ -1705,6 +1843,9 @@ msgstr "Tai nėra galiojantis „Duo“ API pagrindinio kompiuterio pavadinimas.
 msgid "This is not a valid Duo client ID."
 msgstr "Tai nėra galiojantis „Duo“ kliento identifikatorius."
 
+msgid "The Duo subscriber verification should be a boolean."
+msgstr ""
+
 msgid "Cannot verify Duo settings."
 msgstr "Nepavyksta patikrinti „Duo“ nustatymų."
 
@@ -1716,6 +1857,54 @@ msgstr "Nuosavybė {0} matoma tik administratoriams."
 
 msgid "The MFA token provided does not exist or is inactive."
 msgstr "Pateiktas MFA prieigos raktas neegzistuoja arba yra neaktyvus."
+
+msgid "The ceremony options are missing or corrupted."
+msgstr ""
+
+msgid "The credential does not exist."
+msgstr ""
+
+msgid "A credential with this name already exists for this user."
+msgstr ""
+
+msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
+msgstr ""
+
+msgid "This authenticator is not permitted by the organization policy."
+msgstr ""
+
+msgid "This authenticator has been blocked by the organization policy."
+msgstr ""
+
+msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
+msgstr ""
+
+msgid "The WebAuthn credential could not be saved."
+msgstr ""
+
+msgid "The credential payload is not a valid WebAuthn response."
+msgstr ""
+
+msgid "The credential response is not an assertion."
+msgstr ""
+
+msgid "The WebAuthn credential is not recognised."
+msgstr ""
+
+msgid "The WebAuthn credential is not allowed for this ceremony."
+msgstr ""
+
+msgid "The WebAuthn assertion failed to validate."
+msgstr ""
+
+msgid "The WebAuthn assertion failed clone detection."
+msgstr ""
+
+msgid "The credential response is not an attestation."
+msgstr ""
+
+msgid "The WebAuthn attestation failed to validate."
+msgstr ""
 
 msgid "No MFA provider set."
 msgstr "Kelių veiksnių autentifikavimo teikėjas nenustatytas."
@@ -1774,17 +1963,44 @@ msgstr "Įveskite šešių skaitmenų skaičių, pateiktą telefone arba planše
 msgid "Remember this device for a month."
 msgstr "Prisiminkite šį įrenginį mėnesį."
 
+msgid "This verification link is no longer valid."
+msgstr ""
+
+msgid "It has already been used, or it expired. Start the verification again from the application."
+msgstr ""
+
+msgid "Return to app"
+msgstr ""
+
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "Įjunkite yubikey ir uždėkite pirštą."
-
-msgid "verify"
-msgstr "patikrinti"
 
 msgid "Sign-in with Duo"
 msgstr "Prisijungti su „Duo“"
 
+msgid "verify"
+msgstr "patikrinti"
+
 msgid "Or try with another provider"
 msgstr "Arba pabandykite su kitu teikėju"
+
+msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "This user will not be able to sign in to passbolt and receive email notifications."
+msgstr "Šis vartotojas nebegalės prisijungti prie Passbolt ir gauti el. laiškų pranešimų."
+
+msgid "Review the activity of this account before you restore the access."
+msgstr ""
+
+msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "You are not able to sign in to passbolt and receive email notifications."
+msgstr "Jūs nebegalite prisijungti prie Passbolt ir gauti el. laiškų pranešimų."
+
+msgid "Please contact your administrator to restore your access."
+msgstr ""
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "Jūsų kelių veiksnių autentifikavimas išjungtas."
@@ -1794,6 +2010,15 @@ msgstr "Administratorius iš naujo nustatė kelių veiksnių autentifikavimo nus
 
 msgid "Please contact your administrator if you didn't request this action."
 msgstr "Jei neprašėte šio veiksmo, susisiekite su administratoriumi."
+
+msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
+msgstr ""
+
+msgid "If you did not perform this action, please contact your administrator immediately."
+msgstr ""
+
+msgid "The MFA passkey named \"{0}\" was removed from your account."
+msgstr ""
 
 msgid "The setting should be a valid integer."
 msgstr "Nustatymas turi būti galiojantis sveikasis skaičius."
@@ -1896,6 +2121,12 @@ msgstr "Duomenų saugojimo laikotarpis: {0} dienų"
 
 msgid "Maximum number of offline items (per user): {0}"
 msgstr "Maksimalus neprisijungus pasiekiamų elementų skaičius (vienam naudotojui): {0}"
+
+msgid "The organization policy does not let users choose the passkey verification."
+msgstr ""
+
+msgid "The passkey verification should be one of the following: {0}."
+msgstr ""
 
 msgid "The automatic_expiry field must be true."
 msgstr "Laukas automatic_expiry turi būti true."
@@ -2331,6 +2562,9 @@ msgstr "Nepavyko ištrinti ištekliaus tipo."
 
 msgid "The resource type is not deleted."
 msgstr "Ištekliaus tipas nėra ištrintas."
+
+msgid "The resource type slug should be one of the optional ones."
+msgstr ""
 
 msgid "The max revisions should be a valid integer."
 msgstr "Didžiausias peržiūrų skaičius turi būti galiojantis sveikasis skaičius."
@@ -4333,6 +4567,12 @@ msgstr "Slaptažodžio politikos nustatymus atnaujino {0}."
 msgid "you"
 msgstr "jūs "
 
+msgid "The SCIM secret token is expired."
+msgstr ""
+
+msgid "The SCIM secret token is expired, you are requested to rotate it."
+msgstr "SCIM slaptas tokenas yra pasibaigęs, prašome jį pakeisti."
+
 msgid "The SCIM setting id should be a valid UUID."
 msgstr "SCIM nustatymo identifikatorius turi būti galiojantis UUID."
 
@@ -4353,9 +4593,6 @@ msgstr "SCIM nustatymų ID neturėtų būti tuščias."
 
 msgid "The ID for the SCIM settings should be a valid UUID."
 msgstr "SCIM nustatymų ID turi būti galiojantis UUID."
-
-msgid "The SCIM secret token is expired, you are requested to rotate it."
-msgstr "SCIM slaptas tokenas yra pasibaigęs, prašome jį pakeisti."
 
 msgid "Simultaneous SCIM and session authentication is not permitted."
 msgstr "Simultaniškas SCIM ir sesijos autentifikavimas neleidžiamas."
@@ -4378,6 +4615,12 @@ msgstr "Grupės"
 msgid "The secret token format is incorrect."
 msgstr "Slapto prieigos tokeno formatas neteisingas."
 
+msgid "The SCIM secret token has expired"
+msgstr ""
+
+msgid "The SCIM secret token is about to expire"
+msgstr ""
+
 msgid "SCIM plugin is enabled."
 msgstr "SCIM papildinys įjungtas."
 
@@ -4389,6 +4632,33 @@ msgstr "SCIM slaptas tokenas nėra pasibaigęs."
 
 msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "Pakeiskite SCIM slaptą tokeną administravimo nustatymuose."
+
+msgid "The SCIM secret token is not about to expire."
+msgstr ""
+
+msgid "The SCIM secret token will expire soon, you are requested to rotate it."
+msgstr ""
+
+msgid "The SCIM user is not defined, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not active, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is deleted, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not an administrator."
+msgstr ""
+
+msgid "The SCIM user is suspended."
+msgstr ""
+
+msgid "The SCIM user is an active administrator, not deleted and not suspended."
+msgstr ""
+
+msgid "Select another administrator as SCIM user in the administration settings."
+msgstr ""
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "Nepavyko iššifruoti SCIM nustatymų naudojant serverio GPG raktą."
@@ -4417,6 +4687,9 @@ msgstr "URL esantis uuid nesutampa su jokiu žinomu nustatymo įrašu."
 msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "SCIM slapto tokeno galiojimo pabaigos konfigūracija yra netinkama."
 
+msgid "The server is busy, please try after some time."
+msgstr ""
+
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "Konfigūracijos nustatymuose trūksta SCIM naudotojo arba jis netinkamas"
 
@@ -4440,6 +4713,21 @@ msgstr "Netinkama schema"
 
 msgid "Invalid ResourceType"
 msgstr "Netinkamas ResourceType"
+
+msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
+msgstr ""
+
+msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
+msgstr ""
+
+msgid "Open SCIM settings"
+msgstr ""
+
+msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
+msgstr ""
+
+msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
+msgstr ""
 
 msgid "SsoRecover plugin is disabled."
 msgstr "SsoRecover įskiepis išjungtas."
@@ -4939,6 +5227,12 @@ msgstr "Nepavyko perskaityti viešojo rakto iš sertifikato: {0}"
 msgid "Failed to public key properties from certificate: {0}"
 msgstr "Nepavyko gauti viešojo rakto savybių iš sertifikato: {0}"
 
+msgid "The provider address is not a valid host name or IP address ({0})."
+msgstr ""
+
+msgid "The provider address could not be resolved ({0})."
+msgstr ""
+
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "Teikėjo adresas atitinka užblokuotą vietinio saito arba metaduomenų diapazoną ({0})."
 
@@ -5239,6 +5533,9 @@ msgstr "Būtina bendrinama būsena."
 msgid "The tag metadata OpenPGP message cannot be parsed or is not for the intended recipient."
 msgstr "Negalima išanalizuoti žymos metaduomenų \"OpenPGP\" pranešimo arba jis skirtas kitam gavėjui."
 
+msgid "Shared tags must use a shared metadata key."
+msgstr ""
+
 msgid "Error while building tag DTO."
 msgstr "Klaida kuriant žymos DTO."
 
@@ -5347,9 +5644,6 @@ msgstr "neteisingas prieigos rakto duomenų ilgis."
 msgid "There is no user associated with this key."
 msgstr "Nėra vartotojo, susieto su šiuo raktu."
 
-msgid "Page not found."
-msgstr "Puslapis nerastas."
-
 msgid "Please use .json extension in URL or accept application/json."
 msgstr "Naudokite .json plėtinį URL adrese arba priimkite application/json."
 
@@ -5388,6 +5682,9 @@ msgstr "Neteisingas užsakymas. „{0}“ nėra leidžiamų užsakymų sąraše.
 
 msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "Neteisingas užsakymas. „{0}“ nėra galiojantis užsakymas."
+
+msgid "The pagination \"{0}\" config should be a positive integer."
+msgstr ""
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "Neteisingas užsakymas. „{0}“ nėra tinkamas laukas."
@@ -5515,6 +5812,9 @@ msgstr "Grupės negalima ištrinti."
 msgid "The permissions identifiers must be valid UUID."
 msgstr "Leidimų identifikatoriai turi būti galiojantys UUID."
 
+msgid "The group is being modified by another operation, please try again later."
+msgstr ""
+
 msgid "The group id is not valid."
 msgstr "Grupės id negalioja."
 
@@ -5581,9 +5881,6 @@ msgstr "Tik svečiams leidžiama pradėti sąranką."
 msgid "You are not authorized to share this resource."
 msgstr "Jūs neturite teisės dalintis šiuo šaltiniu."
 
-msgid "Resource metadata key type is invalid."
-msgstr "Ištekliaus metaduomenų rakto tipas neteisingas."
-
 msgid "Only administrators can add new users."
 msgstr "Tik administratoriai gali pridėti naujų vartotojų."
 
@@ -5601,12 +5898,6 @@ msgstr "Jums neleidžiama ištrinti savęs."
 
 msgid "The user does not exist or has been already deleted."
 msgstr "Vartotojo nėra arba jis jau ištrintas."
-
-msgid "The user cannot be deleted."
-msgstr "Vartotojo negalima ištrinti."
-
-msgid "The groups users identifiers must be valid UUID."
-msgstr "Grupių naudotojų identifikatoriai turi būti galiojantys UUID."
 
 msgid "Could not find the user data after save. Maybe it has been deleted in the meantime."
 msgstr "Po išsaugojimo nepavyko rasti vartotojo duomenų. Gal tuo tarpu jis buvo ištrintas."
@@ -5653,8 +5944,20 @@ msgstr "Duomenų bazėje administratoriaus nerasta."
 msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "Konfigūracija \"{0}\" turi būti galiojanti ir netuščia eilutė."
 
+msgid "HTTP method override is not allowed."
+msgstr ""
+
+msgid "The registration source is not valid."
+msgstr ""
+
+msgid "A register token is expected."
+msgstr ""
+
 msgid "Invalid expiry time {0}."
 msgstr "Neteisingas galiojimo laikas {0}.\n"
+
+msgid "The secret must be encrypted for the recipient user."
+msgstr ""
 
 msgid "The user role ID must not be of the guest role."
 msgstr "Vartotojo vaidmens ID negali būti svečio vaidmens."
@@ -5682,6 +5985,9 @@ msgstr "Reikalingas failas."
 
 msgid "The file should not be empty"
 msgstr "Failas neturėtų būti tuščias"
+
+msgid "The file should be a valid uploaded file."
+msgstr ""
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "Failo mime tipas turi būti vienas iš šių: {0}."
@@ -6085,6 +6391,39 @@ msgstr "Vartotojas neturėtų būti vienintelis grupės (-ių) valdytojas, perdu
 msgid "Could not delete the user {0}, please try again later."
 msgstr "Nepavyko ištrinti naudotojo {0}, bandykite dar kartą vėliau."
 
+msgid "The credential type should not be empty."
+msgstr ""
+
+msgid "The credential type length should be maximum {0} characters."
+msgstr ""
+
+msgid "The credential type must be \"{0}\"."
+msgstr ""
+
+msgid "The credential id should be a valid ASCII string."
+msgstr ""
+
+msgid "The credential id length should be maximum {0} characters."
+msgstr ""
+
+msgid "A credential data is required."
+msgstr ""
+
+msgid "The credential data should not be empty."
+msgstr ""
+
+msgid "The credential data should be a valid WebAuthn credential record."
+msgstr ""
+
+msgid "The sign count should be a non-negative integer."
+msgstr ""
+
+msgid "A sign count is required."
+msgstr ""
+
+msgid "This credential is already registered."
+msgstr ""
+
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "Šarvuotas raktas turėtų būti galiojantis ASCII šarvuotas „OpenPGP“ raktas."
 
@@ -6226,9 +6565,6 @@ msgstr "{0} pasidalijo ištekliumi {1}"
 msgid "{0} shared a resource"
 msgstr "{0} pasidalijo ištekliumi"
 
-msgid "Your account has been suspended"
-msgstr "Jūsų paskyra buvo sustabdyta"
-
 msgid "{0}'s admin role has been revoked"
 msgstr "{0} administratoriaus vaidmuo buvo atšauktas"
 
@@ -6246,9 +6582,6 @@ msgstr "{0} ištrynė administratorių {1}"
 
 msgid "{0} deleted user {1}"
 msgstr "{0} ištrynė naudotoją {1}"
-
-msgid "{0} has been suspended"
-msgstr "{0} buvo sustabdyta"
 
 msgid "Your role has been updated"
 msgstr "Jūsų vaidmuo buvo atnaujintas"
@@ -6541,6 +6874,15 @@ msgstr "App.fullBaseUrl nenustatytas į HTTPS."
 msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "Patikrinkite App.fullBaseUrl url schemą faile {0}."
 
+msgid "Proxy support is disabled or trusted proxies are set."
+msgstr ""
+
+msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
+msgstr ""
+
+msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
+msgstr ""
+
 msgid "The application config file is present"
 msgstr "Programos konfigūracijos failas yra"
 
@@ -6582,6 +6924,30 @@ msgstr "Derinimo režimas įjungtas."
 
 msgid "Set debug to false in {0}"
 msgstr "Nustatykite debug į false faile {0}"
+
+msgid "The healthcheck exclusion configuration is valid."
+msgstr ""
+
+msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
+msgstr ""
+
+msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
+msgstr ""
+
+msgid "Check the healthcheck exclusion settings in {0}."
+msgstr ""
+
+msgid "Or set the {0} and {1} environment variables."
+msgstr ""
+
+msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
+msgstr ""
+
+msgid "The value must be a valid key. {0} not valid."
+msgstr ""
+
+msgid "The value must be a valid domain. {0} not valid."
+msgstr ""
 
 msgid "Full base url is set to {0}"
 msgstr "Pilnas bazinis url nustatytas į {0}"
@@ -6982,6 +7348,12 @@ msgstr "JWT autentifikavimas"
 msgid "SSL Certificate"
 msgstr "SSL sertifikatas"
 
+msgid "Multi-factor authentication"
+msgstr ""
+
+msgid "Email queue"
+msgstr ""
+
 msgid "The {0} plugin is enabled."
 msgstr "Įjungtas įskiepis {0}."
 
@@ -7120,6 +7492,24 @@ msgstr "Nepavyko patvirtinti profilio {0}. {1}"
 msgid "Validation success for profile {0}"
 msgstr "Sėkmingas profilio {0} patvirtinimas"
 
+msgid "The maximum number of deleted groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted users for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of users for this organization has been reached."
+msgstr ""
+
 msgid "Could not validate resource data."
 msgstr "Nepavyko patvirtinti išteklių duomenų."
 
@@ -7201,6 +7591,12 @@ msgstr "Nepavyko patvirtinti slapto {0}. {1}"
 msgid "Validation success for secret {0}"
 msgstr "Sėkmingas slapto {0} patvirtinimas"
 
+msgid "Secret {0} is encrypted for its recipient."
+msgstr ""
+
+msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
+msgstr ""
+
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "Reikalingos visų vartotojų, turinčių prieigą prie išteklių, paslaptys."
 
@@ -7218,6 +7614,9 @@ msgstr "Pateiktas raktas nepriklauso nurodytam vartotojui."
 
 msgid "The user does not exist or is not active or is disabled."
 msgstr "Vartotojo nėra, jis neaktyvus arba sustabdytas."
+
+msgid "The setup must be completed before getting the registration origin."
+msgstr ""
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "Vartotojo nėra, jis jau yra aktyvus arba buvo ištrintas."
@@ -7246,6 +7645,12 @@ msgstr "Pirmiausia užsiregistruokite ir užbaikite sąranką."
 msgid "This user has been disabled."
 msgstr "Šis vartotojas buvo išjungtas."
 
+msgid "The user cannot be deleted."
+msgstr "Vartotojo negalima ištrinti."
+
+msgid "The groups users identifiers must be valid UUID."
+msgstr "Grupių naudotojų identifikatoriai turi būti galiojantys UUID."
+
 msgid "The username {0} is a duplicate."
 msgstr "Vartotojo vardas {0} jau naudojamas."
 
@@ -7257,6 +7662,12 @@ msgstr "Sėkmingas naudotojo {0} patvirtinimas"
 
 msgid "The directory {0} cannot be deleted"
 msgstr "Katalogas {0} negali buti ištrintas"
+
+msgid "The batch size should be greater than 0."
+msgstr ""
+
+msgid "The query to process in batches should not have an {0} clause."
+msgstr ""
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "Raktas {0} negali būti naudojamas šifruoti."
@@ -7326,6 +7737,15 @@ msgstr "Tai nėra galiojantis OpenPGP šarvuotas žymeklis."
 
 msgid "The key {0} was not found in the keyring"
 msgstr "Raktas {0} nerastas raktų pakabuke"
+
+msgid "Passkeys require a valid full base URL to be configured."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a valid domain name."
+msgstr ""
 
 msgid "Error"
 msgstr "Klaida"
@@ -7399,9 +7819,6 @@ msgstr "Paskyra sustabdyta"
 msgid "Your account has been suspended."
 msgstr "Jūsų paskyra buvo sustabdyta."
 
-msgid "You are not able to sign in to passbolt and receive email notifications."
-msgstr "Jūs nebegalite prisijungti prie Passbolt ir gauti el. laiškų pranešimų."
-
 msgid "Other users can still share resources with you and add you to a group."
 msgstr "Kiti vartotojai vis dar gali su jumis bendrinti išteklius ir pridėti jus į grupę."
 
@@ -7444,9 +7861,6 @@ msgstr "Vartotojas sustabdytas"
 msgid "The user {0} has been suspended."
 msgstr "Vartotojo {0} paskyra buvo sustabdyta."
 
-msgid "This user will not be able to sign in to passbolt and receive email notifications."
-msgstr "Šis vartotojas nebegalės prisijungti prie Passbolt ir gauti el. laiškų pranešimų."
-
 msgid "Other users can share resources and add this user to a group."
 msgstr "Kiti vartotojai gali bendrinti išteklius ir pridėti šį vartotoją į grupę."
 
@@ -7465,11 +7879,20 @@ msgstr "{0} ką tik suaktyvino savo paskyrą \"passbolt\"!"
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr "Dabar vartotojas yra aktyvus „passbolt'e“ ir galite su juo dalintis slaptažodžiais."
 
-msgid "This user was invited by you {0}."
-msgstr "Šį naudotoją pakvietėte jūs {0}."
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr ""
+
+msgid "This user was invited by SCIM provisioning."
+msgstr ""
+
+msgid "This user was invited from the command line."
+msgstr ""
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "Šis vartotojas užsiregistravo pats, nes įjungta vieša registracija."
+
+msgid "This user was invited by you {0}."
+msgstr "Šį naudotoją pakvietėte jūs {0}."
 
 msgid "This user was invited by {0} {1}."
 msgstr "Šį naudotoją pakvietė {0} {1}."

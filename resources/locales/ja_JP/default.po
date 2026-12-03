@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
-"POT-Creation-Date: 2026-09-11 06:26+0000\n"
-"PO-Revision-Date: 2026-10-14 16:18\n"
+"POT-Creation-Date: 2026-12-03 11:34+0000\n"
+"PO-Revision-Date: 2026-12-03 15:17\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -136,6 +136,21 @@ msgstr "組織の通知設定が更新されました"
 msgid "The supplied email notification settings are not valid"
 msgstr "指定されたメール通知設定は有効ではありません"
 
+msgid "The email queue cron is healthy."
+msgstr ""
+
+msgid "There are unsent emails in the queue."
+msgstr ""
+
+msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
+msgstr ""
+
+msgid "The maximum number of emails to delete must be greater than zero."
+msgstr ""
+
+msgid "The chunk size must be between 1 and {0}."
+msgstr ""
+
 msgid "The allow CSV format setting is required."
 msgstr "CSV形式の許可設定が必要です。"
 
@@ -160,6 +175,9 @@ msgstr "オブジェクト型は次のいずれかでなければなりません
 msgid "The object identifier should be a valid UUID."
 msgstr "オブジェクト識別子は有効なUUIDでなければなりません。"
 
+msgid "Could not validate move data."
+msgstr "移動データを検証できませんでした。"
+
 msgid "The object has been moved successfully."
 msgstr "オブジェクトが正常に移動されました。"
 
@@ -168,9 +186,6 @@ msgstr "フォルダの親識別子が必要です。"
 
 msgid "The folder parent identifier should be a valid UUID."
 msgstr "フォルダの親識別子は有効なUUIDでなければなりません。"
-
-msgid "Could not validate move data."
-msgstr "移動データを検証できませんでした。"
 
 msgid "The folder identifier should be a valid UUID."
 msgstr "フォルダ識別子は有効なUUIDでなければなりません。"
@@ -925,6 +940,9 @@ msgstr "ゼロナレッジ鍵共有"
 msgid "The metadata private key data must be an array."
 msgstr "メタデータ秘密鍵データは配列である必要があります。"
 
+msgid "Resource metadata key type is invalid."
+msgstr "リソースメタデータのキータイプが無効です。"
+
 msgid "No resource type mapping for ID '{0}'"
 msgstr "ID「{0}」に対するリソースタイプのマッピングがありません"
 
@@ -1516,6 +1534,12 @@ msgstr "認証トークンがアクティブではありません。"
 msgid "The authentication token is expired."
 msgstr "認証トークンが期限切れです。"
 
+msgid "A delegated state is required."
+msgstr ""
+
+msgid "The delegated state is not valid."
+msgstr ""
+
 msgid "Unable to authenticate to Duo."
 msgstr "Duo に対して認証できません。"
 
@@ -1588,6 +1612,18 @@ msgstr "ユーザーに定義されている多要素認証設定はありませ
 msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "ユーザーの多要素認証設定を削除しました。"
 
+msgid "The delegated token is not valid."
+msgstr ""
+
+msgid "The delegated secret is not valid."
+msgstr ""
+
+msgid "Page not found."
+msgstr "ページが見つかりません。"
+
+msgid "The credential identifier should be a valid UUID."
+msgstr ""
+
 msgid "Please setup the Yubikey settings."
 msgstr "YubiKey設定を設定してください。"
 
@@ -1636,6 +1672,63 @@ msgstr "OTPは数字のみで構成する必要があります。"
 msgid "The OTP should be at least {0} characters long."
 msgstr "OTPは少なくとも{0} 文字である必要があります。"
 
+msgid "A credential id is required."
+msgstr ""
+
+msgid "The credential id should not be empty."
+msgstr ""
+
+msgid "A credential raw id is required."
+msgstr ""
+
+msgid "The credential raw id should not be empty."
+msgstr ""
+
+msgid "A credential type is required."
+msgstr ""
+
+msgid "The credential type should be \"public-key\"."
+msgstr ""
+
+msgid "A credential response is required."
+msgstr ""
+
+msgid "The credential response should not be empty."
+msgstr ""
+
+msgid "The ceremony handle should be a valid UUID."
+msgstr ""
+
+msgid "A ceremony handle is required."
+msgstr ""
+
+msgid "The ceremony handle should not be empty."
+msgstr ""
+
+msgid "The credential payload should be a valid WebAuthn response."
+msgstr ""
+
+msgid "A credential payload is required."
+msgstr ""
+
+msgid "The credential payload should not be empty."
+msgstr ""
+
+msgid "The name should be a valid UTF-8 string."
+msgstr ""
+
+msgid "A credential name is required."
+msgstr ""
+
+msgid "The credential name should not be empty."
+msgstr ""
+
+msgid "The WebAuthn setup payload is not valid."
+msgstr ""
+
+msgid "The WebAuthn verify payload is not valid."
+msgstr ""
+
 msgid "This yubikey is not associated with this user."
 msgstr "このyubikeyはこのユーザーに関連付けられていません。"
 
@@ -1645,6 +1738,12 @@ msgstr "Duoエラーが提供されませんでした"
 msgid "No Duo error description provided"
 msgstr "Duoエラーの説明が提供されませんでした"
 
+msgid "{0} has been suspended"
+msgstr "{0} は停止されました"
+
+msgid "Your account has been suspended"
+msgstr "あなたのアカウントは停止されました"
+
 msgid "Your multi-factor authentication settings were reset by you."
 msgstr "あなたの多要素認証の設定はあなたによってリセットされました。"
 
@@ -1653,6 +1752,24 @@ msgstr "多要素認証の設定がリセットされました。"
 
 msgid "Your multi-factor authentication settings were reset by an administrator."
 msgstr "あなたの多要素認証設定は管理者によってリセットされました。"
+
+msgid "A new MFA passkey was added to your account."
+msgstr ""
+
+msgid "New MFA passkey enrolled."
+msgstr ""
+
+msgid "An MFA passkey was removed from your account."
+msgstr ""
+
+msgid "MFA passkey removed."
+msgstr ""
+
+msgid "The send on MFA disabled user setting should be a boolean."
+msgstr ""
+
+msgid "The send on MFA disabled admin setting should be a boolean."
+msgstr ""
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "トークンはアクティブなDuoコールバック認証トークンを参照する必要があります。"
@@ -1684,8 +1801,29 @@ msgstr "DuoサービスでDuoコードを確認できません。"
 msgid "The duo authentication origin endpoint does not match the organization setting duo hostname."
 msgstr "Duo認証の呼び出し元エンドポイントが組織設定のDuoホスト名と一致しません。"
 
-msgid "The duo authentication subscriber does not match the operator username."
-msgstr "Duo認証のサブスクライバーがオペレーターのユーザー名と一致しません。"
+msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
+msgstr ""
+
+msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
+msgstr ""
+
+msgid "Duo is not enabled, the Duo subscriber verification does not apply."
+msgstr ""
+
+msgid "Duo subscriber verification is enabled."
+msgstr ""
+
+msgid "Duo is enabled but the Duo subscriber verification is disabled."
+msgstr ""
+
+msgid "Enable it in Administration > Multi-factor authentication > Duo."
+msgstr ""
+
+msgid "Users whose Duo account does not match their passbolt username will be locked out."
+msgstr ""
+
+msgid "Read the documentation before enabling it: {0}"
+msgstr ""
 
 msgid "No configuration set for Duo client ID."
 msgstr "DuoクライアントIDに設定されている構成がありません。"
@@ -1705,6 +1843,9 @@ msgstr "これは有効なDuo APIホスト名ではありません。"
 msgid "This is not a valid Duo client ID."
 msgstr "これは有効なDuoクライアントIDではありません。"
 
+msgid "The Duo subscriber verification should be a boolean."
+msgstr ""
+
 msgid "Cannot verify Duo settings."
 msgstr "Duo設定を確認できません。"
 
@@ -1716,6 +1857,54 @@ msgstr "プロパティ {0} は管理者のみが閲覧できます。"
 
 msgid "The MFA token provided does not exist or is inactive."
 msgstr "指定されたMFAトークンが存在しないか、非アクティブです。"
+
+msgid "The ceremony options are missing or corrupted."
+msgstr ""
+
+msgid "The credential does not exist."
+msgstr ""
+
+msgid "A credential with this name already exists for this user."
+msgstr ""
+
+msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
+msgstr ""
+
+msgid "This authenticator is not permitted by the organization policy."
+msgstr ""
+
+msgid "This authenticator has been blocked by the organization policy."
+msgstr ""
+
+msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
+msgstr ""
+
+msgid "The WebAuthn credential could not be saved."
+msgstr ""
+
+msgid "The credential payload is not a valid WebAuthn response."
+msgstr ""
+
+msgid "The credential response is not an assertion."
+msgstr ""
+
+msgid "The WebAuthn credential is not recognised."
+msgstr ""
+
+msgid "The WebAuthn credential is not allowed for this ceremony."
+msgstr ""
+
+msgid "The WebAuthn assertion failed to validate."
+msgstr ""
+
+msgid "The WebAuthn assertion failed clone detection."
+msgstr ""
+
+msgid "The credential response is not an attestation."
+msgstr ""
+
+msgid "The WebAuthn attestation failed to validate."
+msgstr ""
 
 msgid "No MFA provider set."
 msgstr "MFAプロバイダーが設定されていません。"
@@ -1774,17 +1963,44 @@ msgstr "携帯電話またはタブレットに表示されている6桁の数�
 msgid "Remember this device for a month."
 msgstr "この端末を1か月間記憶しておきます。"
 
+msgid "This verification link is no longer valid."
+msgstr ""
+
+msgid "It has already been used, or it expired. Start the verification again from the application."
+msgstr ""
+
+msgid "Return to app"
+msgstr ""
+
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "yubikeyを接続して指を当てます。"
-
-msgid "verify"
-msgstr "検証"
 
 msgid "Sign-in with Duo"
 msgstr "Duoでサインイン"
 
+msgid "verify"
+msgstr "検証"
+
 msgid "Or try with another provider"
 msgstr "または別のプロバイダを試してみてください"
+
+msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "This user will not be able to sign in to passbolt and receive email notifications."
+msgstr "このユーザーはパスボルトにサインインしたり、メール通知を受信したりできません。"
+
+msgid "Review the activity of this account before you restore the access."
+msgstr ""
+
+msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "You are not able to sign in to passbolt and receive email notifications."
+msgstr "パスボルトにサインインしたり、メール通知を受信したりできません。"
+
+msgid "Please contact your administrator to restore your access."
+msgstr ""
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "多要素認証が無効になっています。"
@@ -1794,6 +2010,15 @@ msgstr "管理者により、アカウントの多要素認証設定がリセッ
 
 msgid "Please contact your administrator if you didn't request this action."
 msgstr "この操作をリクエストしていない場合は、管理者に問い合わせてください。"
+
+msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
+msgstr ""
+
+msgid "If you did not perform this action, please contact your administrator immediately."
+msgstr ""
+
+msgid "The MFA passkey named \"{0}\" was removed from your account."
+msgstr ""
 
 msgid "The setting should be a valid integer."
 msgstr "設定は有効な整数でなければなりません。"
@@ -1896,6 +2121,12 @@ msgstr "データ保持期間: {0} 日"
 
 msgid "Maximum number of offline items (per user): {0}"
 msgstr "オフライン項目の最大数（ユーザーごと）: {0}"
+
+msgid "The organization policy does not let users choose the passkey verification."
+msgstr ""
+
+msgid "The passkey verification should be one of the following: {0}."
+msgstr ""
 
 msgid "The automatic_expiry field must be true."
 msgstr "automatic_expiry フィールドは true でなければなりません。"
@@ -2331,6 +2562,9 @@ msgstr "リソースタイプを削除できませんでした。"
 
 msgid "The resource type is not deleted."
 msgstr "そのリソースタイプは削除されていません。"
+
+msgid "The resource type slug should be one of the optional ones."
+msgstr ""
 
 msgid "The max revisions should be a valid integer."
 msgstr "最大改訂数は有効な整数でなければなりません。"
@@ -4333,6 +4567,12 @@ msgstr "パスワードポリシーの設定は {0} によって更新されま�
 msgid "you"
 msgstr "あなた"
 
+msgid "The SCIM secret token is expired."
+msgstr ""
+
+msgid "The SCIM secret token is expired, you are requested to rotate it."
+msgstr "SCIM秘密トークンの有効期限が切れているため、ローテーションする必要があります。"
+
 msgid "The SCIM setting id should be a valid UUID."
 msgstr "SCIM設定IDは有効なUUIDである必要があります。"
 
@@ -4353,9 +4593,6 @@ msgstr "SCIM設定のIDは空であってはいけません。"
 
 msgid "The ID for the SCIM settings should be a valid UUID."
 msgstr "SCIM設定のIDは有効なUUIDである必要があります。"
-
-msgid "The SCIM secret token is expired, you are requested to rotate it."
-msgstr "SCIM秘密トークンの有効期限が切れているため、ローテーションする必要があります。"
 
 msgid "Simultaneous SCIM and session authentication is not permitted."
 msgstr "SCIM認証とセッション認証を同時に行うことは許可されていません。"
@@ -4378,6 +4615,12 @@ msgstr "グループ"
 msgid "The secret token format is incorrect."
 msgstr "シークレットトークンの形式が正しくありません。"
 
+msgid "The SCIM secret token has expired"
+msgstr ""
+
+msgid "The SCIM secret token is about to expire"
+msgstr ""
+
 msgid "SCIM plugin is enabled."
 msgstr "SCIMプラグインが有効になっています。"
 
@@ -4389,6 +4632,33 @@ msgstr "SCIM秘密トークンの有効期限は切れていません。"
 
 msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "管理設定でSCIM秘密トークンをローテーションしてください。"
+
+msgid "The SCIM secret token is not about to expire."
+msgstr ""
+
+msgid "The SCIM secret token will expire soon, you are requested to rotate it."
+msgstr ""
+
+msgid "The SCIM user is not defined, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not active, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is deleted, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not an administrator."
+msgstr ""
+
+msgid "The SCIM user is suspended."
+msgstr ""
+
+msgid "The SCIM user is an active administrator, not deleted and not suspended."
+msgstr ""
+
+msgid "Select another administrator as SCIM user in the administration settings."
+msgstr ""
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "SCIM設定をサーバーのGPGキーで復号できませんでした。"
@@ -4417,6 +4687,9 @@ msgstr "URL 内の UUID が既知の設定レコードと一致しません。"
 msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "SCIM秘密トークンの有効期限設定が無効です。"
 
+msgid "The server is busy, please try after some time."
+msgstr ""
+
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "設定にSCIMユーザーがないか、無効です"
 
@@ -4440,6 +4713,21 @@ msgstr "スキーマが無効です"
 
 msgid "Invalid ResourceType"
 msgstr "ResourceType が無効です"
+
+msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
+msgstr ""
+
+msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
+msgstr ""
+
+msgid "Open SCIM settings"
+msgstr ""
+
+msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
+msgstr ""
+
+msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
+msgstr ""
 
 msgid "SsoRecover plugin is disabled."
 msgstr "SsoRecoverプラグインは無効です。"
@@ -4939,6 +5227,12 @@ msgstr "証明書から公開鍵を読み取れませんでした: {0}"
 msgid "Failed to public key properties from certificate: {0}"
 msgstr "証明書から公開鍵のプロパティを取得できませんでした: {0}"
 
+msgid "The provider address is not a valid host name or IP address ({0})."
+msgstr ""
+
+msgid "The provider address could not be resolved ({0})."
+msgstr ""
+
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "プロバイダーのアドレスは、ブロックされたリンクローカルまたはメタデータの範囲 ({0}) に解決されます。"
 
@@ -5239,6 +5533,9 @@ msgstr "共有ステータスが必要です。"
 msgid "The tag metadata OpenPGP message cannot be parsed or is not for the intended recipient."
 msgstr "タグのメタデータOpenPGPメッセージを解析できないか、宛先の受信者向けではありません。"
 
+msgid "Shared tags must use a shared metadata key."
+msgstr ""
+
 msgid "Error while building tag DTO."
 msgstr "タグDTOの構築中にエラーが発生しました。"
 
@@ -5347,9 +5644,6 @@ msgstr "トークンデータの長さが間違っています。"
 msgid "There is no user associated with this key."
 msgstr "この鍵に関連付けられているユーザーはいません。"
 
-msgid "Page not found."
-msgstr "ページが見つかりません。"
-
 msgid "Please use .json extension in URL or accept application/json."
 msgstr ".json拡張子をURLに使用するか、application/jsonを受け入れてください。"
 
@@ -5388,6 +5682,9 @@ msgstr "順序が無効です。 \"{0}\" は許可された順序のリストに
 
 msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "順序が無効です。 \"{0}\" は有効な順序ではありません。"
+
+msgid "The pagination \"{0}\" config should be a positive integer."
+msgstr ""
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "順序が無効です。 \"{0}\" は有効なフィールドではありません。"
@@ -5515,6 +5812,9 @@ msgstr "グループを削除できません。"
 msgid "The permissions identifiers must be valid UUID."
 msgstr "パーミッション識別子は有効な UUID でなければなりません。"
 
+msgid "The group is being modified by another operation, please try again later."
+msgstr ""
+
 msgid "The group id is not valid."
 msgstr "グループ ID が有効ではありません。"
 
@@ -5581,9 +5881,6 @@ msgstr "ゲストのみがセットアップを開始できます。"
 msgid "You are not authorized to share this resource."
 msgstr "このリソースを共有する権限がありません。"
 
-msgid "Resource metadata key type is invalid."
-msgstr "リソースメタデータのキータイプが無効です。"
-
 msgid "Only administrators can add new users."
 msgstr "管理者のみが新しいユーザーを追加できます。"
 
@@ -5601,12 +5898,6 @@ msgstr "自分自身を削除することはできません。"
 
 msgid "The user does not exist or has been already deleted."
 msgstr "ユーザーが存在しないか、すでに削除されています。"
-
-msgid "The user cannot be deleted."
-msgstr "このユーザーは削除できません。"
-
-msgid "The groups users identifiers must be valid UUID."
-msgstr "グループユーザー識別子は有効なUUIDでなければなりません。"
 
 msgid "Could not find the user data after save. Maybe it has been deleted in the meantime."
 msgstr "保存後にユーザーデータが見つかりませんでした。しばらくしてから削除された可能性があります。"
@@ -5653,8 +5944,20 @@ msgstr "データベースに管理者が見つかりませんでした。"
 msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "`{0}` の設定は有効な空でない文字列でなければなりません。"
 
+msgid "HTTP method override is not allowed."
+msgstr ""
+
+msgid "The registration source is not valid."
+msgstr ""
+
+msgid "A register token is expected."
+msgstr ""
+
 msgid "Invalid expiry time {0}."
 msgstr "有効期限 {0} が無効です。"
+
+msgid "The secret must be encrypted for the recipient user."
+msgstr ""
 
 msgid "The user role ID must not be of the guest role."
 msgstr "ユーザーロールIDはゲストロールであってはなりません。"
@@ -5682,6 +5985,9 @@ msgstr "ファイルが必要です。"
 
 msgid "The file should not be empty"
 msgstr "ファイルは空にしないでください"
+
+msgid "The file should be a valid uploaded file."
+msgstr ""
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "ファイルのMIME型は次のいずれかでなければなりません: {0}."
@@ -6085,6 +6391,39 @@ msgstr "このユーザーはグループ (複数) の唯一のグループマ�
 msgid "Could not delete the user {0}, please try again later."
 msgstr "ユーザー {0} さんを削除できませんでした。後でもう一度お試しください。"
 
+msgid "The credential type should not be empty."
+msgstr ""
+
+msgid "The credential type length should be maximum {0} characters."
+msgstr ""
+
+msgid "The credential type must be \"{0}\"."
+msgstr ""
+
+msgid "The credential id should be a valid ASCII string."
+msgstr ""
+
+msgid "The credential id length should be maximum {0} characters."
+msgstr ""
+
+msgid "A credential data is required."
+msgstr ""
+
+msgid "The credential data should not be empty."
+msgstr ""
+
+msgid "The credential data should be a valid WebAuthn credential record."
+msgstr ""
+
+msgid "The sign count should be a non-negative integer."
+msgstr ""
+
+msgid "A sign count is required."
+msgstr ""
+
+msgid "This credential is already registered."
+msgstr ""
+
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "アーマー（暗号化）されたキーは有効なASCIIアーマーされたOpenPGPキーでなければなりません。"
 
@@ -6226,9 +6565,6 @@ msgstr "{0}さんがリソース {1} を共有しました"
 msgid "{0} shared a resource"
 msgstr "{0}さんがリソースを共有しました"
 
-msgid "Your account has been suspended"
-msgstr "あなたのアカウントは停止されました"
-
 msgid "{0}'s admin role has been revoked"
 msgstr "{0} さんの管理者ロールは取り消されました"
 
@@ -6246,9 +6582,6 @@ msgstr "{0} さんが管理者 {1} を削除しました"
 
 msgid "{0} deleted user {1}"
 msgstr "{0} さんがユーザー {1} を削除しました"
-
-msgid "{0} has been suspended"
-msgstr "{0} は停止されました"
 
 msgid "Your role has been updated"
 msgstr "あなたのロールが更新されました"
@@ -6541,6 +6874,15 @@ msgstr "App.fullBaseUrl はHTTPSに設定されていません。"
 msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "{0} の App.fullBaseUrl のスキームを確認してください。"
 
+msgid "Proxy support is disabled or trusted proxies are set."
+msgstr ""
+
+msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
+msgstr ""
+
+msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
+msgstr ""
+
 msgid "The application config file is present"
 msgstr "アプリケーションの設定ファイルが存在します"
 
@@ -6582,6 +6924,30 @@ msgstr "デバッグモードはオンです。"
 
 msgid "Set debug to false in {0}"
 msgstr "{0} の debug を false に設定してください"
+
+msgid "The healthcheck exclusion configuration is valid."
+msgstr ""
+
+msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
+msgstr ""
+
+msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
+msgstr ""
+
+msgid "Check the healthcheck exclusion settings in {0}."
+msgstr ""
+
+msgid "Or set the {0} and {1} environment variables."
+msgstr ""
+
+msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
+msgstr ""
+
+msgid "The value must be a valid key. {0} not valid."
+msgstr ""
+
+msgid "The value must be a valid domain. {0} not valid."
+msgstr ""
 
 msgid "Full base url is set to {0}"
 msgstr "Full base url が {0} に設定されています"
@@ -6982,6 +7348,12 @@ msgstr "JWT認証"
 msgid "SSL Certificate"
 msgstr "SSL証明書"
 
+msgid "Multi-factor authentication"
+msgstr ""
+
+msgid "Email queue"
+msgstr ""
+
 msgid "The {0} plugin is enabled."
 msgstr "{0} プラグインが有効です。"
 
@@ -7120,6 +7492,24 @@ msgstr "プロフィール {0} の検証に失敗しました。 {1}"
 msgid "Validation success for profile {0}"
 msgstr "プロフィール {0} の検証に成功しました"
 
+msgid "The maximum number of deleted groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted users for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of users for this organization has been reached."
+msgstr ""
+
 msgid "Could not validate resource data."
 msgstr "リソースデータを検証できませんでした。"
 
@@ -7201,6 +7591,12 @@ msgstr "秘密 {0} の検証に失敗しました。 {1}"
 msgid "Validation success for secret {0}"
 msgstr "秘密 {0} の検証に成功しました"
 
+msgid "Secret {0} is encrypted for its recipient."
+msgstr ""
+
+msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
+msgstr ""
+
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "リソースへのアクセス権を持つすべてのユーザーの秘密が必要です。"
 
@@ -7218,6 +7614,9 @@ msgstr "提供されたキーは、指定されたユーザーのものではあ
 
 msgid "The user does not exist or is not active or is disabled."
 msgstr "そのユーザーは存在しないか、アクティブでないか、あるいは無効です。"
+
+msgid "The setup must be completed before getting the registration origin."
+msgstr ""
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "そのユーザーは存在しないか、すでにアクティブか削除されています。"
@@ -7246,6 +7645,12 @@ msgstr "最初に登録して、セットアップを完了してください。
 msgid "This user has been disabled."
 msgstr "このユーザーは無効化されました。"
 
+msgid "The user cannot be deleted."
+msgstr "このユーザーは削除できません。"
+
+msgid "The groups users identifiers must be valid UUID."
+msgstr "グループユーザー識別子は有効なUUIDでなければなりません。"
+
 msgid "The username {0} is a duplicate."
 msgstr "ユーザー名 {0} は重複しています。"
 
@@ -7257,6 +7662,12 @@ msgstr "ユーザー {0} の検証に成功しました"
 
 msgid "The directory {0} cannot be deleted"
 msgstr "ディレクトリ {0} を削除できません"
+
+msgid "The batch size should be greater than 0."
+msgstr ""
+
+msgid "The query to process in batches should not have an {0} clause."
+msgstr ""
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "鍵 {0} は暗号化に使用できません。"
@@ -7326,6 +7737,15 @@ msgstr "これは有効なOpenPGPアーマー（暗号化）されたマーカ�
 
 msgid "The key {0} was not found in the keyring"
 msgstr "キー {0} はキーリングで見つかりませんでした"
+
+msgid "Passkeys require a valid full base URL to be configured."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a valid domain name."
+msgstr ""
 
 msgid "Error"
 msgstr "エラー"
@@ -7399,9 +7819,6 @@ msgstr "アカウント停止"
 msgid "Your account has been suspended."
 msgstr "あなたのアカウントは停止されました。"
 
-msgid "You are not able to sign in to passbolt and receive email notifications."
-msgstr "パスボルトにサインインしたり、メール通知を受信したりできません。"
-
 msgid "Other users can still share resources with you and add you to a group."
 msgstr "他のユーザーは引き続きあなたとリソースを共有したり、あなたをグループに追加したりできます。"
 
@@ -7444,9 +7861,6 @@ msgstr "ユーザー停止"
 msgid "The user {0} has been suspended."
 msgstr "ユーザー {0} は停止されました。"
 
-msgid "This user will not be able to sign in to passbolt and receive email notifications."
-msgstr "このユーザーはパスボルトにサインインしたり、メール通知を受信したりできません。"
-
 msgid "Other users can share resources and add this user to a group."
 msgstr "他のユーザーはこのユーザーとリソースを共有したり、グループに追加したりできます。"
 
@@ -7465,11 +7879,20 @@ msgstr "{0}さんがパスボルトでアカウントを有効化したところ
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr "ユーザーがパスボルトでアクティブになり、パスワードを共有できます。"
 
-msgid "This user was invited by you {0}."
-msgstr "このユーザーはあなた、{0}さんに招待されました。"
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr ""
+
+msgid "This user was invited by SCIM provisioning."
+msgstr ""
+
+msgid "This user was invited from the command line."
+msgstr ""
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "公開登録が有効になっているため、このユーザーは自分自身でサインアップしました。"
+
+msgid "This user was invited by you {0}."
+msgstr "このユーザーはあなた、{0}さんに招待されました。"
 
 msgid "This user was invited by {0} {1}."
 msgstr "このユーザーは {0} {1} に招待されました。"
