@@ -22,7 +22,7 @@ if (!isset($report)) {
 }
 
 $this->assign('title', Purifier::clean($report['name']));
-$this->Html->css('themes/default/api_reports.min.css?v='
+$this->Html->css('themes/default/api_main.min.css?v='
     . Configure::read('passbolt.version'), ['block' => 'css', 'fullBase' => true]);
 
 $subReports = $report['data'] ?? [];

@@ -18,6 +18,7 @@ namespace Passbolt\DirectorySync\Actions;
 
 use App\Error\Exception\ValidationException;
 use App\Model\Dto\EntitiesChangesDto;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\Role;
 use App\Model\Entity\User;
 use App\Utility\UserAccessControl;
@@ -88,7 +89,11 @@ class UserSyncAction extends SyncAction
     protected function createEntity(array $data, DirectoryEntry $entry): Entity
     {
         $accessControl = new UserAccessControl(Role::ADMIN, $this->defaultAdmin->get('id'));
-        $entity = $this->Users->register($data['user'], $accessControl);
+        $entity = $this->Users->register(
+            $data['user'],
+            RegistrationOriginDto::SOURCE_DIRECTORY_SYNC,
+            $accessControl,
+        );
         $this->DirectoryEntries->updateForeignKey($entry, $entity->id);
 
         return $entity;

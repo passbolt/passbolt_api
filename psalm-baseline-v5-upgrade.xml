@@ -1069,19 +1069,6 @@
       <code><![CDATA[$token->token]]></code>
     </InvalidPropertyFetch>
   </file>
-  <file src="plugins/PassboltEe/AccountRecovery/tests/TestCase/Controller/Setup/SetupCompleteControllerTest.php">
-    <InvalidPropertyFetch>
-      <code><![CDATA[$policy->account_recovery_organization_public_key]]></code>
-      <code><![CDATA[$policy->account_recovery_organization_public_key]]></code>
-      <code><![CDATA[$token->token]]></code>
-      <code><![CDATA[$token->token]]></code>
-      <code><![CDATA[$token->token]]></code>
-      <code><![CDATA[$user->id]]></code>
-      <code><![CDATA[$user->id]]></code>
-      <code><![CDATA[$user->id]]></code>
-      <code><![CDATA[$user->id]]></code>
-    </InvalidPropertyFetch>
-  </file>
   <file src="plugins/PassboltEe/AccountRecovery/tests/TestCase/Controller/Setup/SetupStartControllerTest.php">
     <InvalidPropertyFetch>
       <code><![CDATA[$policy->account_recovery_organization_public_key]]></code>
@@ -1862,11 +1849,6 @@
     <MoreSpecificImplementedParamType>
       <code><![CDATA[\Passbolt\Tags\Model\Entity\Tag getEntity()]]></code>
     </MoreSpecificImplementedParamType>
-  </file>
-  <file src="src/Datasource/Paging/NumericCountAwarePaginator.php">
-    <InvalidArgument>
-      <code><![CDATA[$data['options']['maxLimit'] ?? $data['defaults']['maxLimit']]]></code>
-    </InvalidArgument>
   </file>
   <file src="src/Model/Table/AuthenticationTokensTable.php">
     <ImplementedReturnTypeMismatch>

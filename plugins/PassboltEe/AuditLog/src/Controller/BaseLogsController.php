@@ -20,24 +20,27 @@ namespace Passbolt\AuditLog\Controller;
 use App\Controller\AppController;
 use App\Error\Exception\FeaturePluginDisabledException;
 use Cake\Datasource\Paging\Exception\PageOutOfBoundsException;
+use Cake\Http\Exception\NotFoundException;
 use Passbolt\AuditLog\Utility\ActionLogResultsParser;
 use Passbolt\AuditLog\Utility\BaseActionLogsFinder;
 
 abstract class BaseLogsController extends AppController
 {
+    public const DEFAULT_PAGINATION_LIMIT = 5;
+    public const MAX_PAGINATION_LIMIT = 20;
+
     /**
      * Paginator options
      *
      * @var array<string, mixed>
      */
     public array $paginate = [
-        'limit' => 5,
-        'maxLimit' => 20,
         'sortableFields' => [
             'ActionLogs.created',
         ],
         'order' => [
             'ActionLogs.created' => 'desc', // Default sorted field
+            'ActionLogs.id' => 'desc', // tie-breaker - to return unique list when created is exact same for multiple records
         ],
     ];
 
@@ -59,6 +62,8 @@ abstract class BaseLogsController extends AppController
         parent::initialize();
         $this->loadComponent('ApiPagination', [
             'model' => 'ActionLogs',
+            'limit' => self::DEFAULT_PAGINATION_LIMIT,
+            'maxLimit' => self::MAX_PAGINATION_LIMIT,
         ]);
     }
 
@@ -76,7 +81,12 @@ abstract class BaseLogsController extends AppController
             /** @psalm-suppress InvalidArgument **/
             $resultParser = new ActionLogResultsParser($logs, [lcfirst($this->getModelName()) => [$entityId]]);
             $logs = $resultParser->parse();
-        } catch (PageOutOfBoundsException | FeaturePluginDisabledException $e) {
+        } catch (FeaturePluginDisabledException $e) {
+            $logs = [];
+        } catch (NotFoundException $e) {
+            if (!$e->getPrevious() instanceof PageOutOfBoundsException) {
+                throw $e;
+            }
             $logs = [];
         }
 

@@ -59,6 +59,7 @@ class EeSolutionBootstrapperTest extends SolutionBootstrapperTestCase
         'Passbolt/PasswordExpiry',
         'Passbolt/ResourceTypes',
         'Passbolt/TotpResourceTypes',
+        'Passbolt/PasskeyResourceTypes',
         'Passbolt/RememberMe',
         'Passbolt/EmailNotificationSettings',
         'Passbolt/EmailDigest',

@@ -18,6 +18,7 @@ namespace App\Model\Table;
 
 use App\Error\Exception\ValidationException;
 use App\Model\Dto\EntitiesChangesDto;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\AuthenticationToken;
 use App\Model\Entity\Avatar;
 use App\Model\Entity\Role;
@@ -40,6 +41,7 @@ use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
 use Cake\Utility\Hash;
 use Cake\Validation\Validator;
+use InvalidArgumentException;
 use Passbolt\Scim\Model\Entity\ScimEntry;
 
 /**
@@ -582,13 +584,19 @@ class UsersTable extends Table implements TableCleanupProviderInterface
      * Register a user
      *
      * @param array $data register data
+     * @param string $registrationSource RegistrationOriginDto::SOURCE_*
      * @param \App\Utility\UserAccessControl|null $control who is requesting the registration
      * @throws \Cake\Http\Exception\InternalErrorException if there was an issue during the save
      * @throws \App\Error\Exception\ValidationException if the user data do not validate
+     * @throws \InvalidArgumentException if the registration source is not valid
      * @return \App\Model\Entity\User entity
      */
-    public function register(array $data, ?UserAccessControl $control = null): User
+    public function register(array $data, string $registrationSource, ?UserAccessControl $control = null): User
     {
+        if (!in_array($registrationSource, RegistrationOriginDto::SOURCES, true)) {
+            throw new InvalidArgumentException(__('The registration source is not valid.'));
+        }
+
         // if role id is empty make it a user
         // Only admins are allowed to set the role
         if (!isset($data['role_id']) || !isset($control) || !$control->isAdmin()) {
@@ -620,7 +628,9 @@ class UsersTable extends Table implements TableCleanupProviderInterface
         // Generate an authentication token
         /** @var \App\Model\Table\AuthenticationTokensTable $AuthenticationTokens */
         $AuthenticationTokens = TableRegistry::getTableLocator()->get('AuthenticationTokens');
-        $token = $AuthenticationTokens->generate($user->id, AuthenticationToken::TYPE_REGISTER);
+        $invitedBy = $registrationSource === RegistrationOriginDto::SOURCE_MANUAL ? $control?->getId() : null;
+        $tokenData = RegistrationOriginDto::buildTokenData($registrationSource, $invitedBy);
+        $token = $AuthenticationTokens->generate($user->id, AuthenticationToken::TYPE_REGISTER, null, $tokenData);
 
         // Generate event data
         $eventData = ['user' => $user, 'token' => $token];

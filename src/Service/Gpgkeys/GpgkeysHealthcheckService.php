@@ -89,15 +89,14 @@ class GpgkeysHealthcheckService extends AbstractHealthcheckService
         Configure::write('passbolt.gpg.security.strictPublicKeyParsing', true);
 
         try {
-            /** @var array<\App\Model\Entity\Gpgkey> $gpgkeys */
-            $gpgkeys = $this->table->find()
+            $query = $this->table->find()
                 ->innerJoinWith('Users', function (Query $q) {
                     return $q->find('activeNotDeleted');
                 })
                 ->contain('Users')
                 ->where([$this->table->aliasField('deleted') => false]);
 
-            foreach ($gpgkeys as $gpgkey) {
+            $this->processInBatches($query, function (Gpgkey $gpgkey): void {
                 $canValidate = $this->canValidate($gpgkey);
                 // Only encrypt if validation pass to prevent a malicious key to be imported in the keyring
                 // canEncrypt() imports the key in the server keyring
@@ -107,7 +106,7 @@ class GpgkeysHealthcheckService extends AbstractHealthcheckService
                 $this->isKeyMatchingEntity($gpgkey);
                 $this->isKeyExpired($gpgkey);
                 $this->isArmoredKeyFormatValid($gpgkey);
-            }
+            });
         } finally {
             Configure::write('passbolt.gpg.security.strictPublicKeyParsing', $originalConfigValue);
         }

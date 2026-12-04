@@ -1,45 +1,39 @@
 Release song: https://www.youtube.com/watch?v=XXgd6JzIDSQ
 
-## [5.18.0] - 2026-11-12
+## [5.19.0-rc.1] - 2026-12-03
 ### Added
-- PB-54386 As an administrator I can see every healthcheck in the administration panel through the generic healthcheck API
-- PB-54757 As an administrator I can exclude healthchecks by key or domain from the healthcheck API
-- PB-52437 As an administrator I can enforce Duo subscriber verification from the MFA settings
-- PB-55621 Adds a healthcheck warning administrators when Duo is enabled without subscriber verification
-- PB-55530 As a user I can choose the Sakura and Layette themes
-- PB-56051 As an administrator I can set a maximum number of users, groups and resources records in the database
+- PB-39524 Display a warning in the healthcheck if emails are stuck in the queue
+- PB-55614 Add the v5-passkey resource type
+- PB-56162 Add healthcheck to inform if the SCIM admin user is deleted
+- PB-56381 Add an environment variable to extend the action log deny list
+- PB-56872 Add feature flag `passkeyResourceTypes`
 
 ### Fixed
-- PB-54825 Renames the healthcheck domains to dash case and replaces the per-domain CLI options with --filter
-- PB-55619 Enforces the Duo subscriber verification on Duo setup and login
-- PB-55383 Retries group updates on database deadlock and returns a 409 when the lock persists
-- PB-55475 Returns a 404 instead of a 500 on JSON requests to HTML-only pages
-- PB-55613 Speeds up resources and folders index queries by joining on the user's accessible ids
-- PB-55776 Fixes SCIM user provisioning failing with a 500 when externalId or userName contains non-ASCII characters
-- PB-55783 Requires a JSON request on the current SSO settings endpoint
+- PB-55089 Fix admin setup complete email showing the wrong origin for users created through LDAP, SCIM or SSO
+- PB-55286 Improve memory consumption of datacheck command on large tables
+- PB-55812 Stop counting all folders relations to compute the personal property
+- PB-55847 Fix shared v5 tag can be saved with a personal key type
+- PB-55891 Fix "Calling behavior methods on the table instance is deprecated" warnings
+- PB-56002 Fix entity action logs losing rows when paginated
+- PB-56619 SCIM settings cannot be saved if scim user id is broken
+- PB-56666 Speed up the secret revisions of a resource endpoint on large organizations
 
 ### Security
-- PB-54749 Rejects private key material and multiple armored blocks when parsing public keys (AV-01)
-- PB-54972 Fixes V5 resource share bypass with a blank metadata_key_type (SS-01)
-- PB-55798 Prevents HTTP method override to stop bypass of method-based proxy rules (FM-02)
-- PB-32905 Rejects secrets that are not encrypted for their recipient
-- PB-55900 Fixes i18next-http-backend multiple CVEs (CVSS3.1 LOW)
-- PB-55657 Upgrades composer/ca-bundle to 1.6.0 (AIKIDO-2026-256661)
-- PB-55408 Upgrades spomky-labs/cbor-php to 3.3.5
-- PB-55409 Upgrades web-auth/cose-lib to 4.7.2
-- PB-56131 Upgrades symfony packages to fix composer audit vulnerability advisories
-- PB-54930 Enables strict integrity validation in package-lock.json lint checks
-- PB-54931 Enables package name validation in package-lock.json lint checks
+- PB-56228 Update dependency phpseclib/phpseclib to 3.0.59
+- PB-56230 Update web-auth/webauthn-lib to v5.3.13
+- PB-56997 Bump symfony/serializer package to v7.4.24 (CVE-2026-133752)
 
 ### Maintenance
-- PB-54542 Fixes tests not behaving well with the in-memory GPG backend changes
-- PB-55968 Cleans up deprecated npm packages and package.json overrides
-- PB-56100 Bumps the styleguide to v5.18.0
-- PB-55255 Extends the insert dummy data command to populate LDAP settings in the organization settings
-- PB-56150 Fixes the PHP version and environment variables in DDEV cron jobs
-- Renovate: Update dependency cakephp/cakephp to v5.4.3
-- Renovate: Update dependency cakephp/plugin-installer to v2.0.3
-- Renovate: Update dependency firebase/php-jwt to v7.2.1
-- Renovate: Update dependency ramsey/uuid to v4.9.4
-- Renovate: Update dependency web-auth/webauthn-lib to v5.3.9
-- Renovate: Update adminer:standalone Docker digest
+- PB-55435 Add code coverage on register and recover token concurrent consumption
+- PB-55787 Refactor UsersDeleteController to use services for business logic
+- PB-55788 Add unit tests for SsoSettingsGoogleDataForm
+- PB-55826 Move the passkey resource types flag to a feature plugin
+- PB-55890 Refactor FoldersRelationsMoveController to use form for request data validation
+- PB-56267 Integrate Keycloak to ddev
+- PB-56439 Fix failing test GroupsIndexControllerTest::testGroupsIndexContainSuccess
+- PB-56533 Update cakephp/cakephp to v5.4.5
+- PB-56575 Bring the email queue code in-house
+- PB-56662 Move the secret revisions of a resource endpoint logic to a service
+- Renovate: Update dependency composer/composer to v2.11.2
+- Renovate: Update dependency firebase/php-jwt to v7.2.2
+- Renovate: Update dependency spomky-labs/otphp to v11.5.1

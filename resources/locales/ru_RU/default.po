@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
-"POT-Creation-Date: 2026-09-11 06:26+0000\n"
-"PO-Revision-Date: 2026-10-14 16:18\n"
+"POT-Creation-Date: 2026-12-03 11:34+0000\n"
+"PO-Revision-Date: 2026-12-03 15:17\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -136,6 +136,21 @@ msgstr "Настройки уведомлений для организации 
 msgid "The supplied email notification settings are not valid"
 msgstr "Предоставленные настройки уведомлений по электронной почте недействительны."
 
+msgid "The email queue cron is healthy."
+msgstr ""
+
+msgid "There are unsent emails in the queue."
+msgstr ""
+
+msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
+msgstr ""
+
+msgid "The maximum number of emails to delete must be greater than zero."
+msgstr ""
+
+msgid "The chunk size must be between 1 and {0}."
+msgstr ""
+
 msgid "The allow CSV format setting is required."
 msgstr "Требуется параметр разрешения формата CSV."
 
@@ -160,6 +175,9 @@ msgstr "Тип объекта должен быть одним из следую
 msgid "The object identifier should be a valid UUID."
 msgstr "Идентификатор объекта должен быть допустимым UUID."
 
+msgid "Could not validate move data."
+msgstr "Не удалось проверить данные перемещения."
+
 msgid "The object has been moved successfully."
 msgstr "Объект успешно перемещен."
 
@@ -168,9 +186,6 @@ msgstr "Требуется родительский идентификатор �
 
 msgid "The folder parent identifier should be a valid UUID."
 msgstr "Родительский идентификатор папки должен быть допустимым UUID."
-
-msgid "Could not validate move data."
-msgstr "Не удалось проверить данные перемещения."
 
 msgid "The folder identifier should be a valid UUID."
 msgstr "Идентификатор папки должен быть допустимым UUID."
@@ -925,6 +940,9 @@ msgstr "Совместное использование ключа без рас
 msgid "The metadata private key data must be an array."
 msgstr "Данные закрытого ключа метаданных должны быть массивом."
 
+msgid "Resource metadata key type is invalid."
+msgstr "Недопустимый тип ключа метаданных ресурса."
+
 msgid "No resource type mapping for ID '{0}'"
 msgstr "Отсутствует соответствие типа ресурса для ID '{0}'"
 
@@ -1516,6 +1534,12 @@ msgstr "Маркер аутентификации не активен."
 msgid "The authentication token is expired."
 msgstr "Срок действия маркера аутентификации истек."
 
+msgid "A delegated state is required."
+msgstr ""
+
+msgid "The delegated state is not valid."
+msgstr ""
+
 msgid "Unable to authenticate to Duo."
 msgstr "Не удалось авторизоваться в Duo."
 
@@ -1588,6 +1612,18 @@ msgstr "Для пользователя не заданы параметры м�
 msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "Настройки многофакторной аутентификации для пользователя были удалены."
 
+msgid "The delegated token is not valid."
+msgstr ""
+
+msgid "The delegated secret is not valid."
+msgstr ""
+
+msgid "Page not found."
+msgstr "Страница не найдена."
+
+msgid "The credential identifier should be a valid UUID."
+msgstr ""
+
 msgid "Please setup the Yubikey settings."
 msgstr "Пожалуйста, настройте параметры Yubikey."
 
@@ -1636,6 +1672,63 @@ msgstr "OTP должен состоять только из цифр."
 msgid "The OTP should be at least {0} characters long."
 msgstr "OTP должен содержать не менее {0} символов."
 
+msgid "A credential id is required."
+msgstr ""
+
+msgid "The credential id should not be empty."
+msgstr ""
+
+msgid "A credential raw id is required."
+msgstr ""
+
+msgid "The credential raw id should not be empty."
+msgstr ""
+
+msgid "A credential type is required."
+msgstr ""
+
+msgid "The credential type should be \"public-key\"."
+msgstr ""
+
+msgid "A credential response is required."
+msgstr ""
+
+msgid "The credential response should not be empty."
+msgstr ""
+
+msgid "The ceremony handle should be a valid UUID."
+msgstr ""
+
+msgid "A ceremony handle is required."
+msgstr ""
+
+msgid "The ceremony handle should not be empty."
+msgstr ""
+
+msgid "The credential payload should be a valid WebAuthn response."
+msgstr ""
+
+msgid "A credential payload is required."
+msgstr ""
+
+msgid "The credential payload should not be empty."
+msgstr ""
+
+msgid "The name should be a valid UTF-8 string."
+msgstr ""
+
+msgid "A credential name is required."
+msgstr ""
+
+msgid "The credential name should not be empty."
+msgstr ""
+
+msgid "The WebAuthn setup payload is not valid."
+msgstr ""
+
+msgid "The WebAuthn verify payload is not valid."
+msgstr ""
+
 msgid "This yubikey is not associated with this user."
 msgstr "Этот юбикей не связан с этим пользователем."
 
@@ -1645,6 +1738,12 @@ msgstr "Не указана ошибка Duo"
 msgid "No Duo error description provided"
 msgstr "Не указано описание ошибки Duo"
 
+msgid "{0} has been suspended"
+msgstr "{0} был отключен"
+
+msgid "Your account has been suspended"
+msgstr "Ваша учетная запись была отключена"
+
 msgid "Your multi-factor authentication settings were reset by you."
 msgstr "Ваши настройки многофакторной аутентификации были сброшены вами."
 
@@ -1653,6 +1752,24 @@ msgstr "Сброшены настройки многофакторной аут�
 
 msgid "Your multi-factor authentication settings were reset by an administrator."
 msgstr "Ваши настройки многофакторной аутентификации были сброшены администратором."
+
+msgid "A new MFA passkey was added to your account."
+msgstr ""
+
+msgid "New MFA passkey enrolled."
+msgstr ""
+
+msgid "An MFA passkey was removed from your account."
+msgstr ""
+
+msgid "MFA passkey removed."
+msgstr ""
+
+msgid "The send on MFA disabled user setting should be a boolean."
+msgstr ""
+
+msgid "The send on MFA disabled admin setting should be a boolean."
+msgstr ""
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "Токен должен ссылаться на активный токен аутентификации Duo callback."
@@ -1684,8 +1801,29 @@ msgstr "Не удалось проверить код Duo для сервиса 
 msgid "The duo authentication origin endpoint does not match the organization setting duo hostname."
 msgstr "Конечная точка аутентификации duo не совпадает с именем хоста duo в настройках организации."
 
-msgid "The duo authentication subscriber does not match the operator username."
-msgstr "Подписчик аутентификации duo не совпадает с именем пользователя оператора."
+msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
+msgstr ""
+
+msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
+msgstr ""
+
+msgid "Duo is not enabled, the Duo subscriber verification does not apply."
+msgstr ""
+
+msgid "Duo subscriber verification is enabled."
+msgstr ""
+
+msgid "Duo is enabled but the Duo subscriber verification is disabled."
+msgstr ""
+
+msgid "Enable it in Administration > Multi-factor authentication > Duo."
+msgstr ""
+
+msgid "Users whose Duo account does not match their passbolt username will be locked out."
+msgstr ""
+
+msgid "Read the documentation before enabling it: {0}"
+msgstr ""
 
 msgid "No configuration set for Duo client ID."
 msgstr "Для ID клиента Duo не задано настроек."
@@ -1705,6 +1843,9 @@ msgstr "Это недопустимое имя хоста Duo."
 msgid "This is not a valid Duo client ID."
 msgstr "Это недействительный ID клиента Duo."
 
+msgid "The Duo subscriber verification should be a boolean."
+msgstr ""
+
 msgid "Cannot verify Duo settings."
 msgstr "Не удается подтвердить параметры Duo."
 
@@ -1716,6 +1857,54 @@ msgstr "Свойство {0} видно только администратор�
 
 msgid "The MFA token provided does not exist or is inactive."
 msgstr "Предоставленный токен MFA не существует или неактивен."
+
+msgid "The ceremony options are missing or corrupted."
+msgstr ""
+
+msgid "The credential does not exist."
+msgstr ""
+
+msgid "A credential with this name already exists for this user."
+msgstr ""
+
+msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
+msgstr ""
+
+msgid "This authenticator is not permitted by the organization policy."
+msgstr ""
+
+msgid "This authenticator has been blocked by the organization policy."
+msgstr ""
+
+msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
+msgstr ""
+
+msgid "The WebAuthn credential could not be saved."
+msgstr ""
+
+msgid "The credential payload is not a valid WebAuthn response."
+msgstr ""
+
+msgid "The credential response is not an assertion."
+msgstr ""
+
+msgid "The WebAuthn credential is not recognised."
+msgstr ""
+
+msgid "The WebAuthn credential is not allowed for this ceremony."
+msgstr ""
+
+msgid "The WebAuthn assertion failed to validate."
+msgstr ""
+
+msgid "The WebAuthn assertion failed clone detection."
+msgstr ""
+
+msgid "The credential response is not an attestation."
+msgstr ""
+
+msgid "The WebAuthn attestation failed to validate."
+msgstr ""
 
 msgid "No MFA provider set."
 msgstr "Поставщик MFA не задан."
@@ -1774,17 +1963,44 @@ msgstr "Введите шестизначный номер, представле
 msgid "Remember this device for a month."
 msgstr "Запомни это устройство на месяц."
 
+msgid "This verification link is no longer valid."
+msgstr ""
+
+msgid "It has already been used, or it expired. Start the verification again from the application."
+msgstr ""
+
+msgid "Return to app"
+msgstr ""
+
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "Включите юбикей и приложите к нему палец."
-
-msgid "verify"
-msgstr "проверять"
 
 msgid "Sign-in with Duo"
 msgstr "Войти с помощью Duo"
 
+msgid "verify"
+msgstr "проверять"
+
 msgid "Or try with another provider"
 msgstr "Или попробуйте с другим провайдером"
+
+msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "This user will not be able to sign in to passbolt and receive email notifications."
+msgstr "Этот пользователь не сможет входить в passbolt и получать email уведомления."
+
+msgid "Review the activity of this account before you restore the access."
+msgstr ""
+
+msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "You are not able to sign in to passbolt and receive email notifications."
+msgstr "Вы не смогли войти в passbolt и не сможете получать уведомления по электронной почте."
+
+msgid "Please contact your administrator to restore your access."
+msgstr ""
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "Ваша многофакторная аутентификация отключена."
@@ -1794,6 +2010,15 @@ msgstr "Настройки многофакторной аутентификац
 
 msgid "Please contact your administrator if you didn't request this action."
 msgstr "Если вы не запрашивали это действие, обратитесь к администратору."
+
+msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
+msgstr ""
+
+msgid "If you did not perform this action, please contact your administrator immediately."
+msgstr ""
+
+msgid "The MFA passkey named \"{0}\" was removed from your account."
+msgstr ""
 
 msgid "The setting should be a valid integer."
 msgstr "Параметр должен быть допустимым целым числом."
@@ -1896,6 +2121,12 @@ msgstr "Срок хранения данных: {0} дней"
 
 msgid "Maximum number of offline items (per user): {0}"
 msgstr "Максимальное количество офлайн-элементов (на пользователя): {0}"
+
+msgid "The organization policy does not let users choose the passkey verification."
+msgstr ""
+
+msgid "The passkey verification should be one of the following: {0}."
+msgstr ""
 
 msgid "The automatic_expiry field must be true."
 msgstr "Поле automatic_expiry должно иметь значение true."
@@ -2331,6 +2562,9 @@ msgstr "Не удалось удалить тип ресурса."
 
 msgid "The resource type is not deleted."
 msgstr "Тип ресурса не удалён."
+
+msgid "The resource type slug should be one of the optional ones."
+msgstr ""
 
 msgid "The max revisions should be a valid integer."
 msgstr "Максимальное количество редакций должно быть допустимым целым числом."
@@ -4333,6 +4567,12 @@ msgstr "Настройки политики паролей были обновл
 msgid "you"
 msgstr "вы"
 
+msgid "The SCIM secret token is expired."
+msgstr ""
+
+msgid "The SCIM secret token is expired, you are requested to rotate it."
+msgstr "Срок действия секретного токена SCIM истёк, вам необходимо его сменить."
+
 msgid "The SCIM setting id should be a valid UUID."
 msgstr "Идентификатор параметра SCIM должен быть действительным UUID."
 
@@ -4353,9 +4593,6 @@ msgstr "Идентификатор настроек SCIM не должен бы�
 
 msgid "The ID for the SCIM settings should be a valid UUID."
 msgstr "Идентификатор настроек SCIM должен быть корректным UUID."
-
-msgid "The SCIM secret token is expired, you are requested to rotate it."
-msgstr "Срок действия секретного токена SCIM истёк, вам необходимо его сменить."
 
 msgid "Simultaneous SCIM and session authentication is not permitted."
 msgstr "Одновременная аутентификация SCIM и сеанса не разрешена."
@@ -4378,6 +4615,12 @@ msgstr "Группы"
 msgid "The secret token format is incorrect."
 msgstr "Неверный формат секретного токена."
 
+msgid "The SCIM secret token has expired"
+msgstr ""
+
+msgid "The SCIM secret token is about to expire"
+msgstr ""
+
 msgid "SCIM plugin is enabled."
 msgstr "Плагин SCIM включен."
 
@@ -4389,6 +4632,33 @@ msgstr "Срок действия секретного токена SCIM не и
 
 msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "Смените секретный токен SCIM в настройках администрирования."
+
+msgid "The SCIM secret token is not about to expire."
+msgstr ""
+
+msgid "The SCIM secret token will expire soon, you are requested to rotate it."
+msgstr ""
+
+msgid "The SCIM user is not defined, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not active, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is deleted, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not an administrator."
+msgstr ""
+
+msgid "The SCIM user is suspended."
+msgstr ""
+
+msgid "The SCIM user is an active administrator, not deleted and not suspended."
+msgstr ""
+
+msgid "Select another administrator as SCIM user in the administration settings."
+msgstr ""
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "Не удалось расшифровать настройки SCIM с помощью серверного ключа gpg."
@@ -4417,6 +4687,9 @@ msgstr "UUID в URL не совпадает ни с одной известно�
 msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "Конфигурация срока действия секретного токена SCIM недействительна."
 
+msgid "The server is busy, please try after some time."
+msgstr ""
+
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "В настройках конфигурации отсутствует пользователь SCIM или он недействителен"
 
@@ -4440,6 +4713,21 @@ msgstr "Неверная схема"
 
 msgid "Invalid ResourceType"
 msgstr "Неверный тип ресурса"
+
+msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
+msgstr ""
+
+msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
+msgstr ""
+
+msgid "Open SCIM settings"
+msgstr ""
+
+msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
+msgstr ""
+
+msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
+msgstr ""
 
 msgid "SsoRecover plugin is disabled."
 msgstr "Плагин SsoRecover отключен."
@@ -4939,6 +5227,12 @@ msgstr "Не удалось прочитать открытый ключ из с
 msgid "Failed to public key properties from certificate: {0}"
 msgstr "Не удалось получить свойства публичного ключа от сертификата: {0}"
 
+msgid "The provider address is not a valid host name or IP address ({0})."
+msgstr ""
+
+msgid "The provider address could not be resolved ({0})."
+msgstr ""
+
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "Адрес провайдера разрешается в заблокированный диапазон link-local или metadata ({0})."
 
@@ -5239,6 +5533,9 @@ msgstr "Требуется общий статус."
 msgid "The tag metadata OpenPGP message cannot be parsed or is not for the intended recipient."
 msgstr "Не удалось разобрать метаданные OpenPGP для тега или они не предназначены нужному получателю."
 
+msgid "Shared tags must use a shared metadata key."
+msgstr ""
+
 msgid "Error while building tag DTO."
 msgstr "Ошибка при создании DTO тега."
 
@@ -5347,9 +5644,6 @@ msgstr "неправильная длина данных токена."
 msgid "There is no user associated with this key."
 msgstr "Нет пользователя, связанного с этим ключом."
 
-msgid "Page not found."
-msgstr "Страница не найдена."
-
 msgid "Please use .json extension in URL or accept application/json."
 msgstr "Пожалуйста, используйте расширение .json в URL или используйте application/json."
 
@@ -5388,6 +5682,9 @@ msgstr "Неверный заказ. \"{0}\" отсутствует в спис�
 
 msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "Неверный заказ. \"{0}\" не является допустимым заказом."
+
+msgid "The pagination \"{0}\" config should be a positive integer."
+msgstr ""
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "Неверный заказ. \"{0}\" не является допустимым полем."
@@ -5515,6 +5812,9 @@ msgstr "Группа не может быть удалена."
 msgid "The permissions identifiers must be valid UUID."
 msgstr "Идентификаторы разрешений должны быть действительными UUID."
 
+msgid "The group is being modified by another operation, please try again later."
+msgstr ""
+
 msgid "The group id is not valid."
 msgstr "Идентификатор группы недействителен."
 
@@ -5581,9 +5881,6 @@ msgstr "Только гость может начать установку."
 msgid "You are not authorized to share this resource."
 msgstr "У вас нет прав для совместного использования этого ресурса."
 
-msgid "Resource metadata key type is invalid."
-msgstr "Недопустимый тип ключа метаданных ресурса."
-
 msgid "Only administrators can add new users."
 msgstr "Только администраторы могут добавлять новых пользователей."
 
@@ -5601,12 +5898,6 @@ msgstr "Вы не можете удалить себя."
 
 msgid "The user does not exist or has been already deleted."
 msgstr "Пользователь не существует или уже удален."
-
-msgid "The user cannot be deleted."
-msgstr "Пользователь не может быть удален."
-
-msgid "The groups users identifiers must be valid UUID."
-msgstr "Идентификаторы пользователей групп должны быть действительными UUID."
 
 msgid "Could not find the user data after save. Maybe it has been deleted in the meantime."
 msgstr "Не удалось найти данные пользователя после сохранения. Возможно, его удалили за это время."
@@ -5653,8 +5944,20 @@ msgstr "В базе данных не было найдено ни одного 
 msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "Конфигурация \"{0}\" должна быть допустимой непустой строкой."
 
+msgid "HTTP method override is not allowed."
+msgstr ""
+
+msgid "The registration source is not valid."
+msgstr ""
+
+msgid "A register token is expected."
+msgstr ""
+
 msgid "Invalid expiry time {0}."
 msgstr "Некорректное время истечения {0}."
+
+msgid "The secret must be encrypted for the recipient user."
+msgstr ""
 
 msgid "The user role ID must not be of the guest role."
 msgstr "ID роли пользователя не должен соответствовать гостевой роли."
@@ -5682,6 +5985,9 @@ msgstr "Требуется файл."
 
 msgid "The file should not be empty"
 msgstr "Файл не должен быть пустым"
+
+msgid "The file should be a valid uploaded file."
+msgstr ""
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "Тип MIME файла должен быть одним из следующих: {0}."
@@ -6085,6 +6391,39 @@ msgstr "Пользователь не должен быть единоличны
 msgid "Could not delete the user {0}, please try again later."
 msgstr "Не удалось удалить пользователя {0}. Повторите попытку позже."
 
+msgid "The credential type should not be empty."
+msgstr ""
+
+msgid "The credential type length should be maximum {0} characters."
+msgstr ""
+
+msgid "The credential type must be \"{0}\"."
+msgstr ""
+
+msgid "The credential id should be a valid ASCII string."
+msgstr ""
+
+msgid "The credential id length should be maximum {0} characters."
+msgstr ""
+
+msgid "A credential data is required."
+msgstr ""
+
+msgid "The credential data should not be empty."
+msgstr ""
+
+msgid "The credential data should be a valid WebAuthn credential record."
+msgstr ""
+
+msgid "The sign count should be a non-negative integer."
+msgstr ""
+
+msgid "A sign count is required."
+msgstr ""
+
+msgid "This credential is already registered."
+msgstr ""
+
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "Бронированный ключ должен быть действительным ключом OpenPGP в кодировке ASCII."
 
@@ -6226,9 +6565,6 @@ msgstr "{0} поделился ресурсом {1}"
 msgid "{0} shared a resource"
 msgstr "{0} поделился ресурсом"
 
-msgid "Your account has been suspended"
-msgstr "Ваша учетная запись была отключена"
-
 msgid "{0}'s admin role has been revoked"
 msgstr "Роль администратора была отозвана у {0} "
 
@@ -6246,9 +6582,6 @@ msgstr "{0} удалил администратора {1}"
 
 msgid "{0} deleted user {1}"
 msgstr "{0} удалил пользователя {1}"
-
-msgid "{0} has been suspended"
-msgstr "{0} был отключен"
 
 msgid "Your role has been updated"
 msgstr "Ваша роль была обновлена"
@@ -6541,6 +6874,15 @@ msgstr "App.fullBaseUrl не настроен на HTTPS."
 msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "Проверьте схему url App.fullBaseUrl в {0}."
 
+msgid "Proxy support is disabled or trusted proxies are set."
+msgstr ""
+
+msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
+msgstr ""
+
+msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
+msgstr ""
+
 msgid "The application config file is present"
 msgstr "Файл конфигурации приложения присутствует"
 
@@ -6582,6 +6924,30 @@ msgstr "Режим отладки включен."
 
 msgid "Set debug to false in {0}"
 msgstr "Установите debug в false в {0}"
+
+msgid "The healthcheck exclusion configuration is valid."
+msgstr ""
+
+msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
+msgstr ""
+
+msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
+msgstr ""
+
+msgid "Check the healthcheck exclusion settings in {0}."
+msgstr ""
+
+msgid "Or set the {0} and {1} environment variables."
+msgstr ""
+
+msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
+msgstr ""
+
+msgid "The value must be a valid key. {0} not valid."
+msgstr ""
+
+msgid "The value must be a valid domain. {0} not valid."
+msgstr ""
 
 msgid "Full base url is set to {0}"
 msgstr "Полный базовый url установлен в {0}"
@@ -6982,6 +7348,12 @@ msgstr "Аутентификация JWT"
 msgid "SSL Certificate"
 msgstr "SSL-сертификат"
 
+msgid "Multi-factor authentication"
+msgstr ""
+
+msgid "Email queue"
+msgstr ""
+
 msgid "The {0} plugin is enabled."
 msgstr "Плагин {0} включён."
 
@@ -7120,6 +7492,24 @@ msgstr "Ошибка проверки профиля {0}. {1}"
 msgid "Validation success for profile {0}"
 msgstr "Успешная проверка профиля {0}"
 
+msgid "The maximum number of deleted groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted users for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of users for this organization has been reached."
+msgstr ""
+
 msgid "Could not validate resource data."
 msgstr "Не удалось проверить данные ресурса."
 
@@ -7201,6 +7591,12 @@ msgstr "Ошибка проверки секрета {0}. {1}"
 msgid "Validation success for secret {0}"
 msgstr "Успешная проверка секрета {0}"
 
+msgid "Secret {0} is encrypted for its recipient."
+msgstr ""
+
+msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
+msgstr ""
+
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "Требуются секреты всех пользователей, имеющих доступ к ресурсу."
 
@@ -7218,6 +7614,9 @@ msgstr "Предоставленный ключ не принадлежит да
 
 msgid "The user does not exist or is not active or is disabled."
 msgstr "Пользователь не существует, не активен или был отключен."
+
+msgid "The setup must be completed before getting the registration origin."
+msgstr ""
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "Пользователь не существует, уже активен или был удален."
@@ -7246,6 +7645,12 @@ msgstr "Сначала зарегистрируйтесь и завершите 
 msgid "This user has been disabled."
 msgstr "Этот пользователь был отключен."
 
+msgid "The user cannot be deleted."
+msgstr "Пользователь не может быть удален."
+
+msgid "The groups users identifiers must be valid UUID."
+msgstr "Идентификаторы пользователей групп должны быть действительными UUID."
+
 msgid "The username {0} is a duplicate."
 msgstr "Следующее имя пользователя уже существует — {0}."
 
@@ -7257,6 +7662,12 @@ msgstr "Успешная проверка для пользователя {0}"
 
 msgid "The directory {0} cannot be deleted"
 msgstr "Каталог {0} не может быть удален"
+
+msgid "The batch size should be greater than 0."
+msgstr ""
+
+msgid "The query to process in batches should not have an {0} clause."
+msgstr ""
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "Ключ {0} нельзя использовать для шифрования."
@@ -7326,6 +7737,15 @@ msgstr "Это не допустимый бронированный маркер
 
 msgid "The key {0} was not found in the keyring"
 msgstr "Ключ {0} не найден в связке ключей"
+
+msgid "Passkeys require a valid full base URL to be configured."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a valid domain name."
+msgstr ""
 
 msgid "Error"
 msgstr "Ошибка"
@@ -7399,9 +7819,6 @@ msgstr "Аккаунт приостановлен"
 msgid "Your account has been suspended."
 msgstr "Ваша учетная запись была заблокирована."
 
-msgid "You are not able to sign in to passbolt and receive email notifications."
-msgstr "Вы не смогли войти в passbolt и не сможете получать уведомления по электронной почте."
-
 msgid "Other users can still share resources with you and add you to a group."
 msgstr "Другие пользователи все еще могут делиться с вами ресурсами и добавлять вас в группы."
 
@@ -7444,9 +7861,6 @@ msgstr "Пользователь заблокирован"
 msgid "The user {0} has been suspended."
 msgstr "Пользователь {0} был заблокирован."
 
-msgid "This user will not be able to sign in to passbolt and receive email notifications."
-msgstr "Этот пользователь не сможет входить в passbolt и получать email уведомления."
-
 msgid "Other users can share resources and add this user to a group."
 msgstr "Другие пользователи могут делить ресурсами и добавляться этого пользователя в группу."
 
@@ -7465,11 +7879,20 @@ msgstr "{0} только что активировали свою учетную
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr "Пользователь теперь активен в passbolt, и вы можете поделиться с ним паролями."
 
-msgid "This user was invited by you {0}."
-msgstr "Этот пользователь был приглашен вами {0}."
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr ""
+
+msgid "This user was invited by SCIM provisioning."
+msgstr ""
+
+msgid "This user was invited from the command line."
+msgstr ""
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "Этот пользователь зарегистрировался сам, так как включена публичная регистрация."
+
+msgid "This user was invited by you {0}."
+msgstr "Этот пользователь был приглашен вами {0}."
 
 msgid "This user was invited by {0} {1}."
 msgstr "Этот пользователь был приглашен {0} {1}."

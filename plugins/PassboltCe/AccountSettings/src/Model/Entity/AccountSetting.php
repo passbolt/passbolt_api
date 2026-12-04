@@ -35,7 +35,7 @@ class AccountSetting extends Entity
     ];
 
     public const SUPPORTED_PROPERTIES = [
-        'theme', 'mfa', 'locale',
+        'theme', 'mfa', 'locale', 'passkey_verification',
     ];
 
     public const UUID_NAMESPACE = 'account.settings.property.id.';

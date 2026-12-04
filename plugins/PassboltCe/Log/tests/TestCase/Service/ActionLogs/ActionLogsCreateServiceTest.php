@@ -14,7 +14,6 @@ declare(strict_types=1);
  * @link          https://www.passbolt.com Passbolt(tm)
  * @since         3.12.0
  */
-
 namespace Passbolt\Log\Test\TestCase\Service\ActionLogs;
 
 use App\Model\Entity\Role;
@@ -26,6 +25,8 @@ use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
 use Passbolt\Log\Service\ActionLogs\ActionLogsCreateService;
 use Passbolt\Log\Test\Factory\ActionLogFactory;
+use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionClass;
 
 /**
  * Class ActionLogsCreateServiceTest
@@ -44,5 +45,42 @@ class ActionLogsCreateServiceTest extends TestCase
         $controllerStub = $this->getMockBuilder(Controller::class)->disableOriginalConstructor()->getMock();
         $service->create($userAction, $controllerStub);
         $this->assertSame(0, ActionLogFactory::count());
+    }
+
+    public static function blacklistConfigValues(): array
+    {
+        $successArray = ['Test.BlackList', 'Test2.BlackList', 'TestThree.BlackList'];
+
+        return [
+            'null' => [null, []],
+            'empty string' => ['', []],
+            'expected' => ['Test.BlackList,Test2.BlackList,TestThree.BlackList', $successArray],
+            'empty items' => ['Test.BlackList,  ,,Test2.BlackList,TestThree.BlackList', $successArray],
+            'just one item' => ['Test.Black_List', ['Test.Black_List']],
+            'random string' => ['Test.BlackList,Test2.BlackList,TestThree.BlackList,AAAA$#aAAAAAAA', $successArray],
+            'too long' => ['Test.BlackList,Test2.BlackList,TestThree.BlackList, a.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', $successArray],
+        ];
+    }
+
+    #[DataProvider('blacklistConfigValues')]
+    public function testActionLogsCreateService_BlacklistExtensionCanParse(mixed $input, array $expected): void
+    {
+        $class = new ReflectionClass(ActionLogsCreateService::class);
+        $method = $class->getMethod('parseBlacklistExtension');
+        $method->setAccessible(true);
+        Configure::write('passbolt.plugins.log.config.blackListExtension', $input);
+        $service = new ActionLogsCreateService();
+        $array = $method->invoke($service);
+        $this->assertEqualsCanonicalizing($expected, $array);
+    }
+
+    public function testActionLogsCreateService_BlacklistExtensionDoesNotDuplicate(): void
+    {
+        $class = new ReflectionClass(ActionLogsCreateService::class);
+        $method = $class->getMethod('combineBlacklists');
+        $method->setAccessible(true);
+        $service = new ActionLogsCreateService();
+        $array = $method->invoke($service, ['Test.Blacklist'], ['Test.Blacklist']);
+        $this->assertEqualsCanonicalizing(['Test.Blacklist'], $array);
     }
 }

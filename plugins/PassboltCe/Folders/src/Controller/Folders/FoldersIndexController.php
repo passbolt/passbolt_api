@@ -20,7 +20,6 @@ namespace Passbolt\Folders\Controller\Folders;
 use App\Controller\AppController;
 use App\Database\Type\ISOFormatDateTimeType;
 use Cake\Utility\Hash;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Metadata\Service\Folders\MetadataFoldersRenderService;
 
 class FoldersIndexController extends AppController
@@ -84,9 +83,8 @@ class FoldersIndexController extends AppController
         $foldersTable = $this->fetchTable('Passbolt/Folders.Folders');
         $folders = $foldersTable->findIndex($this->User->id(), $options);
         $folders->enableHydration(false);
+        /** @var \Cake\Datasource\ResultSetInterface $folders */
         $folders = $this->paginate($folders)->items();
-        /** @psalm-suppress InvalidArgument **/
-        $folders = FolderizableBehavior::unsetPersonalPropertyIfNullOnResultSet($folders);
         ISOFormatDateTimeType::remapDatetimeTypesToDefault();
         $folders = $this->removeJoinDataFromResults($folders->toArray(), $options);
         $folders = (new MetadataFoldersRenderService())->renderFolders($folders);

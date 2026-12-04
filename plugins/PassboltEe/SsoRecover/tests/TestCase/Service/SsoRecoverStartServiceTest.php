@@ -17,6 +17,8 @@ declare(strict_types=1);
 namespace Passbolt\SsoRecover\Test\TestCase\Service;
 
 use App\Error\Exception\ValidationException;
+use App\Model\Dto\RegistrationOriginDto;
+use App\Model\Entity\AuthenticationToken;
 use App\Test\Factory\AuthenticationTokenFactory;
 use App\Test\Factory\UserFactory;
 use App\Test\Lib\AppTestCase;
@@ -85,6 +87,31 @@ class SsoRecoverStartServiceTest extends AppTestCase
         $this->assertSame(
             Router::url("/setup/start/{$user->id}/{$authToken->token}", true),
             $result,
+        );
+    }
+
+    public function testGenerateAndGetRecoverUrl_Success_Register_KeepsRegistrationSource(): void
+    {
+        /** @var \App\Model\Entity\AuthenticationToken $originalToken */
+        $originalToken = AuthenticationTokenFactory::make()
+            ->active()
+            ->type(AuthenticationToken::TYPE_REGISTER)
+            ->data([
+                RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY => RegistrationOriginDto::SOURCE_DIRECTORY_SYNC,
+            ])
+            ->with('Users', UserFactory::make()->user()->inactive())
+            ->persist();
+
+        $this->service->generateAndGetRecoverUrl($originalToken->user_id);
+
+        /** @var \App\Model\Entity\AuthenticationToken $newToken */
+        $newToken = AuthenticationTokenFactory::find()
+            ->where(['token !=' => $originalToken->token])
+            ->firstOrFail();
+        $this->assertSame(AuthenticationToken::TYPE_REGISTER, $newToken->type);
+        $this->assertSame(
+            RegistrationOriginDto::SOURCE_DIRECTORY_SYNC,
+            $newToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY),
         );
     }
 

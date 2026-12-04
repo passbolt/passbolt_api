@@ -101,6 +101,11 @@ class SsoRecoverStartService
         /** @var \App\Model\Table\AuthenticationTokensTable $authenticationTokensTable */
         $authenticationTokensTable = $this->fetchTable('AuthenticationTokens');
 
-        return $authenticationTokensTable->generate($user->id, $type);
+        $data = [];
+        if ($type === AuthenticationToken::TYPE_REGISTER) {
+            $data = $authenticationTokensTable->findRegistrationOrigin($user->id)?->toTokenData() ?? [];
+        }
+
+        return $authenticationTokensTable->generate($user->id, $type, null, $data);
     }
 }

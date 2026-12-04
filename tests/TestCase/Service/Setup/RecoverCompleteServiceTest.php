@@ -19,11 +19,14 @@ namespace App\Test\TestCase\Service\Setup;
 
 use App\Error\Exception\CustomValidationException;
 use App\Model\Entity\AuthenticationToken;
+use App\Service\AuthenticationTokens\AuthenticationTokenGetService;
 use App\Service\Setup\RecoverCompleteService;
+use App\Service\Setup\RecoverCompleteServiceInterface;
 use App\Test\Factory\AuthenticationTokenFactory;
 use App\Test\Factory\UserFactory;
 use App\Test\Lib\AppTestCase;
 use Cake\Event\EventInterface;
+use Cake\Event\EventList;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Http\ServerRequest;
 use RuntimeException;
@@ -82,6 +85,50 @@ class RecoverCompleteServiceTest extends AppTestCase
         $this->expectExceptionMessage('The authentication token is not valid.');
 
         (new RecoverCompleteService($request))->complete($user->id);
+    }
+
+    public function testRecoverCompleteService_FailOnTokenConsumedByConcurrentRequest(): void
+    {
+        $authToken = AuthenticationTokenFactory::make()->active()
+            ->with('Users', UserFactory::make()->user()->active()->withValidGpgKey())
+            ->type(AuthenticationToken::TYPE_RECOVER)
+            ->persist();
+        $user = $authToken->user;
+
+        $request = new ServerRequest([
+            'post' => [
+                'authentication_token' => $authToken->toArray(),
+                'gpgkey' => ['armored_key' => $user->gpgkey->armored_key],
+            ],
+            'environment' => ['REQUEST_METHOD' => 'POST'],
+        ]);
+
+        $service = $this->getMockBuilder(RecoverCompleteService::class)
+            ->setConstructorArgs([$request])
+            ->onlyMethods(['buildAuthenticationTokenEntity'])
+            ->getMock();
+        $service->method('buildAuthenticationTokenEntity')->willReturnCallback(
+            function (string $userId) use ($authToken): AuthenticationToken {
+                $token = (new AuthenticationTokenGetService())
+                    ->getActiveNotExpiredOrFail($authToken->token, $userId, AuthenticationToken::TYPE_RECOVER);
+                $this->fetchTable('AuthenticationTokens')->setInactive($authToken->token);
+
+                return $token;
+            },
+        );
+        $service->getEventManager()->setEventList(new EventList());
+
+        try {
+            $service->complete($user->id);
+            $this->fail('Expected CustomValidationException was not thrown.');
+        } catch (CustomValidationException $exception) {
+            $this->assertSame('The authentication token is not valid.', $exception->getMessage());
+            $this->assertSame(['token' => ['isActive' => 'The token is already consumed.']], $exception->getErrors());
+        }
+
+        $this->assertFalse(
+            $service->getEventManager()->getEventList()->hasEvent(RecoverCompleteServiceInterface::COMPLETE_SUCCESS_EVENT_NAME),
+        );
     }
 
     public function testRecoverCompleteService_TokenRemainsActiveWhenDownstreamStepThrows(): void

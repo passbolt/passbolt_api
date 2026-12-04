@@ -20,12 +20,24 @@ use Cake\Database\Expression\IdentifierExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\TableRegistry;
+use InvalidArgumentException;
 use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\Model\Table\ResourceTypesTable;
 
 class ResourceTypesFinderService implements ResourceTypesFinderInterface
 {
     protected ResourceTypesTable $resourceTypesTable;
+
+    public const OPTIONAL_SLUGS = [
+        ResourceType::SLUG_STANDALONE_TOTP,
+        ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
+        ResourceType::SLUG_V5_PASSKEY,
+    ];
+
+    /**
+     * @var array<string>
+     */
+    protected array $excludedSlugs = self::OPTIONAL_SLUGS;
 
     /**
      * Instantiate the service.
@@ -36,21 +48,32 @@ class ResourceTypesFinderService implements ResourceTypesFinderInterface
     }
 
     /**
-     * Returns resource types without TOTP resource types.
+     * Returns resource types without the excluded ones.
      *
      * @return \Cake\ORM\Query\SelectQuery
      */
     public function find(): SelectQuery
     {
-        return $this->resourceTypesTable
+        $query = $this->resourceTypesTable
             ->find()
-            ->where([
-                'slug NOT IN' => [
-                    ResourceType::SLUG_STANDALONE_TOTP,
-                    ResourceType::SLUG_PASSWORD_DESCRIPTION_TOTP,
-                ],
-            ])
             ->formatResults(ResourceTypesTable::resultFormatter());
+
+        if (!empty($this->excludedSlugs)) {
+            $query->where(['slug NOT IN' => $this->excludedSlugs]);
+        }
+
+        return $query;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function includeSlug(string $slug): void
+    {
+        if (!in_array($slug, self::OPTIONAL_SLUGS, true)) {
+            throw new InvalidArgumentException(__('The resource type slug should be one of the optional ones.'));
+        }
+        $this->excludedSlugs = array_values(array_diff($this->excludedSlugs, [$slug]));
     }
 
     /**
