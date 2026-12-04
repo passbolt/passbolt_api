@@ -50,13 +50,12 @@ class UsersHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\User> $records */
-        $records = $this->Users->find()->all();
+        $query = $this->Users->find();
         $this->usernameDuplicates = $this->Users->listDuplicateUsernames()->toArray();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-        }
+        $this->processInBatches($query, function (User $user): void {
+            $this->canValidate($user);
+        });
 
         return $this->getHealthchecks();
     }

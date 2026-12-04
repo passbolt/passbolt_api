@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Error\Exception\ValidationException;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\Role;
 use App\Model\Entity\User;
 use App\Model\Table\AuthenticationTokensTable;
@@ -164,7 +165,7 @@ class RegisterUserCommand extends PassboltCommand
             $attempt++;
             $data = $this->askUserData($args, $io);
             try {
-                $user = $this->Users->register($data, $accessControl);
+                $user = $this->Users->register($data, RegistrationOriginDto::SOURCE_CLI, $accessControl);
                 break;
             } catch (ValidationException $exception) {
                 $io->out(__('Validation failed for the following user data:'));

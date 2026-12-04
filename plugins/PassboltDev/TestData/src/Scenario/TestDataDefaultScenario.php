@@ -19,6 +19,7 @@ namespace Passbolt\TestData\Scenario;
 use CakephpFixtureFactories\Scenario\FixtureScenarioInterface;
 use Exception;
 use Passbolt\TestData\Scenario\Default\TestDataDefaultEditionScenario;
+use Passbolt\TestData\Scenario\Default\TestDataDefaultKeycloakSsoSettingsScenario;
 use Passbolt\TestData\Scenario\Default\TestDataDefaultOpenLdapSettingsScenario;
 use Passbolt\TestData\Scenario\Default\TestDataDefaultResourceTypesScenario;
 use Passbolt\TestData\Scenario\Default\TestDataDefaultRolesScenario;
@@ -77,6 +78,7 @@ class TestDataDefaultScenario implements FixtureScenarioInterface
             TestDataSecurityXssPermissionsScenario::class,
             TestDataSecurityXssCommentsScenario::class,
             TestDataDefaultOpenLdapSettingsScenario::class,
+            TestDataDefaultKeycloakSsoSettingsScenario::class,
         ];
 
         foreach ($scenarios as $scenarioClass) {

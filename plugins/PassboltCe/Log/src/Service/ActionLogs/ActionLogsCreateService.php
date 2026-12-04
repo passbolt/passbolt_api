@@ -26,6 +26,7 @@ class ActionLogsCreateService
 {
     public const MODEL_ACTION_LOGS_AFTER_SAVE = 'model_action_logs_after_save';
     public const LOG_CONFIG_BLACKLIST_CONFIG_KEY = 'passbolt.plugins.log.config.blackList';
+    public const LOG_CONFIG_BLACKLIST_EXTENSION_KEY = 'passbolt.plugins.log.config.blackListExtension';
 
     /**
      * Create a new action_log from a userAction.
@@ -64,7 +65,69 @@ class ActionLogsCreateService
     private function isActionBlackListed(UserAction $userAction): bool
     {
         $blackList = Configure::read(self::LOG_CONFIG_BLACKLIST_CONFIG_KEY, []);
+        $extensionItems = $this->parseBlacklistExtension();
+        $blackListComposite = $this->combineBlacklists($blackList, $extensionItems);
 
-        return in_array($userAction->getActionName(), $blackList);
+        return in_array($userAction->getActionName(), $blackListComposite);
+    }
+
+    /**
+     * Read and parse the blacklist extension environment variable
+     *
+     * @return array
+     */
+    private function parseBlacklistExtension(): array
+    {
+        $blacklistExtension = Configure::read(self::LOG_CONFIG_BLACKLIST_EXTENSION_KEY, []);
+        if (empty($blacklistExtension)) {
+            return [];
+        }
+        $parsedBlacklistExtension = array_filter(
+            array_map('trim', explode(',', $blacklistExtension)),
+            function ($item) {
+                return !empty($item);
+            },
+        );
+
+        return array_filter($parsedBlacklistExtension, function ($item) {
+            return $this->validateEnvVariableFormat($item);
+        });
+    }
+
+    /**
+     * Check that blacklist extension values follow the pattern Item.Action
+     *
+     * @param string $variable
+     * @return bool
+     */
+    private function validateEnvVariableFormat(string $variable): bool
+    {
+        $explode = explode('.', $variable);
+
+        if (count($explode) !== 2) {
+            return false;
+        }
+
+        foreach ($explode as $item) {
+            if (preg_match('/^\w{1,255}$/D', $item)) {
+                continue;
+            }
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Combine blacklist and blacklist extension without duplicates
+     *
+     * @param array $blacklist
+     * @param array $extension
+     * @return array
+     */
+    private function combineBlacklists(array $blacklist, array $extension): array
+    {
+        return array_unique(array_merge($blacklist, $extension));
     }
 }

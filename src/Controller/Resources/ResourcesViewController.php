@@ -25,7 +25,6 @@ use Cake\Http\Exception\InternalErrorException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Validation\Validation;
 use Exception;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Metadata\Model\Dto\MetadataResourceDto;
 use Passbolt\Metadata\Service\MetadataResourcesRenderService;
 
@@ -83,7 +82,7 @@ class ResourcesViewController extends AppController
         if (empty($resource)) {
             throw new NotFoundException(__('The resource does not exist.'));
         }
-        $resource = FolderizableBehavior::unsetPersonalPropertyIfNull($resource->toArray());
+        $resource = $resource->toArray();
         $resourceDto = MetadataResourceDto::createFromArray($resource);
         $resource = (new MetadataResourcesRenderService())->renderResource($resource, $resourceDto->isV5());
 

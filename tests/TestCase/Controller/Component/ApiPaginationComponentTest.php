@@ -22,6 +22,8 @@ use App\Test\Lib\Controller\ApiPaginationParseQueryTestController;
 use Cake\Controller\ComponentRegistry;
 use Cake\Http\ServerRequest;
 use Cake\TestSuite\TestCase;
+use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ApiPaginationComponentTest extends TestCase
 {
@@ -72,5 +74,26 @@ class ApiPaginationComponentTest extends TestCase
             ['/foo?order[]=Resources.modified DESC&order[]=Resources.username', ['Resources.modified' => 'desc', 'Resources.username' => 'asc']],
             ['/foo?order[]=Resources.modified DESC&order[]=Resources.username DESC', ['Resources.modified' => 'desc', 'Resources.username' => 'desc']],
         ];
+    }
+
+    public static function invalidLimitsProvider(): array
+    {
+        return [
+            'limit zero' => [['limit' => 0]],
+            'limit negative' => [['limit' => -1]],
+            'limit numeric string' => [['limit' => '5']],
+            'limit null' => [['limit' => null]],
+            'maxLimit zero' => [['maxLimit' => 0]],
+            'maxLimit float' => [['maxLimit' => 20.5]],
+        ];
+    }
+
+    #[DataProvider('invalidLimitsProvider')]
+    public function testApiPaginationComponent_Error_InvalidLimitConfig(array $config): void
+    {
+        $controller = new ApiPaginationParseQueryTestController(new ServerRequest(['url' => '/foo']));
+
+        $this->expectException(InvalidArgumentException::class);
+        new ApiPaginationComponent(new ComponentRegistry($controller), $config);
     }
 }

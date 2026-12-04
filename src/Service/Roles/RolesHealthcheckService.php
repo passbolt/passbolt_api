@@ -52,6 +52,7 @@ class RolesHealthcheckService extends AbstractHealthcheckService
     {
         /** @var array<\App\Model\Entity\Role> $records */
         $records = $this->table->find()->all();
+
         if (count($records) != 4) {
             $this->checks[self::CHECK_VALIDATES]
                 ->addDetail(__('There should be at least 4 roles'), Healthcheck::STATUS_ERROR);

@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Notification\Email\Redactor;
 
 use App\Controller\Setup\SetupCompleteController;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\User;
 use App\Notification\Email\Email;
 use App\Notification\Email\EmailCollection;
@@ -26,12 +27,9 @@ use App\Notification\Email\SubscribedEmailRedactorTrait;
 use Cake\Core\Configure;
 use Cake\Event\Event;
 use Cake\I18n\DateTime;
-use Cake\ORM\Query;
 use Cake\ORM\TableRegistry;
 use Passbolt\Locale\Service\LocaleService;
-use Passbolt\Log\Model\Entity\EntityHistory;
 use Passbolt\Metadata\Service\MetadataKeysSettingsGetService;
-use RuntimeException;
 
 /**
  * Send an email to the admins when a user completes the setup
@@ -41,17 +39,6 @@ class AdminUserSetupCompleteEmailRedactor implements SubscribedEmailRedactorInte
     use SubscribedEmailRedactorTrait;
 
     public const TEMPLATE = 'AD/user_setup_complete';
-
-    /**
-     * Check if the log plugin is enabled
-     */
-    public function __construct()
-    {
-        if (!Configure::read('passbolt.plugins.log.enabled')) {
-            // Check if plugin log is enabled because this redactor uses on ActionLog tables
-            throw new RuntimeException(sprintf('%s requires Passbolt/Log plugin', self::class));
-        }
-    }
 
     /**
      * @return array
@@ -77,52 +64,31 @@ class AdminUserSetupCompleteEmailRedactor implements SubscribedEmailRedactorInte
      */
     public function onSubscribedEvent(Event $event): EmailCollection
     {
-        return $this->createEmailCollection($event->getData()['user']);
+        return $this->createEmailCollection($event->getData()['user'], $event->getData()['registrationOrigin']);
     }
 
     /**
      * @param \App\Model\Entity\User $userWhoCompletedSetup User who completed the setup
+     * @param \App\Model\Dto\RegistrationOriginDto $registrationOrigin How the user was registered
      * @return \App\Notification\Email\EmailCollection
      */
-    private function createEmailCollection(User $userWhoCompletedSetup): EmailCollection
-    {
+    private function createEmailCollection(
+        User $userWhoCompletedSetup,
+        RegistrationOriginDto $registrationOrigin,
+    ): EmailCollection {
         $emailCollection = new EmailCollection();
 
         /** @var \App\Model\Table\UsersTable $UsersTable */
         $UsersTable = TableRegistry::getTableLocator()->get('Users');
         /** @var \App\Model\Entity\User $userWhoCompletedSetup */
-        $userWhoCompletedSetup = $UsersTable->loadInto(
-        // Load additional associations needed for the email
-            $userWhoCompletedSetup,
-            [
-                'Profiles',
-                'EntitiesHistory' => [
-                    // Force strategy to `select`: the 5.4 subquery eager-loading default mis-orders the
-                    // nested join (emits "Unknown column '<Model>.<fk>' in 'ON'").
-                    'strategy' => 'select',
-                    'queryBuilder' => function (Query $q) {
-                        return $q->where(['crud' => EntityHistory::CRUD_CREATE]);
-                    },
-                    'ActionLogs' => [
-                        'Users' => [
-                            'Profiles',
-                        ],
-                    ],
-                ],
-            ],
-        );
+        $userWhoCompletedSetup = $UsersTable->loadInto($userWhoCompletedSetup, ['Profiles']);
 
-        if (!isset($userWhoCompletedSetup->entities_history) || !isset($userWhoCompletedSetup->entities_history[0])) {
-            // If there is no created history
-            $invitedWhen = DateTime::now();
-            $invitedBy = $userWhoCompletedSetup;
-        } else {
-            $createdHistory = $userWhoCompletedSetup->entities_history[0];
-            $invitedBy = $createdHistory->action_log->user;
-            $invitedWhen = $createdHistory->action_log->created;
-            if (!isset($invitedBy)) {
-                // If nobody invited the user it means open registration is on
-                $invitedBy = $userWhoCompletedSetup;
+        $invitedBy = null;
+        $invitedWhen = null;
+        if ($registrationOrigin->source === RegistrationOriginDto::SOURCE_MANUAL) {
+            $invitedBy = $this->findInvitingAdmin($registrationOrigin->invitedBy);
+            if (isset($invitedBy)) {
+                $invitedWhen = $registrationOrigin->invitedAt;
             }
         }
 
@@ -135,7 +101,13 @@ class AdminUserSetupCompleteEmailRedactor implements SubscribedEmailRedactorInte
         // Create an email for every admin
         foreach ($admins as $admin) {
             $emailCollection->addEmail(
-                $this->createEmail($admin, $userWhoCompletedSetup, $invitedBy, $invitedWhen),
+                $this->createEmail(
+                    $admin,
+                    $userWhoCompletedSetup,
+                    $invitedBy,
+                    $invitedWhen,
+                    $registrationOrigin->source,
+                ),
             );
         }
 
@@ -143,14 +115,39 @@ class AdminUserSetupCompleteEmailRedactor implements SubscribedEmailRedactorInte
     }
 
     /**
+     * @param string|null $adminId uuid of the admin who invited the user or re-sent the invite
+     * @return \App\Model\Entity\User|null the admin with their profile, null if they no longer exist
+     */
+    private function findInvitingAdmin(?string $adminId): ?User
+    {
+        if (!isset($adminId)) {
+            return null;
+        }
+
+        /** @var \App\Model\Entity\User|null $invitingAdmin */
+        $invitingAdmin = TableRegistry::getTableLocator()->get('Users')->find()
+            ->contain(['Profiles'])
+            ->where(['Users.id' => $adminId, 'Users.deleted' => false])
+            ->first();
+
+        return $invitingAdmin;
+    }
+
+    /**
      * @param \App\Model\Entity\User $admin An admin user to notify
      * @param \App\Model\Entity\User $userCompletedSetup User who completed setup
-     * @param \App\Model\Entity\User $invitedBy User who invited the user
-     * @param \Cake\I18n\DateTime $invitedWhen When user was invited
+     * @param \App\Model\Entity\User|null $invitedBy Admin who invited the user, null if not invited by an admin
+     * @param \Cake\I18n\DateTime|null $invitedWhen When user was invited, null if not invited by an admin
+     * @param string|null $registrationSource How the user was created, RegistrationOriginDto::SOURCE_*
      * @return \App\Notification\Email\Email
      */
-    private function createEmail(User $admin, User $userCompletedSetup, User $invitedBy, DateTime $invitedWhen): Email
-    {
+    private function createEmail(
+        User $admin,
+        User $userCompletedSetup,
+        ?User $invitedBy,
+        ?DateTime $invitedWhen,
+        ?string $registrationSource,
+    ): Email {
         /** @var \App\Model\Entity\Profile $profile */
         $profile = $userCompletedSetup->profile;
 
@@ -160,19 +157,22 @@ class AdminUserSetupCompleteEmailRedactor implements SubscribedEmailRedactorInte
                 return __('{0} just activated their account on passbolt', $profile->first_name);
             },
         );
-        $invitedWhen = (new LocaleService())->translateString(
-            $admin->locale,
-            function () use ($invitedWhen) {
-                return $invitedWhen->timeAgoInWords(['accuracy' => 'day']);
-            },
-        );
+        if (isset($invitedWhen)) {
+            $invitedWhen = (new LocaleService())->translateString(
+                $admin->locale,
+                function () use ($invitedWhen) {
+                    return $invitedWhen->timeAgoInWords(['accuracy' => 'day']);
+                },
+            );
+        }
 
         $body = [
             'user' => $userCompletedSetup,
             'admin' => $admin,
             'invitedBy' => $invitedBy,
             'invitedWhen' => $invitedWhen,
-            'invitedByYou' => $invitedBy->id === $admin->id,
+            'invitedByYou' => isset($invitedBy) && $invitedBy->id === $admin->id,
+            'registrationSource' => $registrationSource,
         ];
         if (Configure::read('passbolt.v5.enabled')) {
             // Notify administrator that this newly joined user can't share. This is applicable only when zero knowledge key share is enabled.

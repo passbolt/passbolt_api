@@ -16,6 +16,10 @@ declare(strict_types=1);
  */
 namespace App\Utility\Healthchecks;
 
+use Cake\ORM\Query\SelectQuery;
+use Closure;
+use InvalidArgumentException;
+
 abstract class AbstractHealthcheckService
 {
     /**
@@ -27,6 +31,11 @@ abstract class AbstractHealthcheckService
      * @var string|null $serviceCategory
      */
     protected ?string $serviceCategory = null;
+
+    /**
+     * @var int $batchSize number of records loaded per query by processInBatches()
+     */
+    protected int $batchSize = 500;
 
     /**
     /**
@@ -121,5 +130,59 @@ abstract class AbstractHealthcheckService
         $this->serviceCategory = $serviceCategory;
 
         return $this;
+    }
+
+    /**
+     * @param int $batchSize number of records loaded per query by processInBatches()
+     * @return static
+     * @throws \InvalidArgumentException if the batch size is lower than 1
+     */
+    public function setBatchSize(int $batchSize): AbstractHealthcheckService
+    {
+        if ($batchSize < 1) {
+            throw new InvalidArgumentException(__('The batch size should be greater than 0.'));
+        }
+        $this->batchSize = $batchSize;
+
+        return $this;
+    }
+
+    /**
+     * Keyset pagination to batch health check queries, the query must return one row per record
+     *
+     * @param \Cake\ORM\Query\SelectQuery $query query to paginate
+     * @param \Closure $callback called with each record
+     * @return void
+     * @throws \InvalidArgumentException if the query has an order, limit, offset or group clause
+     */
+    protected function processInBatches(SelectQuery $query, Closure $callback): void
+    {
+        foreach (['order', 'limit', 'offset', 'group'] as $clause) {
+            if (!empty($query->clause($clause))) {
+                throw new InvalidArgumentException(
+                    __('The query to process in batches should not have an {0} clause.', $clause),
+                );
+            }
+        }
+
+        $lastId = null;
+        $idAlias = $query->getRepository()->aliasField('id');
+
+        do {
+            $paginatedQuery = (clone $query)
+                ->orderByAsc($idAlias)
+                ->limit($this->batchSize);
+
+            if ($lastId !== null) {
+                $paginatedQuery->where([$idAlias . ' >' => $lastId]);
+            }
+
+            $results = $paginatedQuery->all();
+            foreach ($results as $record) {
+                $callback($record);
+                $lastId = $record->get('id');
+            }
+            $count = count($results);
+        } while ($count === $this->batchSize);
     }
 }

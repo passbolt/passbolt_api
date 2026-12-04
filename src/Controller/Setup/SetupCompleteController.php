@@ -68,6 +68,7 @@ class SetupCompleteController extends AppController
 
         $this->dispatchEvent(self::COMPLETE_SUCCESS_EVENT_NAME, [
             'user' => $user,
+            'registrationOrigin' => $setupCompleteService->getRegistrationOrigin(),
             'data' => $this->getRequest()->getData(),
             'uac' => $uac,
         ]);

@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace Passbolt\Scim\Utility\Resource;
 
 use App\Error\Exception\ValidationException;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\Role;
 use App\Model\Entity\User;
 use App\Utility\UserAccessControl;
@@ -450,7 +451,7 @@ class UserScimResource implements ScimResourceInterface
                     'first_name' => $this->firstName,
                     'last_name' => $this->lastName,
                 ],
-            ], $uac);
+            ], RegistrationOriginDto::SOURCE_SCIM, $uac);
         } catch (ValidationException $exception) {
             throw new ConflictException(
                 $this->getValidationErrorMessage($exception->getEntity()),

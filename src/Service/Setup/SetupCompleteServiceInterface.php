@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App\Service\Setup;
 
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\User;
 
 interface SetupCompleteServiceInterface
@@ -29,4 +30,10 @@ interface SetupCompleteServiceInterface
      * @return \App\Model\Entity\User
      */
     public function complete(string $userId, ?array $saveOptions = []): User;
+
+    /**
+     * @return \App\Model\Dto\RegistrationOriginDto registration origin of the register token consumed by complete()
+     * @throws \Cake\Http\Exception\InternalErrorException if complete() was not called
+     */
+    public function getRegistrationOrigin(): RegistrationOriginDto;
 }

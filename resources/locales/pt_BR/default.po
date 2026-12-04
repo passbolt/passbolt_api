@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
-"POT-Creation-Date: 2026-09-11 06:26+0000\n"
-"PO-Revision-Date: 2026-10-14 16:18\n"
+"POT-Creation-Date: 2026-12-03 11:34+0000\n"
+"PO-Revision-Date: 2026-12-03 15:17\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Portuguese, Brazilian\n"
 "MIME-Version: 1.0\n"
@@ -136,6 +136,21 @@ msgstr "As configurações de notificação para a organização foram atualizad
 msgid "The supplied email notification settings are not valid"
 msgstr "As configurações de notificação por e-mail fornecidas não são válidas"
 
+msgid "The email queue cron is healthy."
+msgstr ""
+
+msgid "There are unsent emails in the queue."
+msgstr ""
+
+msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
+msgstr ""
+
+msgid "The maximum number of emails to delete must be greater than zero."
+msgstr ""
+
+msgid "The chunk size must be between 1 and {0}."
+msgstr ""
+
 msgid "The allow CSV format setting is required."
 msgstr "A configuração de permitir formato CSV é obrigatória."
 
@@ -160,6 +175,9 @@ msgstr "O tipo de objeto deve ser um dos seguintes: {0}."
 msgid "The object identifier should be a valid UUID."
 msgstr "O identificador de objeto deve ser um UUID válido."
 
+msgid "Could not validate move data."
+msgstr "Não foi possível validar dados do movimento."
+
 msgid "The object has been moved successfully."
 msgstr "O objeto foi movido com sucesso."
 
@@ -168,9 +186,6 @@ msgstr "Um identificador de pasta pai é necessário."
 
 msgid "The folder parent identifier should be a valid UUID."
 msgstr "O identificador da pasta pai deve ser um UUID válido."
-
-msgid "Could not validate move data."
-msgstr "Não foi possível validar dados do movimento."
 
 msgid "The folder identifier should be a valid UUID."
 msgstr "O identificador da pasta deve ser um UUID válido."
@@ -925,6 +940,9 @@ msgstr "Compartilhamento de chave zero-knowledge"
 msgid "The metadata private key data must be an array."
 msgstr "Os dados da chave privada de metadados devem ser um array."
 
+msgid "Resource metadata key type is invalid."
+msgstr "O tipo de chave de metadados do recurso é inválido."
+
 msgid "No resource type mapping for ID '{0}'"
 msgstr "Nenhum mapeamento de tipo de recurso para o ID '{0}'"
 
@@ -1516,6 +1534,12 @@ msgstr "O token de autenticação não está ativo."
 msgid "The authentication token is expired."
 msgstr "O token de autenticação expirou."
 
+msgid "A delegated state is required."
+msgstr ""
+
+msgid "The delegated state is not valid."
+msgstr ""
+
 msgid "Unable to authenticate to Duo."
 msgstr "Não foi possível autenticar no Duo."
 
@@ -1588,6 +1612,18 @@ msgstr "Nenhuma configuração de autenticação multifator definida para o usu�
 msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "As configurações de autenticação de vários fatores para o usuário foram excluídas."
 
+msgid "The delegated token is not valid."
+msgstr ""
+
+msgid "The delegated secret is not valid."
+msgstr ""
+
+msgid "Page not found."
+msgstr "Página não encontrada."
+
+msgid "The credential identifier should be a valid UUID."
+msgstr ""
+
 msgid "Please setup the Yubikey settings."
 msgstr "Configure as configurações do Yubikey."
 
@@ -1636,6 +1672,63 @@ msgstr "O OTP deve ser composto apenas por números."
 msgid "The OTP should be at least {0} characters long."
 msgstr "O OTP deve ter pelo menos {0} caracteres."
 
+msgid "A credential id is required."
+msgstr ""
+
+msgid "The credential id should not be empty."
+msgstr ""
+
+msgid "A credential raw id is required."
+msgstr ""
+
+msgid "The credential raw id should not be empty."
+msgstr ""
+
+msgid "A credential type is required."
+msgstr ""
+
+msgid "The credential type should be \"public-key\"."
+msgstr ""
+
+msgid "A credential response is required."
+msgstr ""
+
+msgid "The credential response should not be empty."
+msgstr ""
+
+msgid "The ceremony handle should be a valid UUID."
+msgstr ""
+
+msgid "A ceremony handle is required."
+msgstr ""
+
+msgid "The ceremony handle should not be empty."
+msgstr ""
+
+msgid "The credential payload should be a valid WebAuthn response."
+msgstr ""
+
+msgid "A credential payload is required."
+msgstr ""
+
+msgid "The credential payload should not be empty."
+msgstr ""
+
+msgid "The name should be a valid UTF-8 string."
+msgstr ""
+
+msgid "A credential name is required."
+msgstr ""
+
+msgid "The credential name should not be empty."
+msgstr ""
+
+msgid "The WebAuthn setup payload is not valid."
+msgstr ""
+
+msgid "The WebAuthn verify payload is not valid."
+msgstr ""
+
 msgid "This yubikey is not associated with this user."
 msgstr "Este yubikey não está associado a este usuário."
 
@@ -1645,6 +1738,12 @@ msgstr "Nenhum erro Duo fornecido"
 msgid "No Duo error description provided"
 msgstr "Nenhuma descrição do erro Duo fornecida"
 
+msgid "{0} has been suspended"
+msgstr "{0} foi suspenso"
+
+msgid "Your account has been suspended"
+msgstr "Sua conta foi suspensa"
+
 msgid "Your multi-factor authentication settings were reset by you."
 msgstr "Suas configurações de autenticação multifator foram redefinidas por você."
 
@@ -1653,6 +1752,24 @@ msgstr "As configurações de autenticação de vários fatores foram redefinida
 
 msgid "Your multi-factor authentication settings were reset by an administrator."
 msgstr "Suas configurações de autenticação multifator foram redefinidas por um administrador."
+
+msgid "A new MFA passkey was added to your account."
+msgstr ""
+
+msgid "New MFA passkey enrolled."
+msgstr ""
+
+msgid "An MFA passkey was removed from your account."
+msgstr ""
+
+msgid "MFA passkey removed."
+msgstr ""
+
+msgid "The send on MFA disabled user setting should be a boolean."
+msgstr ""
+
+msgid "The send on MFA disabled admin setting should be a boolean."
+msgstr ""
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "O token deve referenciar um token de autenticação de retorno de chamada ativo no Duo."
@@ -1684,8 +1801,29 @@ msgstr "Incapaz de verificar o código Duo contra o serviço do Duo."
 msgid "The duo authentication origin endpoint does not match the organization setting duo hostname."
 msgstr "O ponto de extremidade de origem duo não coincide com a configuração de nome de host da organização."
 
-msgid "The duo authentication subscriber does not match the operator username."
-msgstr "O assinante de autenticação duo não coincide com o nome de usuário do operador."
+msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
+msgstr ""
+
+msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
+msgstr ""
+
+msgid "Duo is not enabled, the Duo subscriber verification does not apply."
+msgstr ""
+
+msgid "Duo subscriber verification is enabled."
+msgstr ""
+
+msgid "Duo is enabled but the Duo subscriber verification is disabled."
+msgstr ""
+
+msgid "Enable it in Administration > Multi-factor authentication > Duo."
+msgstr ""
+
+msgid "Users whose Duo account does not match their passbolt username will be locked out."
+msgstr ""
+
+msgid "Read the documentation before enabling it: {0}"
+msgstr ""
 
 msgid "No configuration set for Duo client ID."
 msgstr "Não há configuração definida para a ID de Cliente Duo."
@@ -1705,6 +1843,9 @@ msgstr "Este não é um nome de host válido para a API Duo."
 msgid "This is not a valid Duo client ID."
 msgstr "Esse não é um ID de Cliente Duo válido."
 
+msgid "The Duo subscriber verification should be a boolean."
+msgstr ""
+
 msgid "Cannot verify Duo settings."
 msgstr "Não é possível verificar as configurações do Duo."
 
@@ -1716,6 +1857,54 @@ msgstr "A propriedade {0} é visível apenas para administradores."
 
 msgid "The MFA token provided does not exist or is inactive."
 msgstr "O token MFA fornecido não existe ou está inativo."
+
+msgid "The ceremony options are missing or corrupted."
+msgstr ""
+
+msgid "The credential does not exist."
+msgstr ""
+
+msgid "A credential with this name already exists for this user."
+msgstr ""
+
+msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
+msgstr ""
+
+msgid "This authenticator is not permitted by the organization policy."
+msgstr ""
+
+msgid "This authenticator has been blocked by the organization policy."
+msgstr ""
+
+msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
+msgstr ""
+
+msgid "The WebAuthn credential could not be saved."
+msgstr ""
+
+msgid "The credential payload is not a valid WebAuthn response."
+msgstr ""
+
+msgid "The credential response is not an assertion."
+msgstr ""
+
+msgid "The WebAuthn credential is not recognised."
+msgstr ""
+
+msgid "The WebAuthn credential is not allowed for this ceremony."
+msgstr ""
+
+msgid "The WebAuthn assertion failed to validate."
+msgstr ""
+
+msgid "The WebAuthn assertion failed clone detection."
+msgstr ""
+
+msgid "The credential response is not an attestation."
+msgstr ""
+
+msgid "The WebAuthn attestation failed to validate."
+msgstr ""
 
 msgid "No MFA provider set."
 msgstr "Nenhum provedor MFA definido."
@@ -1774,17 +1963,44 @@ msgstr "Insira o número de seis dígitos conforme apresentado no seu telefone o
 msgid "Remember this device for a month."
 msgstr "Lembre-se deste dispositivo por um mês."
 
+msgid "This verification link is no longer valid."
+msgstr ""
+
+msgid "It has already been used, or it expired. Start the verification again from the application."
+msgstr ""
+
+msgid "Return to app"
+msgstr ""
+
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "Conecte o yubikey e coloque o dedo nele."
-
-msgid "verify"
-msgstr "verificar"
 
 msgid "Sign-in with Duo"
 msgstr "Entrar com o Duo"
 
+msgid "verify"
+msgstr "verificar"
+
 msgid "Or try with another provider"
 msgstr "Ou tente com outro provedor"
+
+msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "This user will not be able to sign in to passbolt and receive email notifications."
+msgstr "Este usuário não poderá fazer login no Passbolt e receber notificações por e-mail."
+
+msgid "Review the activity of this account before you restore the access."
+msgstr ""
+
+msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
+msgstr ""
+
+msgid "You are not able to sign in to passbolt and receive email notifications."
+msgstr "Você não pode fazer login no Passbolt e receber notificações por e-mail."
+
+msgid "Please contact your administrator to restore your access."
+msgstr ""
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "Sua autenticação de vários fatores está desativada."
@@ -1794,6 +2010,15 @@ msgstr "As configurações de autenticação multifator foram redefinidas para s
 
 msgid "Please contact your administrator if you didn't request this action."
 msgstr "Entre em contato com seu administrador se você não solicitou esta ação."
+
+msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
+msgstr ""
+
+msgid "If you did not perform this action, please contact your administrator immediately."
+msgstr ""
+
+msgid "The MFA passkey named \"{0}\" was removed from your account."
+msgstr ""
 
 msgid "The setting should be a valid integer."
 msgstr "A configuração deve ser um inteiro válido."
@@ -1896,6 +2121,12 @@ msgstr "Período de retenção de dados: {0} dias"
 
 msgid "Maximum number of offline items (per user): {0}"
 msgstr "Número máximo de itens offline (por usuário): {0}"
+
+msgid "The organization policy does not let users choose the passkey verification."
+msgstr ""
+
+msgid "The passkey verification should be one of the following: {0}."
+msgstr ""
 
 msgid "The automatic_expiry field must be true."
 msgstr "O campo de expiração automático deve ser verdadeiro."
@@ -2331,6 +2562,9 @@ msgstr "Não foi possível excluir o tipo de recurso."
 
 msgid "The resource type is not deleted."
 msgstr "O tipo de recurso não foi excluído."
+
+msgid "The resource type slug should be one of the optional ones."
+msgstr ""
 
 msgid "The max revisions should be a valid integer."
 msgstr "O máximo de revisões deve ser um inteiro válido."
@@ -4333,6 +4567,12 @@ msgstr "As configurações de política de senha foram atualizadas por {0}."
 msgid "you"
 msgstr "você"
 
+msgid "The SCIM secret token is expired."
+msgstr ""
+
+msgid "The SCIM secret token is expired, you are requested to rotate it."
+msgstr "O token secreto do SCIM expirou, é solicitado que você o rotacione."
+
 msgid "The SCIM setting id should be a valid UUID."
 msgstr "O identificador da configuração do SCIM deve ser um UUID válido."
 
@@ -4353,9 +4593,6 @@ msgstr "O ID das configurações do SCIM não deve estar vazio."
 
 msgid "The ID for the SCIM settings should be a valid UUID."
 msgstr "O ID das configurações do SCIM deve ser um UUID válido."
-
-msgid "The SCIM secret token is expired, you are requested to rotate it."
-msgstr "O token secreto do SCIM expirou, é solicitado que você o rotacione."
 
 msgid "Simultaneous SCIM and session authentication is not permitted."
 msgstr "A autenticação simultânea via SCIM e sessão não é permitida."
@@ -4378,6 +4615,12 @@ msgstr "Grupos"
 msgid "The secret token format is incorrect."
 msgstr "O formato do token secreto está incorreto."
 
+msgid "The SCIM secret token has expired"
+msgstr ""
+
+msgid "The SCIM secret token is about to expire"
+msgstr ""
+
 msgid "SCIM plugin is enabled."
 msgstr "O plugin SCIM está ativado."
 
@@ -4389,6 +4632,33 @@ msgstr "O token secreto do SCIM não expirou."
 
 msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "Rotacione o token secreto do SCIM nas configurações de administração."
+
+msgid "The SCIM secret token is not about to expire."
+msgstr ""
+
+msgid "The SCIM secret token will expire soon, you are requested to rotate it."
+msgstr ""
+
+msgid "The SCIM user is not defined, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not active, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is deleted, SCIM provisioning no longer works."
+msgstr ""
+
+msgid "The SCIM user is not an administrator."
+msgstr ""
+
+msgid "The SCIM user is suspended."
+msgstr ""
+
+msgid "The SCIM user is an active administrator, not deleted and not suspended."
+msgstr ""
+
+msgid "Select another administrator as SCIM user in the administration settings."
+msgstr ""
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "Não foi possível descriptografar as configurações do SCIM com a chave GPG do servidor."
@@ -4417,6 +4687,9 @@ msgstr "O UUID na URL não corresponde a nenhum registro de configuração conhe
 msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "A configuração de expiração do token secreto do SCIM é inválida."
 
+msgid "The server is busy, please try after some time."
+msgstr ""
+
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "Usuário SCIM ausente ou inválido nas configurações"
 
@@ -4440,6 +4713,21 @@ msgstr "Esquema inválido"
 
 msgid "Invalid ResourceType"
 msgstr "ResourceType inválido"
+
+msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
+msgstr ""
+
+msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
+msgstr ""
+
+msgid "Open SCIM settings"
+msgstr ""
+
+msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
+msgstr ""
+
+msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
+msgstr ""
 
 msgid "SsoRecover plugin is disabled."
 msgstr "O plugin SsoRecover está desativado."
@@ -4939,6 +5227,12 @@ msgstr "Falha ao ler a chave pública do certificado: {0}"
 msgid "Failed to public key properties from certificate: {0}"
 msgstr "Falha ao ler as propriedades da chave pública do certificado: {0}"
 
+msgid "The provider address is not a valid host name or IP address ({0})."
+msgstr ""
+
+msgid "The provider address could not be resolved ({0})."
+msgstr ""
+
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "O endereço do provedor resolve para um intervalo link-local ou de metadados bloqueado ({0})."
 
@@ -5239,6 +5533,9 @@ msgstr "É necessário um status compartilhado."
 msgid "The tag metadata OpenPGP message cannot be parsed or is not for the intended recipient."
 msgstr "A mensagem OpenPGP de metadados da tag não pode ser analisada ou não é destinada ao destinatário pretendido."
 
+msgid "Shared tags must use a shared metadata key."
+msgstr ""
+
 msgid "Error while building tag DTO."
 msgstr "Erro ao criar DTO de tag."
 
@@ -5347,9 +5644,6 @@ msgstr "Tamanho de dados do código incorreto."
 msgid "There is no user associated with this key."
 msgstr "Não há nenhum usuário associado a esta chave."
 
-msgid "Page not found."
-msgstr "Página não encontrada."
-
 msgid "Please use .json extension in URL or accept application/json."
 msgstr "Por favor, use a extensão .json na URL ou aceite application/json."
 
@@ -5388,6 +5682,9 @@ msgstr "Ordem inválida. \"{0}\" não está na lista de ordens permitidas."
 
 msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "Ordem inválida. \"{0}\" não é uma ordem válida."
+
+msgid "The pagination \"{0}\" config should be a positive integer."
+msgstr ""
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "Ordem inválida. \"{0}\" não é um campo válido."
@@ -5515,6 +5812,9 @@ msgstr "O grupo não pode ser excluído."
 msgid "The permissions identifiers must be valid UUID."
 msgstr "Os identificadores de permissões devem ser UUID válidos."
 
+msgid "The group is being modified by another operation, please try again later."
+msgstr ""
+
 msgid "The group id is not valid."
 msgstr "O id do grupo não é válido."
 
@@ -5581,9 +5881,6 @@ msgstr "Apenas convidados podem iniciar a configuração."
 msgid "You are not authorized to share this resource."
 msgstr "Você não está autorizado a compartilhar este recurso."
 
-msgid "Resource metadata key type is invalid."
-msgstr "O tipo de chave de metadados do recurso é inválido."
-
 msgid "Only administrators can add new users."
 msgstr "Apenas administradores podem adicionar novos usuários."
 
@@ -5601,12 +5898,6 @@ msgstr "Você não tem permissão para excluir a si mesmo."
 
 msgid "The user does not exist or has been already deleted."
 msgstr "O usuário não existe ou já foi excluído."
-
-msgid "The user cannot be deleted."
-msgstr "O usuário não pode ser excluído."
-
-msgid "The groups users identifiers must be valid UUID."
-msgstr "O identificador dos grupos de usuários devem ser UUID válidos."
 
 msgid "Could not find the user data after save. Maybe it has been deleted in the meantime."
 msgstr "Não foi possível encontrar os dados do usuário depois de salvar. Talvez tenha sido apagado nesse meio tempo."
@@ -5653,8 +5944,20 @@ msgstr "Nenhum administrador foi encontrado no banco de dados."
 msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "A configuração `{0}` deve ser uma string válida e não vazia."
 
+msgid "HTTP method override is not allowed."
+msgstr ""
+
+msgid "The registration source is not valid."
+msgstr ""
+
+msgid "A register token is expected."
+msgstr ""
+
 msgid "Invalid expiry time {0}."
 msgstr "Tempo de expiração inválido {0}."
+
+msgid "The secret must be encrypted for the recipient user."
+msgstr ""
 
 msgid "The user role ID must not be of the guest role."
 msgstr "O ID da função do usuário não deve ser da função de convidado."
@@ -5682,6 +5985,9 @@ msgstr "Um arquivo é obrigatório."
 
 msgid "The file should not be empty"
 msgstr "O arquivo não pode ser vazio"
+
+msgid "The file should be a valid uploaded file."
+msgstr ""
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "O tipo \"mime\" do arquivo deve ser um dos seguintes: {0}."
@@ -6085,6 +6391,39 @@ msgstr "O usuário não pode ser o único gerente do(s) grupo(s), transfira o ge
 msgid "Could not delete the user {0}, please try again later."
 msgstr "Não foi possível excluir o usuário {0}. Por favor, tente novamente mais tarde."
 
+msgid "The credential type should not be empty."
+msgstr ""
+
+msgid "The credential type length should be maximum {0} characters."
+msgstr ""
+
+msgid "The credential type must be \"{0}\"."
+msgstr ""
+
+msgid "The credential id should be a valid ASCII string."
+msgstr ""
+
+msgid "The credential id length should be maximum {0} characters."
+msgstr ""
+
+msgid "A credential data is required."
+msgstr ""
+
+msgid "The credential data should not be empty."
+msgstr ""
+
+msgid "The credential data should be a valid WebAuthn credential record."
+msgstr ""
+
+msgid "The sign count should be a non-negative integer."
+msgstr ""
+
+msgid "A sign count is required."
+msgstr ""
+
+msgid "This credential is already registered."
+msgstr ""
+
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "A chave blindada deve ser uma chave OpenPGP ASCII-armored válida."
 
@@ -6226,9 +6565,6 @@ msgstr "{0} compartilhou o recurso {1}"
 msgid "{0} shared a resource"
 msgstr "{0} compartilhou um recurso"
 
-msgid "Your account has been suspended"
-msgstr "Sua conta foi suspensa"
-
 msgid "{0}'s admin role has been revoked"
 msgstr "{0} sua função de administrador foi revogada"
 
@@ -6246,9 +6582,6 @@ msgstr "{0} excluiu o administrador {1}"
 
 msgid "{0} deleted user {1}"
 msgstr "{0} excluiu o usuário {1}"
-
-msgid "{0} has been suspended"
-msgstr "{0} foi suspenso"
 
 msgid "Your role has been updated"
 msgstr "Sua função foi atualizada"
@@ -6541,6 +6874,15 @@ msgstr "App.fullBaseUrl não está definido para HTTPS."
 msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "Verifique o esquema de url de App.fullBaseUrl em {0}."
 
+msgid "Proxy support is disabled or trusted proxies are set."
+msgstr ""
+
+msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
+msgstr ""
+
+msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
+msgstr ""
+
 msgid "The application config file is present"
 msgstr "O arquivo de configuração do aplicativo está presente"
 
@@ -6582,6 +6924,30 @@ msgstr "O modo de depuração está ativado."
 
 msgid "Set debug to false in {0}"
 msgstr "Defina debug como false em {0}"
+
+msgid "The healthcheck exclusion configuration is valid."
+msgstr ""
+
+msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
+msgstr ""
+
+msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
+msgstr ""
+
+msgid "Check the healthcheck exclusion settings in {0}."
+msgstr ""
+
+msgid "Or set the {0} and {1} environment variables."
+msgstr ""
+
+msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
+msgstr ""
+
+msgid "The value must be a valid key. {0} not valid."
+msgstr ""
+
+msgid "The value must be a valid domain. {0} not valid."
+msgstr ""
 
 msgid "Full base url is set to {0}"
 msgstr "A url base completa está definida para {0}"
@@ -6982,6 +7348,12 @@ msgstr "Autenticação JWT"
 msgid "SSL Certificate"
 msgstr "Certificado SSL"
 
+msgid "Multi-factor authentication"
+msgstr ""
+
+msgid "Email queue"
+msgstr ""
+
 msgid "The {0} plugin is enabled."
 msgstr "O plugin {0} está habilitado."
 
@@ -7120,6 +7492,24 @@ msgstr "Falha na validação do perfil {0}. {1}"
 msgid "Validation success for profile {0}"
 msgstr "Sucesso na validação para o perfil {0}"
 
+msgid "The maximum number of deleted groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of deleted users for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of groups for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of resources for this organization has been reached."
+msgstr ""
+
+msgid "The maximum number of users for this organization has been reached."
+msgstr ""
+
 msgid "Could not validate resource data."
 msgstr "Não foi possível validar dados de recurso."
 
@@ -7201,6 +7591,12 @@ msgstr "Falha na validação do segredo {0}. {1}"
 msgid "Validation success for secret {0}"
 msgstr "Sucesso na validação para o segredo {0}"
 
+msgid "Secret {0} is encrypted for its recipient."
+msgstr ""
+
+msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
+msgstr ""
+
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "Os segredos de todos os usuários que têm acesso ao recurso são obrigatórios."
 
@@ -7218,6 +7614,9 @@ msgstr "A chave fornecida não pertence ao usuário informado."
 
 msgid "The user does not exist or is not active or is disabled."
 msgstr "O usuário não existe, não está ativo ou está desativado."
+
+msgid "The setup must be completed before getting the registration origin."
+msgstr ""
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "O usuário não existe, já está ativo ou foi excluído."
@@ -7246,6 +7645,12 @@ msgstr "Por favor, cadastre-se e conclua a configuração primeiro."
 msgid "This user has been disabled."
 msgstr "Este usuário foi desativado."
 
+msgid "The user cannot be deleted."
+msgstr "O usuário não pode ser excluído."
+
+msgid "The groups users identifiers must be valid UUID."
+msgstr "O identificador dos grupos de usuários devem ser UUID válidos."
+
 msgid "The username {0} is a duplicate."
 msgstr "O nome de usuário {0} é uma cópia."
 
@@ -7257,6 +7662,12 @@ msgstr "Sucesso na validação para o usuário {0}"
 
 msgid "The directory {0} cannot be deleted"
 msgstr "O diretório {0} não pode ser excluído"
+
+msgid "The batch size should be greater than 0."
+msgstr ""
+
+msgid "The query to process in batches should not have an {0} clause."
+msgstr ""
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "A chave {0} não pode ser usada para criptografar."
@@ -7326,6 +7737,15 @@ msgstr "Este não é um marcador de armadura OpenPGP válido."
 
 msgid "The key {0} was not found in the keyring"
 msgstr "A chave {0} não foi encontrada no teclado"
+
+msgid "Passkeys require a valid full base URL to be configured."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
+msgstr ""
+
+msgid "Passkeys require Passbolt to be reached through a valid domain name."
+msgstr ""
 
 msgid "Error"
 msgstr "Erro"
@@ -7399,9 +7819,6 @@ msgstr "Conta suspensa"
 msgid "Your account has been suspended."
 msgstr "Sua conta foi suspensa."
 
-msgid "You are not able to sign in to passbolt and receive email notifications."
-msgstr "Você não pode fazer login no Passbolt e receber notificações por e-mail."
-
 msgid "Other users can still share resources with you and add you to a group."
 msgstr "Outros usuários ainda podem compartilhar recursos com você e adicioná-lo a um grupo."
 
@@ -7444,9 +7861,6 @@ msgstr "Usuário suspenso"
 msgid "The user {0} has been suspended."
 msgstr "O usuário {0} foi suspenso."
 
-msgid "This user will not be able to sign in to passbolt and receive email notifications."
-msgstr "Este usuário não poderá fazer login no Passbolt e receber notificações por e-mail."
-
 msgid "Other users can share resources and add this user to a group."
 msgstr "Outros usuários podem compartilhar recursos e adicionar este usuário a um grupo."
 
@@ -7465,11 +7879,20 @@ msgstr "{0} acabou de ativar sua conta no passbolt!"
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr "O usuário agora está ativo no passbolt e você pode compartilhar senhas com ele."
 
-msgid "This user was invited by you {0}."
-msgstr "Este usuário foi convidado por você {0}."
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr ""
+
+msgid "This user was invited by SCIM provisioning."
+msgstr ""
+
+msgid "This user was invited from the command line."
+msgstr ""
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "Este usuário se inscreveu uma vez que o registro público está habilitado."
+
+msgid "This user was invited by you {0}."
+msgstr "Este usuário foi convidado por você {0}."
 
 msgid "This user was invited by {0} {1}."
 msgstr "Este usuário foi convidado por {0} {1}."

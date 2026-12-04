@@ -21,6 +21,9 @@ use App\Controller\AppController;
 
 class ActionLogsIndexController extends AppController
 {
+    public const DEFAULT_PAGINATION_LIMIT = 100;
+    public const MAX_PAGINATION_LIMIT = 1000;
+
     /**
      * @inheritDoc
      */
@@ -29,6 +32,8 @@ class ActionLogsIndexController extends AppController
         parent::initialize();
         $this->loadComponent('ApiPagination', [
             'model' => 'ActionLogs',
+            'limit' => self::DEFAULT_PAGINATION_LIMIT,
+            'maxLimit' => self::MAX_PAGINATION_LIMIT,
         ]);
     }
 
@@ -38,6 +43,7 @@ class ActionLogsIndexController extends AppController
         ],
         'order' => [
             'ActionLogs.created' => 'desc', // Default sorted field
+            'ActionLogs.id' => 'desc', // tie-breaker - to return unique list when created is exact same for multiple records
         ],
     ];
 
