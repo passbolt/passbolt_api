@@ -1,6 +1,6 @@
 Release song: TBD
 
-## [5.19.0-rc.1] - 2026-12-03
+## [5.19.0-rc.2] - 2026-12-07
 ### Added
 - PB-39524 Display a warning in the healthcheck if emails are stuck in the queue
 - PB-55614 Add the v5-passkey resource type
@@ -37,3 +37,4 @@ Release song: TBD
 - Renovate: Update dependency composer/composer to v2.11.2
 - Renovate: Update dependency firebase/php-jwt to v7.2.2
 - Renovate: Update dependency spomky-labs/otphp to v11.5.1
+- PB-57108 Bump styleguide to v5.19.0
