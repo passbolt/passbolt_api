@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
 "POT-Creation-Date: 2026-12-03 11:34+0000\n"
-"PO-Revision-Date: 2026-12-03 15:17\n"
+"PO-Revision-Date: 2026-12-04 17:46\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Slovenian\n"
 "MIME-Version: 1.0\n"
@@ -137,19 +137,19 @@ msgid "The supplied email notification settings are not valid"
 msgstr "Posredovane nastavitve e-poštnih obvestil niso veljavne"
 
 msgid "The email queue cron is healthy."
-msgstr ""
+msgstr "Cron za e-poštno vrsto deluje pravilno."
 
 msgid "There are unsent emails in the queue."
-msgstr ""
+msgstr "V vrsti so neposlana e-poštna sporočila."
 
 msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
-msgstr ""
+msgstr "Nekatera e-poštna sporočila so v vrsti, vendar se ne pošiljajo. Preverite, ali se opravilo cron Passbolt izvaja \"{0}\" vsako minuto."
 
 msgid "The maximum number of emails to delete must be greater than zero."
-msgstr ""
+msgstr "Največje število e-poštnih sporočil za izbris mora biti večje od nič."
 
 msgid "The chunk size must be between 1 and {0}."
-msgstr ""
+msgstr "Velikost paketa mora biti med 1 in {0}."
 
 msgid "The allow CSV format setting is required."
 msgstr "Nastavitev za dovoljenje formata CSV je obvezna."
@@ -1535,10 +1535,10 @@ msgid "The authentication token is expired."
 msgstr "Avtentikacijski žeton je potekel."
 
 msgid "A delegated state is required."
-msgstr ""
+msgstr "Potrebno je delegirano stanje."
 
 msgid "The delegated state is not valid."
-msgstr ""
+msgstr "Delegirano stanje ni veljavno."
 
 msgid "Unable to authenticate to Duo."
 msgstr "Ni bilo mogoče preveriti pri Duo."
@@ -1613,16 +1613,16 @@ msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "Nastavitve večfaktorske avtentikacije za uporabnika so bile izbrisane."
 
 msgid "The delegated token is not valid."
-msgstr ""
+msgstr "Delegirani token ni veljaven."
 
 msgid "The delegated secret is not valid."
-msgstr ""
+msgstr "Delegirana skrivnost ni veljavna."
 
 msgid "Page not found."
 msgstr "Stran ni bila najdena."
 
 msgid "The credential identifier should be a valid UUID."
-msgstr ""
+msgstr "Identifikator poverilnice mora biti veljaven UUID."
 
 msgid "Please setup the Yubikey settings."
 msgstr "Prosimo, nastavite nastavitve Yubikey."
@@ -1673,61 +1673,61 @@ msgid "The OTP should be at least {0} characters long."
 msgstr "OTP mora biti dolg najmanj {0} znakov."
 
 msgid "A credential id is required."
-msgstr ""
+msgstr "Potreben je ID poverilnice."
 
 msgid "The credential id should not be empty."
-msgstr ""
+msgstr "ID poverilnice ne sme biti prazen."
 
 msgid "A credential raw id is required."
-msgstr ""
+msgstr "Potreben je neobdelani ID poverilnice."
 
 msgid "The credential raw id should not be empty."
-msgstr ""
+msgstr "Neobdelani ID poverilnice ne sme biti prazen."
 
 msgid "A credential type is required."
-msgstr ""
+msgstr "Potreben je tip poverilnice."
 
 msgid "The credential type should be \"public-key\"."
-msgstr ""
+msgstr "Tip poverilnice mora biti \"public-key\"."
 
 msgid "A credential response is required."
-msgstr ""
+msgstr "Potreben je odgovor poverilnice."
 
 msgid "The credential response should not be empty."
-msgstr ""
+msgstr "Odgovor poverilnice ne sme biti prazen."
 
 msgid "The ceremony handle should be a valid UUID."
-msgstr ""
+msgstr "Ročaj ceremonije mora biti veljaven UUID."
 
 msgid "A ceremony handle is required."
-msgstr ""
+msgstr "Potreben je ročaj ceremonije."
 
 msgid "The ceremony handle should not be empty."
-msgstr ""
+msgstr "Ročaj ceremonije ne sme biti prazen."
 
 msgid "The credential payload should be a valid WebAuthn response."
-msgstr ""
+msgstr "Tovor poverilnice mora biti veljaven odgovor WebAuthn."
 
 msgid "A credential payload is required."
-msgstr ""
+msgstr "Potreben je tovor poverilnice."
 
 msgid "The credential payload should not be empty."
-msgstr ""
+msgstr "Tovor poverilnice ne sme biti prazen."
 
 msgid "The name should be a valid UTF-8 string."
-msgstr ""
+msgstr "Ime mora biti veljaven niz UTF-8."
 
 msgid "A credential name is required."
-msgstr ""
+msgstr "Potrebno je ime poverilnice."
 
 msgid "The credential name should not be empty."
-msgstr ""
+msgstr "Ime poverilnice ne sme biti prazno."
 
 msgid "The WebAuthn setup payload is not valid."
-msgstr ""
+msgstr "Tovor nastavitve WebAuthn ni veljaven."
 
 msgid "The WebAuthn verify payload is not valid."
-msgstr ""
+msgstr "Tovor preverjanja WebAuthn ni veljaven."
 
 msgid "This yubikey is not associated with this user."
 msgstr "Ta Yubikey ni povezan s tem uporabnikom."
@@ -1754,22 +1754,22 @@ msgid "Your multi-factor authentication settings were reset by an administrator.
 msgstr "Vaše nastavitve večfaktorske avtentikacije je ponastavil skrbnik."
 
 msgid "A new MFA passkey was added to your account."
-msgstr ""
+msgstr "V vaš račun je bil dodan nov passkey za MFA."
 
 msgid "New MFA passkey enrolled."
-msgstr ""
+msgstr "Nov passkey za MFA je bil vpisan."
 
 msgid "An MFA passkey was removed from your account."
-msgstr ""
+msgstr "Iz vašega računa je bil odstranjen passkey za MFA."
 
 msgid "MFA passkey removed."
-msgstr ""
+msgstr "Passkey za MFA je bil odstranjen."
 
 msgid "The send on MFA disabled user setting should be a boolean."
-msgstr ""
+msgstr "Nastavitev pošiljanja ob uporabniku z onemogočeno MFA mora biti logična vrednost."
 
 msgid "The send on MFA disabled admin setting should be a boolean."
-msgstr ""
+msgstr "Nastavitev pošiljanja ob skrbniku z onemogočeno MFA mora biti logična vrednost."
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "Žeton mora referencirati aktiven povratni klic Duo za avtentikacijo."
@@ -1802,28 +1802,28 @@ msgid "The duo authentication origin endpoint does not match the organization se
 msgstr "Končna točka avtentikacije Duo ne ustreza imenu gostitelja nastavitev organizacije Duo."
 
 msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
-msgstr ""
+msgstr "Avtentikacija Duo je bila zavrnjena, ker račun Duo ne ustreza vašemu računu Passbolt."
 
 msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
-msgstr ""
+msgstr "Prijavite se v Duo z vašim e-poštnim naslovom Passbolt ali pa se obrnite na skrbnika."
 
 msgid "Duo is not enabled, the Duo subscriber verification does not apply."
-msgstr ""
+msgstr "Duo ni omogočen, zato preverjanje naročnika Duo ne velja."
 
 msgid "Duo subscriber verification is enabled."
-msgstr ""
+msgstr "Preverjanje naročnika Duo je omogočeno."
 
 msgid "Duo is enabled but the Duo subscriber verification is disabled."
-msgstr ""
+msgstr "Duo je omogočen, vendar je preverjanje naročnika Duo onemogočeno."
 
 msgid "Enable it in Administration > Multi-factor authentication > Duo."
-msgstr ""
+msgstr "Omogočite ga v Skrbništvo > Večfaktorska avtentikacija > Duo."
 
 msgid "Users whose Duo account does not match their passbolt username will be locked out."
-msgstr ""
+msgstr "Uporabnikom, katerih račun Duo se ne ujema z njihovim uporabniškim imenom za passbolt, bo dostop onemogočen."
 
 msgid "Read the documentation before enabling it: {0}"
-msgstr ""
+msgstr "Preden to omogočite, preberite dokumentacijo: {0}"
 
 msgid "No configuration set for Duo client ID."
 msgstr "Ni konfiguracije za ID stranke Duo."
@@ -1844,7 +1844,7 @@ msgid "This is not a valid Duo client ID."
 msgstr "To ni veljaven ID stranke Duo."
 
 msgid "The Duo subscriber verification should be a boolean."
-msgstr ""
+msgstr "Preverjanje naročnika Duo mora biti logična vrednost."
 
 msgid "Cannot verify Duo settings."
 msgstr "Ni bilo mogoče preveriti nastavitev Duo."
@@ -1859,52 +1859,52 @@ msgid "The MFA token provided does not exist or is inactive."
 msgstr "Navedeni MFA žeton ne obstaja ali je neaktiven."
 
 msgid "The ceremony options are missing or corrupted."
-msgstr ""
+msgstr "Možnosti ceremonije manjkajo ali so poškodovane."
 
 msgid "The credential does not exist."
-msgstr ""
+msgstr "Poverilnica ne obstaja."
 
 msgid "A credential with this name already exists for this user."
-msgstr ""
+msgstr "Poverilnica s tem imenom za tega uporabnika že obstaja."
 
 msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
-msgstr ""
+msgstr "Organizacija ne dovoljuje vpisa poverilnic, primernih za varnostno kopiranje (sinhroniziranih)."
 
 msgid "This authenticator is not permitted by the organization policy."
-msgstr ""
+msgstr "Ta avtentikator ni dovoljen s pravilnikom organizacije."
 
 msgid "This authenticator has been blocked by the organization policy."
-msgstr ""
+msgstr "Ta avtentikator je bil blokiran s pravilnikom organizacije."
 
 msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
-msgstr ""
+msgstr "Dosegli ste največje dovoljeno število poverilnic WebAuthn ({0})."
 
 msgid "The WebAuthn credential could not be saved."
-msgstr ""
+msgstr "Poverilnice WebAuthn ni bilo mogoče shraniti."
 
 msgid "The credential payload is not a valid WebAuthn response."
-msgstr ""
+msgstr "Tovor poverilnice ni veljaven odgovor WebAuthn."
 
 msgid "The credential response is not an assertion."
-msgstr ""
+msgstr "Odgovor poverilnice ni trditev."
 
 msgid "The WebAuthn credential is not recognised."
-msgstr ""
+msgstr "Poverilnica WebAuthn ni prepoznana."
 
 msgid "The WebAuthn credential is not allowed for this ceremony."
-msgstr ""
+msgstr "Poverilnica WebAuthn ni dovoljena za to ceremonijo."
 
 msgid "The WebAuthn assertion failed to validate."
-msgstr ""
+msgstr "Trditve WebAuthn ni bilo mogoče potrditi."
 
 msgid "The WebAuthn assertion failed clone detection."
-msgstr ""
+msgstr "Trditev WebAuthn ni prestala zaznavanja kloniranja."
 
 msgid "The credential response is not an attestation."
-msgstr ""
+msgstr "Odgovor poverilnice ni atestacija."
 
 msgid "The WebAuthn attestation failed to validate."
-msgstr ""
+msgstr "Atestacije WebAuthn ni bilo mogoče potrditi."
 
 msgid "No MFA provider set."
 msgstr "Ponudnik MFA ni nastavljen."
@@ -1964,13 +1964,13 @@ msgid "Remember this device for a month."
 msgstr "Zapomnite si to napravo za en mesec."
 
 msgid "This verification link is no longer valid."
-msgstr ""
+msgstr "Ta povezava za preverjanje ni več veljavna."
 
 msgid "It has already been used, or it expired. Start the verification again from the application."
-msgstr ""
+msgstr "Že je bila uporabljena ali pa je potekla. Znova začnite preverjanje iz aplikacije."
 
 msgid "Return to app"
-msgstr ""
+msgstr "Nazaj v aplikacijo"
 
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "Vstavite yubikey in dotaknite se prsta."
@@ -1985,22 +1985,22 @@ msgid "Or try with another provider"
 msgstr "Ali poskusite z drugim ponudnikom"
 
 msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
-msgstr ""
+msgstr "Uporabnik {0} je bil začasno onemogočen po preveč neuspelih poskusih večfaktorske avtentikacije."
 
 msgid "This user will not be able to sign in to passbolt and receive email notifications."
 msgstr "Ta uporabnik se ne bo mogel prijaviti v Passbolt in prejemati e-poštnih obvestil."
 
 msgid "Review the activity of this account before you restore the access."
-msgstr ""
+msgstr "Preden obnovite dostop, preglejte dejavnost tega računa."
 
 msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
-msgstr ""
+msgstr "Vaš račun je bil začasno onemogočen po preveč neuspelih poskusih večfaktorske avtentikacije."
 
 msgid "You are not able to sign in to passbolt and receive email notifications."
 msgstr "Ne morete se prijaviti v Passbolt in prejemati e-poštnih obvestil."
 
 msgid "Please contact your administrator to restore your access."
-msgstr ""
+msgstr "Za obnovitev dostopa se obrnite na svojega skrbnika."
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "Vaša večfaktorska avtentikacija je onemogočena."
@@ -2012,13 +2012,13 @@ msgid "Please contact your administrator if you didn't request this action."
 msgstr "Prosimo, obrnite se na svojega administratorja, če niste zahtevali tega dejanja."
 
 msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
-msgstr ""
+msgstr "V vaš račun je bil vpisan nov passkey za MFA z imenom \"{0}\"."
 
 msgid "If you did not perform this action, please contact your administrator immediately."
-msgstr ""
+msgstr "Če tega dejanja niste izvedli vi, se takoj obrnite na svojega skrbnika."
 
 msgid "The MFA passkey named \"{0}\" was removed from your account."
-msgstr ""
+msgstr "Passkey za MFA z imenom \"{0}\" je bil odstranjen iz vašega računa."
 
 msgid "The setting should be a valid integer."
 msgstr "Nastavitev mora biti veljavno celo število."
@@ -2123,10 +2123,10 @@ msgid "Maximum number of offline items (per user): {0}"
 msgstr "Največje število elementov brez povezave (na uporabnika): {0}"
 
 msgid "The organization policy does not let users choose the passkey verification."
-msgstr ""
+msgstr "Pravilnik organizacije uporabnikom ne dovoljuje izbire preverjanja s passkey."
 
 msgid "The passkey verification should be one of the following: {0}."
-msgstr ""
+msgstr "Preverjanje s passkey mora biti eno od naslednjega: {0}."
 
 msgid "The automatic_expiry field must be true."
 msgstr "Polje \"automatic_expiry\" mora biti \"true\"."
@@ -2564,7 +2564,7 @@ msgid "The resource type is not deleted."
 msgstr "Vrsta vira ni izbrisana."
 
 msgid "The resource type slug should be one of the optional ones."
-msgstr ""
+msgstr "Slug vrste vira mora biti eden od izbirnih."
 
 msgid "The max revisions should be a valid integer."
 msgstr "Največje število revizij mora biti veljavno celo število."
@@ -4568,7 +4568,7 @@ msgid "you"
 msgstr "vi"
 
 msgid "The SCIM secret token is expired."
-msgstr ""
+msgstr "Tajni token SCIM je potekel."
 
 msgid "The SCIM secret token is expired, you are requested to rotate it."
 msgstr "Skrivni žeton SCIM je potekel, zato ga morate zamenjati."
@@ -4616,10 +4616,10 @@ msgid "The secret token format is incorrect."
 msgstr "Format skrivnega žetona je nepravilen."
 
 msgid "The SCIM secret token has expired"
-msgstr ""
+msgstr "Tajni token SCIM je potekel"
 
 msgid "The SCIM secret token is about to expire"
-msgstr ""
+msgstr "Tajni token SCIM bo kmalu potekel"
 
 msgid "SCIM plugin is enabled."
 msgstr "Vtičnik SCIM je omogočen."
@@ -4634,31 +4634,31 @@ msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "V nastavitvah skrbništva zamenjajte skrivni žeton SCIM."
 
 msgid "The SCIM secret token is not about to expire."
-msgstr ""
+msgstr "Tajni token SCIM ne bo kmalu potekel."
 
 msgid "The SCIM secret token will expire soon, you are requested to rotate it."
-msgstr ""
+msgstr "Tajni token SCIM bo kmalu potekel; pozvani ste, da ga zamenjate."
 
 msgid "The SCIM user is not defined, SCIM provisioning no longer works."
-msgstr ""
+msgstr "Uporabnik SCIM ni določen, zato oskrba uporabnikov SCIM ne deluje več."
 
 msgid "The SCIM user is not active, SCIM provisioning no longer works."
-msgstr ""
+msgstr "Uporabnik SCIM ni aktiven, zato oskrba uporabnikov SCIM ne deluje več."
 
 msgid "The SCIM user is deleted, SCIM provisioning no longer works."
-msgstr ""
+msgstr "Uporabnik SCIM je izbrisan, zato oskrba uporabnikov SCIM ne deluje več."
 
 msgid "The SCIM user is not an administrator."
-msgstr ""
+msgstr "Uporabnik SCIM ni skrbnik."
 
 msgid "The SCIM user is suspended."
-msgstr ""
+msgstr "Uporabnik SCIM je začasno onemogočen."
 
 msgid "The SCIM user is an active administrator, not deleted and not suspended."
-msgstr ""
+msgstr "Uporabnik SCIM je aktiven skrbnik, ni izbrisan in ni začasno onemogočen."
 
 msgid "Select another administrator as SCIM user in the administration settings."
-msgstr ""
+msgstr "V nastavitvah skrbništva izberite drugega skrbnika kot uporabnika SCIM."
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "SCIM nastavitev ni bilo mogoče dešifrirati s strežniškim GPG ključem."
@@ -4688,7 +4688,7 @@ msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "Konfiguracija poteka skrivnega žetona SCIM ni veljavna."
 
 msgid "The server is busy, please try after some time."
-msgstr ""
+msgstr "Strežnik je zaseden, poskusite znova čez nekaj časa."
 
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "V konfiguracijskih nastavitvah manjka uporabnik SCIM ali pa je neveljaven"
@@ -4715,19 +4715,19 @@ msgid "Invalid ResourceType"
 msgstr "Neveljaven ResourceType"
 
 msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
-msgstr ""
+msgstr "Tajni token SCIM je potekel dne {0} in oskrba uporabnikov se je ustavila."
 
 msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
-msgstr ""
+msgstr "Za nadaljevanje storitve ustvarite nov token v nastavitvah SCIM in ga shranite v nastavitve svojega ponudnika identitete."
 
 msgid "Open SCIM settings"
-msgstr ""
+msgstr "Odpri nastavitve SCIM"
 
 msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
-msgstr ""
+msgstr "Tajni token SCIM poteče dne {0}. Ko poteče, se bo oskrba uporabnikov ustavila."
 
 msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
-msgstr ""
+msgstr "Da preprečite prekinitev storitve, pred datumom poteka ustvarite nov token v nastavitvah SCIM in ga shranite v nastavitve svojega ponudnika identitete."
 
 msgid "SsoRecover plugin is disabled."
 msgstr "Vtičnik SsoRecover je onemogočen."
@@ -5228,10 +5228,10 @@ msgid "Failed to public key properties from certificate: {0}"
 msgstr "Ni bilo mogoče prebrati lastnosti javnega ključa iz certifikata: {0}"
 
 msgid "The provider address is not a valid host name or IP address ({0})."
-msgstr ""
+msgstr "Naslov ponudnika ni veljavno ime gostitelja ali naslov IP ({0})."
 
 msgid "The provider address could not be resolved ({0})."
-msgstr ""
+msgstr "Naslova ponudnika ni bilo mogoče razrešiti ({0})."
 
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "Naslov ponudnika se razreši v blokiran obseg povezav link-local ali metapodatkov ({0})."
@@ -5534,7 +5534,7 @@ msgid "The tag metadata OpenPGP message cannot be parsed or is not for the inten
 msgstr "Sporočila OpenPGP metapodatkov oznake ni mogoče obdelati ali ni namenjeno predvidenemu prejemniku."
 
 msgid "Shared tags must use a shared metadata key."
-msgstr ""
+msgstr "Skupne oznake morajo uporabljati skupni ključ metapodatkov."
 
 msgid "Error while building tag DTO."
 msgstr "Pri gradnji Tag DTO je prišlo do napake."
@@ -5684,7 +5684,7 @@ msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "Neveljavno razvrščanje. \"{0}\" ni veljavno razvrščanje."
 
 msgid "The pagination \"{0}\" config should be a positive integer."
-msgstr ""
+msgstr "Nastavitev ostranjevanja \"{0}\" mora biti pozitivno celo število."
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "Neveljavno razvrščanje. \"{0}\" ni veljavno polje."
@@ -5813,7 +5813,7 @@ msgid "The permissions identifiers must be valid UUID."
 msgstr "Identifikatorji dovoljenj morajo biti veljaven UUID."
 
 msgid "The group is being modified by another operation, please try again later."
-msgstr ""
+msgstr "Skupino spreminja druga operacija, poskusite znova pozneje."
 
 msgid "The group id is not valid."
 msgstr "ID skupine ni veljaven."
@@ -5945,19 +5945,19 @@ msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "Nastavitev \"{0}\" mora biti veljaven neprazen niz."
 
 msgid "HTTP method override is not allowed."
-msgstr ""
+msgstr "Prepis metode HTTP ni dovoljen."
 
 msgid "The registration source is not valid."
-msgstr ""
+msgstr "Vir registracije ni veljaven."
 
 msgid "A register token is expected."
-msgstr ""
+msgstr "Pričakuje se registracijski token."
 
 msgid "Invalid expiry time {0}."
 msgstr "Neveljaven čas poteka {0}."
 
 msgid "The secret must be encrypted for the recipient user."
-msgstr ""
+msgstr "Skrivnost mora biti šifrirana za uporabnika prejemnika."
 
 msgid "The user role ID must not be of the guest role."
 msgstr "ID vloge uporabnika ne sme biti vloga gosta."
@@ -5987,7 +5987,7 @@ msgid "The file should not be empty"
 msgstr "Datoteka ne sme biti prazna"
 
 msgid "The file should be a valid uploaded file."
-msgstr ""
+msgstr "Datoteka mora biti veljavna naložena datoteka."
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "MIME vrsta datoteke mora biti ena od naslednjih: {0}."
@@ -6392,37 +6392,37 @@ msgid "Could not delete the user {0}, please try again later."
 msgstr "Uporabnika {0} ni bilo mogoče izbrisati, poskusite znova pozneje."
 
 msgid "The credential type should not be empty."
-msgstr ""
+msgstr "Tip poverilnice ne sme biti prazen."
 
 msgid "The credential type length should be maximum {0} characters."
-msgstr ""
+msgstr "Dolžina tipa poverilnice naj bo največ {0} znakov."
 
 msgid "The credential type must be \"{0}\"."
-msgstr ""
+msgstr "Tip poverilnice mora biti \"{0}\"."
 
 msgid "The credential id should be a valid ASCII string."
-msgstr ""
+msgstr "ID poverilnice mora biti veljaven niz ASCII."
 
 msgid "The credential id length should be maximum {0} characters."
-msgstr ""
+msgstr "Dolžina ID-ja poverilnice naj bo največ {0} znakov."
 
 msgid "A credential data is required."
-msgstr ""
+msgstr "Potrebni so podatki poverilnice."
 
 msgid "The credential data should not be empty."
-msgstr ""
+msgstr "Podatki poverilnice ne smejo biti prazni."
 
 msgid "The credential data should be a valid WebAuthn credential record."
-msgstr ""
+msgstr "Podatki poverilnice morajo biti veljaven zapis poverilnice WebAuthn."
 
 msgid "The sign count should be a non-negative integer."
-msgstr ""
+msgstr "Število podpisov mora biti nenegativno celo število."
 
 msgid "A sign count is required."
-msgstr ""
+msgstr "Potrebno je število podpisov."
 
 msgid "This credential is already registered."
-msgstr ""
+msgstr "Ta poverilnica je že registrirana."
 
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "Ključ v ASCII obliki mora biti veljaven ASCII-armored OpenPGP ključ."
@@ -6875,13 +6875,13 @@ msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "Preverite shemo URL za App.fullBaseUrl v {0}."
 
 msgid "Proxy support is disabled or trusted proxies are set."
-msgstr ""
+msgstr "Podpora za posredniške strežnike je onemogočena ali pa so zaupanja vredni posredniški strežniki nastavljeni."
 
 msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
-msgstr ""
+msgstr "Podpora za posredniške strežnike je omogočena, vendar ni nastavljen noben veljaven zaupanja vreden posredniški strežnik. IP odjemalca je REMOTE_ADDR (IP izravnalnika obremenitve) namesto IP-ja iz glave X-Forwarded-For (dejanski IP uporabnika)."
 
 msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
-msgstr ""
+msgstr "Nastavite naslove IP svojih posredniških strežnikov v passbolt.security.proxies.trustedProxies v {0} ali v okoljski spremenljivki PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES."
 
 msgid "The application config file is present"
 msgstr "Konfiguracijska datoteka aplikacije je prisotna"
@@ -6926,28 +6926,28 @@ msgid "Set debug to false in {0}"
 msgstr "Nastavite debug na false v {0}"
 
 msgid "The healthcheck exclusion configuration is valid."
-msgstr ""
+msgstr "Konfiguracija izključitev healthcheck je veljavna."
 
 msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
-msgstr ""
+msgstr "Nastavitev izključitve healthcheck {0} ni veljaven seznam imen healthcheck."
 
 msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
-msgstr ""
+msgstr "Konfiguracija izključitev healthcheck vsebuje vrednosti, ki se ne ujemajo z nobenim healthcheck na tej instanci."
 
 msgid "Check the healthcheck exclusion settings in {0}."
-msgstr ""
+msgstr "Preverite nastavitve izključitev healthcheck v {0}."
 
 msgid "Or set the {0} and {1} environment variables."
-msgstr ""
+msgstr "Ali pa nastavite okoljski spremenljivki {0} in {1}."
 
 msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
-msgstr ""
+msgstr "Vrednost mora biti niz imen, ločenih s presledki, ali polje imen. {0} ni veljavno."
 
 msgid "The value must be a valid key. {0} not valid."
-msgstr ""
+msgstr "Vrednost mora biti veljaven ključ. {0} ni veljaven."
 
 msgid "The value must be a valid domain. {0} not valid."
-msgstr ""
+msgstr "Vrednost mora biti veljavna domena. {0} ni veljavna."
 
 msgid "Full base url is set to {0}"
 msgstr "Full base url je nastavljen na {0}"
@@ -7349,10 +7349,10 @@ msgid "SSL Certificate"
 msgstr "SSL potrdilo"
 
 msgid "Multi-factor authentication"
-msgstr ""
+msgstr "Večfaktorska avtentikacija"
 
 msgid "Email queue"
-msgstr ""
+msgstr "E-poštna vrsta"
 
 msgid "The {0} plugin is enabled."
 msgstr "Vtičnik {0} je omogočen."
@@ -7493,22 +7493,22 @@ msgid "Validation success for profile {0}"
 msgstr "Preverjanje za profil {0} je bilo uspešno"
 
 msgid "The maximum number of deleted groups for this organization has been reached."
-msgstr ""
+msgstr "Doseženo je bilo največje število izbrisanih skupin za to organizacijo."
 
 msgid "The maximum number of deleted resources for this organization has been reached."
-msgstr ""
+msgstr "Doseženo je bilo največje število izbrisanih virov za to organizacijo."
 
 msgid "The maximum number of deleted users for this organization has been reached."
-msgstr ""
+msgstr "Doseženo je bilo največje število izbrisanih uporabnikov za to organizacijo."
 
 msgid "The maximum number of groups for this organization has been reached."
-msgstr ""
+msgstr "Doseženo je bilo največje število skupin za to organizacijo."
 
 msgid "The maximum number of resources for this organization has been reached."
-msgstr ""
+msgstr "Doseženo je bilo največje število virov za to organizacijo."
 
 msgid "The maximum number of users for this organization has been reached."
-msgstr ""
+msgstr "Doseženo je bilo največje število uporabnikov za to organizacijo."
 
 msgid "Could not validate resource data."
 msgstr "Ni bilo mogoče preveriti podatkov vira."
@@ -7592,10 +7592,10 @@ msgid "Validation success for secret {0}"
 msgstr "Preverjanje za skrivnost {0} je bilo uspešno"
 
 msgid "Secret {0} is encrypted for its recipient."
-msgstr ""
+msgstr "Skrivnost {0} je šifrirana za svojega prejemnika."
 
 msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
-msgstr ""
+msgstr "Skrivnost {0} (vir {1}, uporabnik {2}) ni šifrirana za trenutni uporabnikov ključ OpenPGP."
 
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "Skrivnosti vseh uporabnikov, ki imajo dostop do vira, so obvezne."
@@ -7616,7 +7616,7 @@ msgid "The user does not exist or is not active or is disabled."
 msgstr "Uporabnik ne obstaja ali ni aktiven ali je onemogočen."
 
 msgid "The setup must be completed before getting the registration origin."
-msgstr ""
+msgstr "Pred pridobitvijo izvora registracije mora biti nastavitev dokončana."
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "Uporabnik ne obstaja, je že aktiven ali je bil izbrisan."
@@ -7664,10 +7664,10 @@ msgid "The directory {0} cannot be deleted"
 msgstr "Imenik {0} ni mogoče izbrisati"
 
 msgid "The batch size should be greater than 0."
-msgstr ""
+msgstr "Velikost paketa mora biti večja od 0."
 
 msgid "The query to process in batches should not have an {0} clause."
-msgstr ""
+msgstr "Poizvedba za obdelavo v paketih ne sme vsebovati klavzule {0}."
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "Ključ {0} ni mogoče uporabiti za šifriranje."
@@ -7739,13 +7739,13 @@ msgid "The key {0} was not found in the keyring"
 msgstr "Ključ {0} ni bil najden v zbirki ključev"
 
 msgid "Passkeys require a valid full base URL to be configured."
-msgstr ""
+msgstr "Passkeys zahtevajo, da je nastavljen veljaven polni osnovni URL."
 
 msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
-msgstr ""
+msgstr "Passkeys zahtevajo, da je Passbolt dostopen prek imena domene, ne prek naslova IP."
 
 msgid "Passkeys require Passbolt to be reached through a valid domain name."
-msgstr ""
+msgstr "Passkeys zahtevajo, da je Passbolt dostopen prek veljavnega imena domene."
 
 msgid "Error"
 msgstr "Napaka"
@@ -7880,13 +7880,13 @@ msgid "The user is now active on passbolt and you can share passwords with them.
 msgstr "Uporabnik je sedaj aktiven na passbolt in lahko z njim delite gesla."
 
 msgid "This user was invited by the users directory synchronization (LDAP)."
-msgstr ""
+msgstr "Tega uporabnika je povabila sinhronizacija imenika uporabnikov (LDAP)."
 
 msgid "This user was invited by SCIM provisioning."
-msgstr ""
+msgstr "Tega uporabnika je povabila oskrba SCIM."
 
 msgid "This user was invited from the command line."
-msgstr ""
+msgstr "Tega uporabnika ste povabili iz ukazne vrstice."
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "Ta uporabnik se je sam registriral, saj je javna registracija omogočena."
