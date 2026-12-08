@@ -97,10 +97,6 @@ class PreviewCommand extends Command
         $io->hr();
         $io->out($return['headers']);
         $io->hr();
-        $io->out('Data:');
-        $io->hr();
-        debug($e['template_vars']);
-        $io->hr();
         $io->out('');
     }
 }
