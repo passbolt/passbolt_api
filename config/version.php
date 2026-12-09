@@ -1,7 +1,7 @@
 <?php
 return [
     'passbolt' => [
-        'version' => '5.19.0-rc.2',
+        'version' => '5.19.0-rc.3',
         'name' => 'TBD',
     ],
     'php' => [
