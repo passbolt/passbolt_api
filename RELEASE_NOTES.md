@@ -1,6 +1,6 @@
-Release song: TBD
+Release song: https://www.youtube.com/watch?v=8-_kDjiPaEg
 
-## [5.19.0-rc.3] - 2026-12-09
+## [5.19.0] - 2026-12-10
 ### Added
 - PB-39524 Display a warning in the healthcheck if emails are stuck in the queue
 - PB-55614 Add the v5-passkey resource type
@@ -15,10 +15,11 @@ Release song: TBD
 - PB-55847 Fix shared v5 tag can be saved with a personal key type
 - PB-55891 Fix "Calling behavior methods on the table instance is deprecated" warnings
 - PB-56002 Fix entity action logs losing rows when paginated
-- PB-56619 SCIM settings cannot be saved if scim user id is broken
+- PB-56619 Fix the edition of SCIM settings if the scim user is not active
 - PB-56666 Speed up the secret revisions of a resource endpoint on large organizations
 
 ### Security
+- PB-56002 Paginate action logs by default
 - PB-56228 Update dependency phpseclib/phpseclib to 3.0.59
 - PB-56230 Update web-auth/webauthn-lib to v5.3.13
 - PB-56997 Bump symfony/serializer package to v7.4.24 (CVE-2026-133752)
@@ -27,7 +28,6 @@ Release song: TBD
 - PB-55435 Add code coverage on register and recover token concurrent consumption
 - PB-55787 Refactor UsersDeleteController to use services for business logic
 - PB-55788 Add unit tests for SsoSettingsGoogleDataForm
-- PB-55826 Move the passkey resource types flag to a feature plugin
 - PB-55890 Refactor FoldersRelationsMoveController to use form for request data validation
 - PB-56267 Integrate Keycloak to ddev
 - PB-56439 Fix failing test GroupsIndexControllerTest::testGroupsIndexContainSuccess
@@ -37,4 +37,3 @@ Release song: TBD
 - Renovate: Update dependency composer/composer to v2.11.2
 - Renovate: Update dependency firebase/php-jwt to v7.2.2
 - Renovate: Update dependency spomky-labs/otphp to v11.5.1
-- PB-57108 Bump styleguide to v5.19.0
