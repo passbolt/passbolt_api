@@ -20,6 +20,8 @@ namespace Passbolt\AuditLog\Test\TestCase\Controller;
 use App\Test\Lib\Utility\PaginationTestTrait;
 use App\Utility\UuidFactory;
 use Cake\I18n\DateTime;
+use Cake\Utility\Hash;
+use Passbolt\AuditLog\Controller\ActionLogsIndexController;
 use Passbolt\Log\Test\Factory\ActionLogFactory;
 use Passbolt\Log\Test\Lib\LogIntegrationTestCase;
 
@@ -131,5 +133,57 @@ class ActionLogsIndexControllerTest extends LogIntegrationTestCase
         $this->logInAsUser();
         $this->getJson('actionlog/logs.json');
         $this->assertForbiddenError('Access restricted to administrators.');
+    }
+
+    public function testActionLogsIndexController_Success_DefaultPaginationLimit(): void
+    {
+        $numOfActionLogs = random_int(101, 110);
+        ActionLogFactory::make($numOfActionLogs)->with('Users.Profiles')->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('actionlog/logs.json');
+
+        $this->assertSuccess();
+        $this->assertCount(ActionLogsIndexController::DEFAULT_PAGINATION_LIMIT, $this->getResponseBodyAsArray());
+        $headers = $this->getHeadersAsArray();
+        $this->assertSame(['limit' => null, 'page' => 1, 'count' => $numOfActionLogs], $headers['pagination']);
+    }
+
+    public function testActionLogsIndexController_Success_MaxPaginationLimit(): void
+    {
+        $numOfActionLogs = random_int(101, 110);
+        ActionLogFactory::make($numOfActionLogs)->with('Users.Profiles')->persist();
+
+        $this->logInAsAdmin();
+        $this->getJson('actionlog/logs.json?limit=5000');
+
+        $this->assertSuccess();
+        $this->assertCount($numOfActionLogs, $this->getResponseBodyAsArray());
+        $headers = $this->getHeadersAsArray();
+        $this->assertSame(
+            ['limit' => ActionLogsIndexController::MAX_PAGINATION_LIMIT, 'page' => 1, 'count' => $numOfActionLogs],
+            $headers['pagination'],
+        );
+    }
+
+    public function testActionLogsIndexController_Success_PaginatedLogsWithSameCreatedDateAreAllReturned(): void
+    {
+        $userId = UuidFactory::uuid();
+        $numOfActionLogs = random_int(21, 25);
+        /** @var \Passbolt\Log\Model\Entity\ActionLog[] $actionLogs */
+        $actionLogs = ActionLogFactory::make(['created' => '2026-01-01 10:00:00'], $numOfActionLogs)
+            ->userId($userId)
+            ->persist();
+
+        $this->logInAsAdmin();
+        $actionLogIds = [];
+        for ($page = 1; $page <= 5; $page++) {
+            $this->getJson('actionlog/logs.json?filter[has-users]=' . $userId . '&limit=5&page=' . $page);
+            $this->assertSuccess();
+            $actionLogIds = array_merge($actionLogIds, Hash::extract($this->getResponseBodyAsArray(), '{n}.id'));
+        }
+
+        $expectedActionLogIds = Hash::extract($actionLogs, '{n}.id');
+        $this->assertEqualsCanonicalizing($expectedActionLogIds, $actionLogIds);
     }
 }

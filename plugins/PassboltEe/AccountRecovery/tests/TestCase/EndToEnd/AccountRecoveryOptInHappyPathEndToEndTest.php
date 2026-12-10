@@ -181,8 +181,10 @@ class AccountRecoveryOptInHappyPathEndToEndTest extends AccountRecoveryIntegrati
         $this->assertResponseOk();
 
         $this->assertTrue(UserFactory::get(self::$user->id)->active);
-        // No emails sent at this stage
-        $this->assertEmailQueueIsEmpty();
+        $this->assertEmailQueueCount(self::$nAdmins);
+        foreach ([self::$admin, ...self::$admins] as $admin) {
+            $this->assertEmailIsInQueue(['email' => $admin->username, 'template' => 'AD/user_setup_complete']);
+        }
     }
 
     /**

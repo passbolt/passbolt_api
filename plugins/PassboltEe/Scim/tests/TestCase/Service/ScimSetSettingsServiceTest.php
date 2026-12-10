@@ -60,14 +60,14 @@ class ScimSetSettingsServiceTest extends AppTestCase
         unset($this->service);
     }
 
-    public function testScimSetSettingsService_GenerateToken()
+    public function testScimSetSettingsService_GenerateToken(): void
     {
         $token = ScimSetSettingsService::generateToken();
         $this->assertStringStartsWith('pb_', $token);
         $this->assertSame(46, strlen($token));
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Success()
+    public function testScimSetSettingsService_SaveSettingsCreate_Success(): void
     {
         $scimSettings = ScimSettingFactory::find()->first();
         $this->assertNull($scimSettings);
@@ -91,7 +91,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->assertNotNull($scimSettings);
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_AlreadySet()
+    public function testScimSetSettingsService_SaveSettingsCreate_AlreadySet(): void
     {
         ScimSettingFactory::make()->default()->persist();
         /** @var \App\Model\Entity\User $user */
@@ -108,7 +108,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->service->saveSettings($ua, $data);
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_ValidationError()
+    public function testScimSetSettingsService_SaveSettingsCreate_ValidationError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -137,7 +137,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Validation_TokenError()
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_TokenError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -166,7 +166,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Validation_UuidError()
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_UuidError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -195,7 +195,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Validation_InactiveUserError()
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_InactiveUserError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -229,7 +229,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Validation_DisabledUserError()
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_DisabledUserError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -263,7 +263,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Validation_NonExistingUserError()
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_NonExistingUserError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -292,7 +292,37 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_Validation_InvalidSettingError()
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_DeletedUserError(): void
+    {
+        $uac = UserFactory::make()->admin()->persistedUAC();
+
+        /** @var \App\Model\Entity\User $userDeleted */
+        $userDeleted = UserFactory::make(['deleted' => true])->admin()->persist();
+
+        $data = [
+            'setting_id' => UuidFactory::uuid(),
+            'scim_user_id' => $userDeleted->id,
+            'secret_token' => ScimSetSettingsService::generateToken(),
+        ];
+
+        $e = null;
+        try {
+            $this->service->saveSettings($uac, $data);
+        } catch (Exception $e) {
+        }
+
+        $this->assertNotNull($e);
+        $this->assertInstanceOf(FormValidationException::class, $e);
+        $this->assertSame(400, $e->getCode());
+        $this->assertSame('Could not validate the SCIM settings.', $e->getMessage());
+        $this->assertSame([
+            'scim_user_id' => [
+                'activeAndEnabled' => 'The user is not active, disabled or does not exist.',
+            ],
+        ], $e->getErrors());
+    }
+
+    public function testScimSetSettingsService_SaveSettingsCreate_Validation_InvalidSettingError(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -321,7 +351,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Success()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Success(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $existingSettings */
         $existingSettings = ScimSettingFactory::make()->default()->persist();
@@ -356,7 +386,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->assertNotSame($updatedData['secret_token'], $existingData['secret_token']);
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_ValidationError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_ValidationError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -381,7 +411,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_TokenError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_TokenError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -411,7 +441,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_UuidError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_UuidError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -441,7 +471,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_InactiveUserError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_InactiveUserError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -476,7 +506,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_DisabledUserError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_DisabledUserError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -511,7 +541,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_NonExistingUserError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_NonExistingUserError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -541,7 +571,51 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_InvalidSettingsError()
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_DeletedUserError(): void
+    {
+        /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
+        $scimSettings = ScimSettingFactory::make()->default()->persist();
+        $uac = UserFactory::make()->admin()->persistedUAC();
+
+        /** @var \App\Model\Entity\User $userDeleted */
+        $userDeleted = UserFactory::make(['deleted' => true])->admin()->persist();
+
+        $data = [
+            'scim_user_id' => $userDeleted->id,
+            'secret_token' => ScimSetSettingsService::generateToken(),
+        ];
+
+        $e = null;
+        try {
+            $this->service->saveSettings($uac, $data, $scimSettings->id);
+        } catch (Exception $e) {
+        }
+
+        $this->assertNotNull($e);
+        $this->assertInstanceOf(FormValidationException::class, $e);
+        $this->assertSame(400, $e->getCode());
+        $this->assertSame('Could not validate the SCIM settings.', $e->getMessage());
+        $this->assertSame([
+            'scim_user_id' => [
+                'activeAndEnabled' => 'The user is not active, disabled or does not exist.',
+            ],
+        ], $e->getErrors());
+    }
+
+    public function testScimSetSettingsService_SaveSettingsUpdate_Success_ReplacesDeletedScimUser(): void
+    {
+        /** @var \App\Model\Entity\User $userDeleted */
+        $userDeleted = UserFactory::make(['deleted' => true])->admin()->persist();
+        /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
+        $scimSettings = ScimSettingFactory::make()->default(['scim_user_id' => $userDeleted->id])->persist();
+        $uac = UserFactory::make()->admin()->persistedUAC();
+
+        $settings = $this->service->saveSettings($uac, ['scim_user_id' => $uac->getId()], $scimSettings->id);
+
+        $this->assertSame($uac->getId(), $settings['scim_user_id']);
+    }
+
+    public function testScimSetSettingsService_SaveSettingsUpdate_Validation_InvalidSettingsError(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -572,7 +646,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         ], $e->getErrors());
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_SetsExpiredDate()
+    public function testScimSetSettingsService_SaveSettingsCreate_SetsExpiredDate(): void
     {
         /** @var \App\Model\Entity\User $user */
         $user = UserFactory::make()->admin()->persist();
@@ -597,7 +671,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->assertSame($expectedExpired, $storedData['expired']);
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_CustomExpiry()
+    public function testScimSetSettingsService_SaveSettingsCreate_CustomExpiry(): void
     {
         Configure::write('passbolt.plugins.scim.security.secretToken.expiry', '30 days');
 
@@ -616,7 +690,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->assertSame($expectedExpired, $settings['expired']);
     }
 
-    public function testScimSetSettingsService_SaveSettingsCreate_InvalidExpiryConfig()
+    public function testScimSetSettingsService_SaveSettingsCreate_InvalidExpiryConfig(): void
     {
         Configure::write('passbolt.plugins.scim.security.secretToken.expiry', null);
 
@@ -634,7 +708,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->service->saveSettings($ua, $data);
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_TokenRotation_RecomputesExpired()
+    public function testScimSetSettingsService_SaveSettingsUpdate_TokenRotation_RecomputesExpired(): void
     {
         // To prevent conflicts with assertion below so dattes cannot equal to the recomputed +6 months date
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $existingSettings */
@@ -661,7 +735,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->assertNotSame($existingData['expired'], $settings['expired']);
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_NoTokenSent_PreservesExpired()
+    public function testScimSetSettingsService_SaveSettingsUpdate_NoTokenSent_PreservesExpired(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $existingSettings */
         $existingSettings = ScimSettingFactory::make()->default()->persist();
@@ -717,7 +791,7 @@ class ScimSetSettingsServiceTest extends AppTestCase
         $this->assertSame($originalExpired, $settings['expired']);
     }
 
-    public function testScimSetSettingsService_SaveSettingsUpdate_DummyTokenSent_PreservesExpired()
+    public function testScimSetSettingsService_SaveSettingsUpdate_DummyTokenSent_PreservesExpired(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $existingSettings */
         $existingSettings = ScimSettingFactory::make()->default()->persist();

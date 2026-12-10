@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace Passbolt\Folders\Controller\Folders;
 
 use App\Controller\AppController;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Folders\Service\Folders\FoldersCreateService;
 use Passbolt\Metadata\Model\Dto\MetadataFolderDto;
 use Passbolt\Metadata\Service\Folders\MetadataFoldersRenderService;
@@ -61,7 +60,7 @@ class FoldersCreateController extends AppController
         ];
         $options = $this->QueryString->get($whitelist);
         $folder = $folderCreateService->foldersTable->findView($this->User->id(), $folder->id, $options)->firstOrFail();
-        $folder = FolderizableBehavior::unsetPersonalPropertyIfNull($folder->toArray());
+        $folder = $folder->toArray();
         $folder = (new MetadataFoldersRenderService())->renderFolder($folder, $folderDto->isV5());
 
         $this->success(__('The folder has been added successfully.'), $folder);

@@ -266,6 +266,13 @@ return [
 
         // Which plugins are enabled
         'plugins' => [
+            'emailQueue' => [
+                'purge' => [
+                    'limit' => filter_var(env('PASSBOLT_PLUGINS_EMAIL_QUEUE_PURGE_LIMIT', '100000'), FILTER_VALIDATE_INT),
+                    'chunkSize' => filter_var(env('PASSBOLT_PLUGINS_EMAIL_QUEUE_PURGE_CHUNK_SIZE', '500'), FILTER_VALIDATE_INT),
+                    'dryRun' => filter_var(env('PASSBOLT_PLUGINS_EMAIL_QUEUE_PURGE_DRY_RUN', false), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+                ],
+            ],
             'rbacs' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_RBACS_ENABLED', true), FILTER_VALIDATE_BOOLEAN)
             ],
@@ -301,6 +308,14 @@ return [
             ],
             'totpResourceTypes' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_TOTP_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+            ],
+            'passkeyResourceTypes' => [
+                'enabled' => filter_var(env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+                'userVerificationPolicy' => env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_USER_VERIFICATION_POLICY', 'strict'),
+                'interceptionEnabled' => filter_var(
+                    env('PASSBOLT_PLUGINS_PASSKEY_RESOURCE_TYPES_INTERCEPTION_ENABLED', true),
+                    FILTER_VALIDATE_BOOLEAN,
+                ),
             ],
             'mobile' => [
                 'enabled' => filter_var(env('PASSBOLT_PLUGINS_MOBILE_ENABLED', true), FILTER_VALIDATE_BOOLEAN)
@@ -427,7 +442,9 @@ return [
             // Only set to true if your instance runs behind load balancers/proxies that you control.
             'proxies' => [
                 'active' => filter_var(env('PASSBOLT_SECURITY_PROXIES_ACTIVE', false), FILTER_VALIDATE_BOOLEAN),
-                // If your instance is behind multiple proxies, redefine the list of IP addresses of proxies in your control via passbolt.php or env var
+                // List of IP addresses of proxies in your control, set via passbolt.php or env var
+                // If proxies are active but this list is empty (''), the client IP is REMOTE_ADDR (load balancer's IP)
+                // instead of the IP from the X-Forwarded-For header (user's real IP)
                 // Example via env var: PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES="127.1.1.1, 127.0.0.2"
                 'trustedProxies' => env('PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES', ''),
             ],

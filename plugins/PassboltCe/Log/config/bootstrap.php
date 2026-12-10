@@ -13,5 +13,11 @@
  */
 
 use Cake\Core\Configure;
+use Cake\Utility\Hash;
 
+// Merge config
+$mainConfig = Configure::read('passbolt.plugins.log');
 Configure::load('Passbolt/Log.config', 'default', true);
+$pluginConfig = Configure::read('passbolt.plugins.log');
+$newConfig = Hash::merge($pluginConfig, $mainConfig);
+Configure::write('passbolt.plugins.log', $newConfig);

@@ -782,4 +782,40 @@ class MetadataResourcesTagsAddControllerTest extends AppIntegrationTestCaseV5
             ResourcesTagFactory::find()->where(['tag_id' => $personalTag->id])->count(),
         );
     }
+
+    public function testMetadataResourcesTagsAdd_SharedV5TagCannotBeAddedWithPersonalKeyType(): void
+    {
+        MetadataTypesSettingsFactory::make()->v5()->persist();
+        /** @var \App\Model\Entity\User $owner */
+        $owner = UserFactory::make()
+            ->with('Gpgkeys', GpgkeyFactory::make()->withAdaKey())
+            ->admin()
+            ->active()
+            ->persist();
+        /** @var \App\Model\Entity\Resource $resource */
+        $resource = ResourceFactory::make()
+            ->withPermissionsFor([$owner])
+            ->persist();
+        $clearText = json_encode(['object_type' => 'PASSBOLT_TAG_METADATA', 'slug' => 'my-key']);
+        $metadata = $this->encryptForUser($clearText, $owner, $this->getAdaNoPassphraseKeyInfo());
+
+        $this->logInAs($owner);
+        $data = [
+            'tags' => [
+                [
+                    'metadata' => $metadata,
+                    'metadata_key_id' => $owner->gpgkey->id,
+                    'metadata_key_type' => MetadataKey::TYPE_USER_KEY,
+                    'is_shared' => true,
+                ],
+            ],
+        ];
+        $this->postJson("/tags/$resource->id.json?api-version=2", $data);
+
+        $this->assertError(400);
+        $response = $this->getResponseBodyAsArray();
+        $this->assertCount(1, $response['tags']);
+        $this->assertArrayHasKey('metadata_key_type', $response['tags'][0]);
+        $this->assertArrayHasKey('isSharedTagMetadataKeyTypeShared', $response['tags'][0]['metadata_key_type']);
+    }
 }

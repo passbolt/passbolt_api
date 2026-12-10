@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace Passbolt\Scim\Test\TestCase\Controller;
 
 use App\Service\OpenPGP\OpenPGPCommonServerOperationsTrait;
+use App\Test\Factory\UserFactory;
 use App\Utility\OpenPGP\OpenPGPBackendFactory;
 use Cake\Core\Configure;
 use Passbolt\Scim\Middleware\ScimSettingsSecurityMiddleware;
@@ -78,7 +79,7 @@ class ScimGetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimGetSettingsController_Error_Unauthenticated()
+    public function testScimGetSettingsController_Error_Unauthenticated(): void
     {
         $this->getJson('/scim/settings.json');
 
@@ -90,7 +91,7 @@ class ScimGetSettingsControllerTest extends ScimSettingsIntegrationTestCase
      *
      * @return void
      */
-    public function testScimGetSettingsController_Error_NotJson()
+    public function testScimGetSettingsController_Error_NotJson(): void
     {
         $this->logInAsAdmin();
         $this->get('/scim/settings');
@@ -134,5 +135,26 @@ class ScimGetSettingsControllerTest extends ScimSettingsIntegrationTestCase
         $this->getJson('/scim/settings.json');
         $this->assertSuccess();
         $this->assertEquals(new stdClass(), $this->_responseJsonBody);
+    }
+
+    /**
+     * Test getSettings method: success when the SCIM user is deleted,
+     * so the administrator can select another user and update the settings
+     *
+     * @return void
+     */
+    public function testScimGetSettingsController_Success_DeletedScimUser(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make(['deleted' => true])->admin()->persist();
+        /** @var \Passbolt\Scim\Model\Entity\ScimSetting $setting */
+        $setting = ScimSettingFactory::make()->default(['scim_user_id' => $user->id])->persist();
+        $this->logInAsAdmin();
+
+        $this->getJson('/scim/settings.json');
+
+        $this->assertSuccess();
+        $this->assertSame($setting->id, $this->_responseJsonBody->id);
+        $this->assertSame($user->id, $this->_responseJsonBody->scim_user_id);
     }
 }

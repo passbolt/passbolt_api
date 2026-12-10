@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
-"POT-Creation-Date: 2026-09-11 06:26+0000\n"
-"PO-Revision-Date: 2026-09-11 08:37\n"
+"POT-Creation-Date: 2026-12-03 11:34+0000\n"
+"PO-Revision-Date: 2026-12-04 17:46\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -136,6 +136,21 @@ msgstr "조직에 대한 알림 설정이 업데이트되었습니다."
 msgid "The supplied email notification settings are not valid"
 msgstr "제공된 이메일 알림 설정이 올바르지 않습니다."
 
+msgid "The email queue cron is healthy."
+msgstr "이메일 대기열 cron이 정상입니다."
+
+msgid "There are unsent emails in the queue."
+msgstr "대기열에 전송되지 않은 이메일이 있습니다."
+
+msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
+msgstr "일부 이메일이 대기열에 있지만 전송되지 않고 있습니다. passbolt cron 작업이 매분 \"{0}\" 실행 중인지 확인하세요."
+
+msgid "The maximum number of emails to delete must be greater than zero."
+msgstr "삭제할 이메일의 최대 개수는 0보다 커야 합니다."
+
+msgid "The chunk size must be between 1 and {0}."
+msgstr "청크 크기는 1에서 {0} 사이여야 합니다."
+
 msgid "The allow CSV format setting is required."
 msgstr "허용 CSV 형식 설정이 필요합니다."
 
@@ -160,6 +175,9 @@ msgstr "객체 유형은 다음 중 하나여야 합니다: {0}."
 msgid "The object identifier should be a valid UUID."
 msgstr "객체 식별자는 유효한 UUID여야 합니다."
 
+msgid "Could not validate move data."
+msgstr "이동 데이터를 검사할 수 없습니다."
+
 msgid "The object has been moved successfully."
 msgstr "객체가 성공적으로 이동되었습니다."
 
@@ -168,9 +186,6 @@ msgstr "폴더 상위 식별자가 필요합니다."
 
 msgid "The folder parent identifier should be a valid UUID."
 msgstr "폴더 상위 식별자는 유효한 UUID여야 합니다."
-
-msgid "Could not validate move data."
-msgstr "이동 데이터를 검사할 수 없습니다."
 
 msgid "The folder identifier should be a valid UUID."
 msgstr "폴더 식별자는 유효한 UUID여야 합니다."
@@ -925,6 +940,9 @@ msgstr "영지식 키 공유"
 msgid "The metadata private key data must be an array."
 msgstr "메타데이터 개인 키 데이터는 배열이어야 합니다."
 
+msgid "Resource metadata key type is invalid."
+msgstr "리소스 메타데이터 키 유형이 잘못되었습니다."
+
 msgid "No resource type mapping for ID '{0}'"
 msgstr "ID '{0}'에 대한 리소스 유형 매핑이 없습니다."
 
@@ -1516,6 +1534,12 @@ msgstr "인증 토큰이 활성화되지 않았습니다."
 msgid "The authentication token is expired."
 msgstr "인증 토큰이 만료되었습니다."
 
+msgid "A delegated state is required."
+msgstr "위임 상태가 필요합니다."
+
+msgid "The delegated state is not valid."
+msgstr "위임 상태가 올바르지 않습니다."
+
 msgid "Unable to authenticate to Duo."
 msgstr "Duo에 인증할 수 없습니다."
 
@@ -1588,6 +1612,18 @@ msgstr "사용자에 대한 정의된 다단계 인증 설정이 없습니다"
 msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "사용자에 대한 다단계 인증 설정이 삭제되었습니다."
 
+msgid "The delegated token is not valid."
+msgstr "위임 token이 올바르지 않습니다."
+
+msgid "The delegated secret is not valid."
+msgstr "위임 비밀 값이 올바르지 않습니다."
+
+msgid "Page not found."
+msgstr "페이지를 찾을 수 없습니다."
+
+msgid "The credential identifier should be a valid UUID."
+msgstr "자격 증명 식별자는 유효한 UUID여야 합니다."
+
 msgid "Please setup the Yubikey settings."
 msgstr "Yubikey 설정을 해주세요."
 
@@ -1636,6 +1672,63 @@ msgstr "OTP는 숫자로만 구성되어야 합니다."
 msgid "The OTP should be at least {0} characters long."
 msgstr "OTP는 최소 {0} 자 이상이어야 합니다."
 
+msgid "A credential id is required."
+msgstr "자격 증명 id가 필요합니다."
+
+msgid "The credential id should not be empty."
+msgstr "자격 증명 id는 비워둘 수 없습니다."
+
+msgid "A credential raw id is required."
+msgstr "자격 증명 raw id가 필요합니다."
+
+msgid "The credential raw id should not be empty."
+msgstr "자격 증명 raw id는 비워둘 수 없습니다."
+
+msgid "A credential type is required."
+msgstr "자격 증명 유형이 필요합니다."
+
+msgid "The credential type should be \"public-key\"."
+msgstr "자격 증명 유형은 \"public-key\"여야 합니다."
+
+msgid "A credential response is required."
+msgstr "자격 증명 응답이 필요합니다."
+
+msgid "The credential response should not be empty."
+msgstr "자격 증명 응답은 비워둘 수 없습니다."
+
+msgid "The ceremony handle should be a valid UUID."
+msgstr "세리머니 핸들은 유효한 UUID여야 합니다."
+
+msgid "A ceremony handle is required."
+msgstr "세리머니 핸들이 필요합니다."
+
+msgid "The ceremony handle should not be empty."
+msgstr "세리머니 핸들은 비워둘 수 없습니다."
+
+msgid "The credential payload should be a valid WebAuthn response."
+msgstr "자격 증명 페이로드는 유효한 WebAuthn 응답이어야 합니다."
+
+msgid "A credential payload is required."
+msgstr "자격 증명 페이로드가 필요합니다."
+
+msgid "The credential payload should not be empty."
+msgstr "자격 증명 페이로드는 비워둘 수 없습니다."
+
+msgid "The name should be a valid UTF-8 string."
+msgstr "이름은 유효한 UTF-8 문자열이어야 합니다."
+
+msgid "A credential name is required."
+msgstr "자격 증명 이름이 필요합니다."
+
+msgid "The credential name should not be empty."
+msgstr "자격 증명 이름은 비워둘 수 없습니다."
+
+msgid "The WebAuthn setup payload is not valid."
+msgstr "WebAuthn 설정 페이로드가 올바르지 않습니다."
+
+msgid "The WebAuthn verify payload is not valid."
+msgstr "WebAuthn 검증 페이로드가 올바르지 않습니다."
+
 msgid "This yubikey is not associated with this user."
 msgstr "이 yubikey는 이 사용자와 연결되어 있지 않습니다."
 
@@ -1645,6 +1738,12 @@ msgstr "제공된 Duo 오류 없음"
 msgid "No Duo error description provided"
 msgstr "제공된 Duo 오류 설명 없음"
 
+msgid "{0} has been suspended"
+msgstr "{0} 이(가) 중지되었습니다."
+
+msgid "Your account has been suspended"
+msgstr "계정이 정지되었습니다"
+
 msgid "Your multi-factor authentication settings were reset by you."
 msgstr "귀하가 다단계 인증 설정을 재설정했습니다."
 
@@ -1653,6 +1752,24 @@ msgstr "다단계 인증 설정을 재설정했습니다."
 
 msgid "Your multi-factor authentication settings were reset by an administrator."
 msgstr "관리자가 다단계 인증 설정을 재설정했습니다."
+
+msgid "A new MFA passkey was added to your account."
+msgstr "계정에 새 MFA passkey가 추가되었습니다."
+
+msgid "New MFA passkey enrolled."
+msgstr "새 MFA passkey가 등록되었습니다."
+
+msgid "An MFA passkey was removed from your account."
+msgstr "계정에서 MFA passkey가 제거되었습니다."
+
+msgid "MFA passkey removed."
+msgstr "MFA passkey가 제거되었습니다."
+
+msgid "The send on MFA disabled user setting should be a boolean."
+msgstr "MFA 비활성화 사용자에 대한 전송 설정은 부울이어야 합니다."
+
+msgid "The send on MFA disabled admin setting should be a boolean."
+msgstr "MFA 비활성화 관리자에 대한 전송 설정은 부울이어야 합니다."
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "토큰은 활성 Duo 콜백 인증 토큰을 참조해야 합니다."
@@ -1684,8 +1801,29 @@ msgstr "Duo 서비스에 대해 Duo 코드를 확인할 수 없습니다."
 msgid "The duo authentication origin endpoint does not match the organization setting duo hostname."
 msgstr "Duo 인증 원본 끝점이 조직 설정 Duo 호스트 이름과 일치하지 않습니다."
 
-msgid "The duo authentication subscriber does not match the operator username."
-msgstr "듀오 인증 구독자가 운영자 사용자 이름과 일치하지 않습니다."
+msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
+msgstr "Duo 인증이 거부되었습니다. Duo 계정이 귀하의 passbolt 계정과 일치하지 않습니다."
+
+msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
+msgstr "passbolt 이메일 주소로 Duo에 로그인하거나 관리자에게 문의하세요."
+
+msgid "Duo is not enabled, the Duo subscriber verification does not apply."
+msgstr "Duo가 활성화되어 있지 않으므로 Duo 구독자 검증은 적용되지 않습니다."
+
+msgid "Duo subscriber verification is enabled."
+msgstr "Duo 구독자 검증이 활성화되어 있습니다."
+
+msgid "Duo is enabled but the Duo subscriber verification is disabled."
+msgstr "Duo는 활성화되어 있지만 Duo 구독자 검증은 비활성화되어 있습니다."
+
+msgid "Enable it in Administration > Multi-factor authentication > Duo."
+msgstr "관리 > 다단계 인증 > Duo에서 활성화하세요."
+
+msgid "Users whose Duo account does not match their passbolt username will be locked out."
+msgstr "Duo 계정이 passbolt 사용자 이름과 일치하지 않는 사용자는 잠기게 됩니다."
+
+msgid "Read the documentation before enabling it: {0}"
+msgstr "활성화하기 전에 문서를 읽으세요: {0}"
 
 msgid "No configuration set for Duo client ID."
 msgstr "Duo 클라이언트 ID에 대한 구성이 설정되지 않았습니다."
@@ -1705,6 +1843,9 @@ msgstr "올바르지 않은 Duo API 호스트 이름입니다."
 msgid "This is not a valid Duo client ID."
 msgstr "올바른 Duo 클라이언트 ID가 아닙니다."
 
+msgid "The Duo subscriber verification should be a boolean."
+msgstr "Duo 구독자 검증은 부울이어야 합니다."
+
 msgid "Cannot verify Duo settings."
 msgstr "Duo 설정을 확인할 수 없습니다."
 
@@ -1716,6 +1857,54 @@ msgstr "{0} 속성은 관리자만 볼 수 있습니다."
 
 msgid "The MFA token provided does not exist or is inactive."
 msgstr "제공된 다단계인증 토큰이 없거나 비활성 상태입니다."
+
+msgid "The ceremony options are missing or corrupted."
+msgstr "세리머니 옵션이 없거나 손상되었습니다."
+
+msgid "The credential does not exist."
+msgstr "자격 증명이 존재하지 않습니다."
+
+msgid "A credential with this name already exists for this user."
+msgstr "이 사용자에게는 이 이름의 자격 증명이 이미 존재합니다."
+
+msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
+msgstr "조직에서는 백업 가능(동기화된) 자격 증명의 등록을 허용하지 않습니다."
+
+msgid "This authenticator is not permitted by the organization policy."
+msgstr "이 인증자는 조직 정책에서 허용되지 않습니다."
+
+msgid "This authenticator has been blocked by the organization policy."
+msgstr "이 인증자는 조직 정책에 의해 차단되었습니다."
+
+msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
+msgstr "허용되는 WebAuthn 자격 증명의 최대 개수({0})에 도달했습니다."
+
+msgid "The WebAuthn credential could not be saved."
+msgstr "WebAuthn 자격 증명을 저장할 수 없습니다."
+
+msgid "The credential payload is not a valid WebAuthn response."
+msgstr "자격 증명 페이로드가 유효한 WebAuthn 응답이 아닙니다."
+
+msgid "The credential response is not an assertion."
+msgstr "자격 증명 응답이 assertion이 아닙니다."
+
+msgid "The WebAuthn credential is not recognised."
+msgstr "WebAuthn 자격 증명을 인식할 수 없습니다."
+
+msgid "The WebAuthn credential is not allowed for this ceremony."
+msgstr "이 세리머니에서는 이 WebAuthn 자격 증명이 허용되지 않습니다."
+
+msgid "The WebAuthn assertion failed to validate."
+msgstr "WebAuthn assertion 검증에 실패했습니다."
+
+msgid "The WebAuthn assertion failed clone detection."
+msgstr "WebAuthn assertion이 복제 감지에 실패했습니다."
+
+msgid "The credential response is not an attestation."
+msgstr "자격 증명 응답이 attestation이 아닙니다."
+
+msgid "The WebAuthn attestation failed to validate."
+msgstr "WebAuthn attestation 검증에 실패했습니다."
 
 msgid "No MFA provider set."
 msgstr "다단계인증 공급자가 설정되지 않았습니다."
@@ -1774,17 +1963,44 @@ msgstr "스마트폰 또는 태블릿에 표시된 대로 6자리 숫자를 입�
 msgid "Remember this device for a month."
 msgstr "이 기기를 한달 동안 기억하기"
 
+msgid "This verification link is no longer valid."
+msgstr "이 검증 링크는 더 이상 유효하지 않습니다."
+
+msgid "It has already been used, or it expired. Start the verification again from the application."
+msgstr "이미 사용되었거나 만료되었습니다. 애플리케이션에서 다시 검증을 시작하세요."
+
+msgid "Return to app"
+msgstr "앱으로 돌아가기"
+
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "Yubikey를 연결하고 손가락을 대세요."
-
-msgid "verify"
-msgstr "확인"
 
 msgid "Sign-in with Duo"
 msgstr "듀오로 로그인"
 
+msgid "verify"
+msgstr "확인"
+
 msgid "Or try with another provider"
 msgstr "또는 다른 공급자로 시도하세요."
+
+msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
+msgstr "사용자 {0}는 다단계 인증 시도에 너무 많이 실패하여 정지되었습니다."
+
+msgid "This user will not be able to sign in to passbolt and receive email notifications."
+msgstr "이 사용자는 Passbolt에 로그인을 할 수 없으며 이메일 알림도 받을 수 없습니다."
+
+msgid "Review the activity of this account before you restore the access."
+msgstr "액세스를 복원하기 전에 이 계정의 활동을 검토하세요."
+
+msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
+msgstr "다단계 인증 실패가 너무 많아 계정이 정지되었습니다."
+
+msgid "You are not able to sign in to passbolt and receive email notifications."
+msgstr "Passbolt에 로그인 할 수 없으며 이메일 알림을 받을 수 없습니다."
+
+msgid "Please contact your administrator to restore your access."
+msgstr "관리자에게 문의하여 액세스를 복원하세요."
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "다단계 인증이 비활성화되었습니다."
@@ -1794,6 +2010,15 @@ msgstr "관리자가 다단계 인증 설정을 재설정했습니다."
 
 msgid "Please contact your administrator if you didn't request this action."
 msgstr "이 작업을 요청하지 않은 경우 관리자에게 문의하세요."
+
+msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
+msgstr "\"{0}\"라는 이름의 새 MFA passkey가 계정에 등록되었습니다."
+
+msgid "If you did not perform this action, please contact your administrator immediately."
+msgstr "이 작업을 수행하지 않았다면 즉시 관리자에게 문의하세요."
+
+msgid "The MFA passkey named \"{0}\" was removed from your account."
+msgstr "\"{0}\"라는 이름의 MFA passkey가 계정에서 제거되었습니다."
 
 msgid "The setting should be a valid integer."
 msgstr "설정은 유효한 정수이어야 합니다."
@@ -1896,6 +2121,12 @@ msgstr "데이터 보존 기간: {0} 일"
 
 msgid "Maximum number of offline items (per user): {0}"
 msgstr "최대 오프라인 항목 개수(사용자당): {0}"
+
+msgid "The organization policy does not let users choose the passkey verification."
+msgstr "조직 정책으로 인해 사용자가 passkey 검증을 선택할 수 없습니다."
+
+msgid "The passkey verification should be one of the following: {0}."
+msgstr "passkey 검증은 다음 중 하나여야 합니다: {0}."
 
 msgid "The automatic_expiry field must be true."
 msgstr "Automatic_expiry 필드가 true 여야 합니다."
@@ -2331,6 +2562,9 @@ msgstr "리소스 유형을 삭제할 수 없습니다."
 
 msgid "The resource type is not deleted."
 msgstr "리소스 유형이 삭제되지 않았습니다."
+
+msgid "The resource type slug should be one of the optional ones."
+msgstr "리소스 유형 Slug는 선택 가능한 것 중 하나여야 합니다."
 
 msgid "The max revisions should be a valid integer."
 msgstr "최대 개정 수는 유효한 정수여야 합니다."
@@ -4333,6 +4567,12 @@ msgstr "{0} 이(가) 비밀번호 정책 설정을 업데이트하였습니다."
 msgid "you"
 msgstr "당신"
 
+msgid "The SCIM secret token is expired."
+msgstr "SICIM 비밀 토큰이 만료되었습니다."
+
+msgid "The SCIM secret token is expired, you are requested to rotate it."
+msgstr "SICIM 비밀 토큰이 만료되었으므로, 교체하시기 바랍니다."
+
 msgid "The SCIM setting id should be a valid UUID."
 msgstr "SCIM 설정 id는 올바른 UUID여야 합니다."
 
@@ -4353,9 +4593,6 @@ msgstr "SCIM 설정에 대한 ID는 비워둘 수 없습니다."
 
 msgid "The ID for the SCIM settings should be a valid UUID."
 msgstr "SCIM 설정에 대한 ID는 올바른 UUID여야 합니다."
-
-msgid "The SCIM secret token is expired, you are requested to rotate it."
-msgstr "SICIM 비밀 토큰이 만료되었으므로, 교체하시기 바랍니다."
 
 msgid "Simultaneous SCIM and session authentication is not permitted."
 msgstr "SCIM과 세션 인증은 동시에 허용되지 않습니다."
@@ -4378,6 +4615,12 @@ msgstr "그룹"
 msgid "The secret token format is incorrect."
 msgstr "비밀 토큰 형식이 올바르지 않습니다."
 
+msgid "The SCIM secret token has expired"
+msgstr "SICIM 비밀 토큰이 만료되었습니다"
+
+msgid "The SCIM secret token is about to expire"
+msgstr "SICIM 비밀 토큰이 곧 만료됩니다"
+
 msgid "SCIM plugin is enabled."
 msgstr "SCIM 플러그인이 활성화되었습니다."
 
@@ -4389,6 +4632,33 @@ msgstr "SICIM 비밀 토큰은 만료되지 않았습니다."
 
 msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "관리 설정에서 SCIM 비밀 토큰을 교체하세요."
+
+msgid "The SCIM secret token is not about to expire."
+msgstr "SICIM 비밀 토큰은 곧 만료되지 않습니다."
+
+msgid "The SCIM secret token will expire soon, you are requested to rotate it."
+msgstr "SICIM 비밀 토큰이 곧 만료되므로, 교체하시기 바랍니다."
+
+msgid "The SCIM user is not defined, SCIM provisioning no longer works."
+msgstr "SCIM 사용자가 정의되어 있지 않아 SCIM 프로비저닝이 더 이상 작동하지 않습니다."
+
+msgid "The SCIM user is not active, SCIM provisioning no longer works."
+msgstr "SCIM 사용자가 활성 상태가 아니어서 SCIM 프로비저닝이 더 이상 작동하지 않습니다."
+
+msgid "The SCIM user is deleted, SCIM provisioning no longer works."
+msgstr "SCIM 사용자가 삭제되어 SCIM 프로비저닝이 더 이상 작동하지 않습니다."
+
+msgid "The SCIM user is not an administrator."
+msgstr "SCIM 사용자는 관리자가 아닙니다."
+
+msgid "The SCIM user is suspended."
+msgstr "SCIM 사용자가 정지되었습니다."
+
+msgid "The SCIM user is an active administrator, not deleted and not suspended."
+msgstr "SCIM 사용자는 활성 관리자이며, 삭제되지 않았고 정지되지도 않았습니다."
+
+msgid "Select another administrator as SCIM user in the administration settings."
+msgstr "관리 설정에서 다른 관리자를 SCIM 사용자로 선택하세요."
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "SCIM 설정은 서버 GPG 키로 해독할 수 없습니다."
@@ -4417,6 +4687,9 @@ msgstr "url의 uuid가 알려진 설정 레코드와 일치하지 않습니다."
 msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "SCIM 비밀 토큰 만료 구성이 잘못되었습니다."
 
+msgid "The server is busy, please try after some time."
+msgstr "서버가 사용 중입니다. 잠시 후 다시 시도하세요."
+
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "구성 설정에서 SCIM 사용자 누락 또는 유효하지 않음"
 
@@ -4440,6 +4713,21 @@ msgstr "잘못된 스키마"
 
 msgid "Invalid ResourceType"
 msgstr "잘못된 리소스유형"
+
+msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
+msgstr "SICIM 비밀 토큰이 {0}에 만료되었으며 사용자 프로비저닝이 중지되었습니다."
+
+msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
+msgstr "서비스를 재개하려면 SCIM 설정에서 새 token을 생성하고 이를 귀하의 ID 공급자 설정에 저장하세요."
+
+msgid "Open SCIM settings"
+msgstr "SCIM 설정 열기"
+
+msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
+msgstr "SICIM 비밀 토큰은 {0}에 만료됩니다. 만료되면 사용자 프로비저닝이 중지됩니다."
+
+msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
+msgstr "서비스 중단을 방지하려면 만료일 전에 SCIM 설정에서 새 token을 생성하고 이를 귀하의 ID 공급자 설정에 저장하세요."
 
 msgid "SsoRecover plugin is disabled."
 msgstr "SsoRecover 플러그인이 사용되지 않도록 설정되었습니다."
@@ -4939,6 +5227,12 @@ msgstr "인증서에서 공개 키 읽기 실패: {0}"
 msgid "Failed to public key properties from certificate: {0}"
 msgstr "인증서에서 키 속성 공개 실패: {0}"
 
+msgid "The provider address is not a valid host name or IP address ({0})."
+msgstr "공급자 주소가 유효한 호스트 이름 또는 IP 주소가 아닙니다 ({0})."
+
+msgid "The provider address could not be resolved ({0})."
+msgstr "공급자 주소를 확인할 수 없습니다 ({0})."
+
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "공급자 주소가 차단된 링크 로컬 또는 메타데이터 범위 ({0})로 확인됩니다."
 
@@ -5239,6 +5533,9 @@ msgstr "공유 상태가 필요합니다."
 msgid "The tag metadata OpenPGP message cannot be parsed or is not for the intended recipient."
 msgstr "태그 메타데이터 OpenPGP 메시지를 구문 분석할 수 없거나 의도한 수신자를 위한 메시지가 아닙니다."
 
+msgid "Shared tags must use a shared metadata key."
+msgstr "공유 태그는 공유 메타데이터 키를 사용해야 합니다."
+
 msgid "Error while building tag DTO."
 msgstr "태그 DTO를 빌드하는 중에 오류가 발생했습니다."
 
@@ -5347,9 +5644,6 @@ msgstr "토큰 데이터 길이가 잘못되었습니다."
 msgid "There is no user associated with this key."
 msgstr "이 키와 연결된 사용자가 없습니다."
 
-msgid "Page not found."
-msgstr "페이지를 찾을 수 없습니다."
-
 msgid "Please use .json extension in URL or accept application/json."
 msgstr "URL에 json 확장자를 사용하거나 application/json 을 수락하세요."
 
@@ -5388,6 +5682,9 @@ msgstr "잘못된 순서입니다. \"{0}\"는 허용된 순서 목록에 없습�
 
 msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "잘못된 순서입니다. \"{0}\" 은(는) 올바른 순서가 아닙니다."
+
+msgid "The pagination \"{0}\" config should be a positive integer."
+msgstr "페이지네이션 \"{0}\" 설정은 양의 정수여야 합니다."
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "잘못된 순서입니다. \"{0}\"는 유효한 필드가 아닙니다."
@@ -5515,6 +5812,9 @@ msgstr "그룹이 삭제할 수 없습니다."
 msgid "The permissions identifiers must be valid UUID."
 msgstr "권한 식별자는 올바른 UUID여야 합니다."
 
+msgid "The group is being modified by another operation, please try again later."
+msgstr "다른 작업이 그룹을 수정하고 있습니다. 나중에 다시 시도하세요."
+
 msgid "The group id is not valid."
 msgstr "그룹 Id가 올바르지 않습니다."
 
@@ -5581,9 +5881,6 @@ msgstr "게스트만 설정를 시작할 수 있습니다."
 msgid "You are not authorized to share this resource."
 msgstr "이 리소스를 공유할 수 있는 권한이 없습니다."
 
-msgid "Resource metadata key type is invalid."
-msgstr "리소스 메타데이터 키 유형이 잘못되었습니다."
-
 msgid "Only administrators can add new users."
 msgstr "관리자만이 새로운 사용자를 추가할 수 있습니다."
 
@@ -5601,12 +5898,6 @@ msgstr "자신을 삭제할 수 없습니다."
 
 msgid "The user does not exist or has been already deleted."
 msgstr "사용자가 존재하지 않거나 이미 삭제되었습니다."
-
-msgid "The user cannot be deleted."
-msgstr "사용자를 삭제할 수 없습니다."
-
-msgid "The groups users identifiers must be valid UUID."
-msgstr "그룹 사용자 식별자는 올바른 UUID여야 합니다."
 
 msgid "Could not find the user data after save. Maybe it has been deleted in the meantime."
 msgstr "저장한 후 사용자 데이터를 찾을 수 없습니다. 아마 그 사이에 삭제되었을 것입니다."
@@ -5653,8 +5944,20 @@ msgstr "데이터베이스에서 관리자를 찾을 수 없습니다."
 msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "{0} 구성은 올바른 비어 있지 않은 문자열이어야 합니다."
 
+msgid "HTTP method override is not allowed."
+msgstr "HTTP 메서드 재정의는 허용되지 않습니다."
+
+msgid "The registration source is not valid."
+msgstr "등록 소스가 올바르지 않습니다."
+
+msgid "A register token is expected."
+msgstr "등록 token이 필요합니다."
+
 msgid "Invalid expiry time {0}."
 msgstr "만료 시간 {0} 이(가) 잘못되었습니다."
+
+msgid "The secret must be encrypted for the recipient user."
+msgstr "비밀 값은 수신 사용자에 대해 암호화되어야 합니다."
 
 msgid "The user role ID must not be of the guest role."
 msgstr "사용자 역할 ID는 게스트 역할이 아니어야 합니다."
@@ -5682,6 +5985,9 @@ msgstr "파일이 필요합니다."
 
 msgid "The file should not be empty"
 msgstr "파일은 비워둘 수 없습니다"
+
+msgid "The file should be a valid uploaded file."
+msgstr "파일은 유효하게 업로드된 파일이어야 합니다."
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "마임 유형은 다음 중 하나여야 합니다: {0}."
@@ -6085,6 +6391,39 @@ msgstr "사용자가 그룹의 유일한 그룹 관리자가 되어서는 안 �
 msgid "Could not delete the user {0}, please try again later."
 msgstr "{0} 사용자를 삭제할 수 없습니다, 나중에 재시도 하세요."
 
+msgid "The credential type should not be empty."
+msgstr "자격 증명 유형은 비워둘 수 없습니다."
+
+msgid "The credential type length should be maximum {0} characters."
+msgstr "자격 증명 유형 길이는 최대 {0}자여야 합니다."
+
+msgid "The credential type must be \"{0}\"."
+msgstr "자격 증명 유형은 \"{0}\"여야 합니다."
+
+msgid "The credential id should be a valid ASCII string."
+msgstr "자격 증명 id는 유효한 ASCII 문자열이어야 합니다."
+
+msgid "The credential id length should be maximum {0} characters."
+msgstr "자격 증명 id 길이는 최대 {0}자여야 합니다."
+
+msgid "A credential data is required."
+msgstr "자격 증명 데이터가 필요합니다."
+
+msgid "The credential data should not be empty."
+msgstr "자격 증명 데이터는 비워둘 수 없습니다."
+
+msgid "The credential data should be a valid WebAuthn credential record."
+msgstr "자격 증명 데이터는 유효한 WebAuthn 자격 증명 레코드여야 합니다."
+
+msgid "The sign count should be a non-negative integer."
+msgstr "서명 횟수는 음수가 아닌 정수여야 합니다."
+
+msgid "A sign count is required."
+msgstr "서명 횟수가 필요합니다."
+
+msgid "This credential is already registered."
+msgstr "이 자격 증명은 이미 등록되어 있습니다."
+
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "무장된 키는 유효한 ASCII로 무장된 OpenPGP key여야 합니다."
 
@@ -6226,9 +6565,6 @@ msgstr "{0} 에 의해 {1} 리소스가 공유됨"
 msgid "{0} shared a resource"
 msgstr "{0} 에 의해 리소스가 공유됨"
 
-msgid "Your account has been suspended"
-msgstr "계정이 정지되었습니다"
-
 msgid "{0}'s admin role has been revoked"
 msgstr "{0} 의 관리자 역할이 취소되었습니다"
 
@@ -6246,9 +6582,6 @@ msgstr "{0} 이(가) 관리자 {1} 을(를) 삭제함"
 
 msgid "{0} deleted user {1}"
 msgstr "{0} 에 의해 {1} 사용자가 삭제됨"
-
-msgid "{0} has been suspended"
-msgstr "{0} 이(가) 중지되었습니다."
 
 msgid "Your role has been updated"
 msgstr "역할이 수정됨"
@@ -6541,6 +6874,15 @@ msgstr "App.fullBaseUrl이 HTTPS로 설정되지 않았습니다."
 msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "{0}에서 App.fullBaseUrl url 스킴을 확인하세요."
 
+msgid "Proxy support is disabled or trusted proxies are set."
+msgstr "프록시 지원이 비활성화되어 있거나 신뢰할 수 있는 프록시가 설정되어 있습니다."
+
+msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
+msgstr "프록시 지원이 활성화되어 있지만 유효한 신뢰 프록시가 설정되어 있지 않습니다. 클라이언트 IP가 X-Forwarded-For 헤더 IP(사용자의 실제 IP)가 아니라 REMOTE_ADDR(로드 밸런서 IP)입니다."
+
+msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
+msgstr "{0}의 passbolt.security.proxies.trustedProxies 또는 PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES 환경 변수에 프록시의 IP 주소를 설정하세요."
+
 msgid "The application config file is present"
 msgstr "애플리케이션 구성 파일이 존재합니다."
 
@@ -6582,6 +6924,30 @@ msgstr "디버그 모드가 켜져 있습니다."
 
 msgid "Set debug to false in {0}"
 msgstr "{0} 에서 디버그를 false로 설정"
+
+msgid "The healthcheck exclusion configuration is valid."
+msgstr "healthcheck 제외 구성이 올바릅니다."
+
+msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
+msgstr "healthcheck 제외 설정 {0}은 유효한 healthcheck 이름 목록이 아닙니다."
+
+msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
+msgstr "healthcheck 제외 구성에 이 인스턴스의 어떤 healthcheck와도 일치하지 않는 값이 포함되어 있습니다."
+
+msgid "Check the healthcheck exclusion settings in {0}."
+msgstr "{0}의 healthcheck 제외 설정을 확인하세요."
+
+msgid "Or set the {0} and {1} environment variables."
+msgstr "또는 {0} 및 {1} 환경 변수를 설정하세요."
+
+msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
+msgstr "값은 공백으로 구분된 이름 문자열이거나 이름 배열이어야 합니다. {0}는 올바르지 않습니다."
+
+msgid "The value must be a valid key. {0} not valid."
+msgstr "값은 유효한 키여야 합니다. {0} 올바르지 않습니다."
+
+msgid "The value must be a valid domain. {0} not valid."
+msgstr "값은 유효한 도메인이어야 합니다. {0} 올바르지 않습니다."
 
 msgid "Full base url is set to {0}"
 msgstr "전체 기본 url이 {0} (으)로 설정됨"
@@ -6982,6 +7348,12 @@ msgstr "JWT 인증"
 msgid "SSL Certificate"
 msgstr "SSL 인증서"
 
+msgid "Multi-factor authentication"
+msgstr "다단계 인증"
+
+msgid "Email queue"
+msgstr "이메일 대기열"
+
 msgid "The {0} plugin is enabled."
 msgstr "{0} 플러그인이 활성화되었습니다."
 
@@ -7120,6 +7492,24 @@ msgstr "{0} 프로필 대한 검증이 실패되었습니다. {1}"
 msgid "Validation success for profile {0}"
 msgstr "{0} 프로필에 대한 유효성 검증 성공"
 
+msgid "The maximum number of deleted groups for this organization has been reached."
+msgstr "이 조직에서 삭제된 그룹의 최대 개수에 도달했습니다."
+
+msgid "The maximum number of deleted resources for this organization has been reached."
+msgstr "이 조직에서 삭제된 리소스의 최대 개수에 도달했습니다."
+
+msgid "The maximum number of deleted users for this organization has been reached."
+msgstr "이 조직에서 삭제된 사용자의 최대 개수에 도달했습니다."
+
+msgid "The maximum number of groups for this organization has been reached."
+msgstr "이 조직에서 그룹의 최대 개수에 도달했습니다."
+
+msgid "The maximum number of resources for this organization has been reached."
+msgstr "이 조직에서 리소스의 최대 개수에 도달했습니다."
+
+msgid "The maximum number of users for this organization has been reached."
+msgstr "이 조직에서 사용자의 최대 개수에 도달했습니다."
+
 msgid "Could not validate resource data."
 msgstr "리소스 데이터를 검사할 수 없습니다."
 
@@ -7201,6 +7591,12 @@ msgstr "{0} 비밀번호에 대한 검증이 실패되었습니다. {1}"
 msgid "Validation success for secret {0}"
 msgstr "{0} 비밀번호에 대한 유효성 검증 성공"
 
+msgid "Secret {0} is encrypted for its recipient."
+msgstr "비밀 값 {0}은 해당 수신자에 대해 암호화되어 있습니다."
+
+msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
+msgstr "비밀 값 {0} (리소스 {1}, 사용자 {2})은 사용자의 현재 OpenPGP 키에 대해 암호화되어 있지 않습니다."
+
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "리소스에 접근할 수 있는 모든 사용자의 비밀번호가 필요합니다."
 
@@ -7218,6 +7614,9 @@ msgstr "제공된 키가 지정된 사용자에게 속하지 않습니다."
 
 msgid "The user does not exist or is not active or is disabled."
 msgstr "사용자가 존재하지 않거나 활성 중이 아니거나 비활성화 상태입니다."
+
+msgid "The setup must be completed before getting the registration origin."
+msgstr "등록 출처를 가져오기 전에 설정을 완료해야 합니다."
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "사용자가 존재하지 않거나 이미 활성 상태이거나 삭제되었습니다."
@@ -7246,6 +7645,12 @@ msgstr "먼저 등록 하고 설정을 완료하세요."
 msgid "This user has been disabled."
 msgstr "이 사용자는 사용할 수 없습니다."
 
+msgid "The user cannot be deleted."
+msgstr "사용자를 삭제할 수 없습니다."
+
+msgid "The groups users identifiers must be valid UUID."
+msgstr "그룹 사용자 식별자는 올바른 UUID여야 합니다."
+
 msgid "The username {0} is a duplicate."
 msgstr "사용자이름 {0} 이(가) 중복입니다."
 
@@ -7257,6 +7662,12 @@ msgstr "{0} 사용자에 대한 유효성 검증 성공"
 
 msgid "The directory {0} cannot be deleted"
 msgstr "{0} 디렉토리를 삭제할 수 없습니다"
+
+msgid "The batch size should be greater than 0."
+msgstr "배치 크기는 0보다 커야 합니다."
+
+msgid "The query to process in batches should not have an {0} clause."
+msgstr "배치로 처리할 쿼리에는 {0} 절이 있으면 안 됩니다."
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "키 {0} 가 암호화에 사용할 수 없습니다."
@@ -7326,6 +7737,15 @@ msgstr "유효한 OpenPGP 무장 마커가 아닙니다."
 
 msgid "The key {0} was not found in the keyring"
 msgstr "키링에서 {0} 키를 찾을 수 없습니다."
+
+msgid "Passkeys require a valid full base URL to be configured."
+msgstr "Passkeys를 사용하려면 유효한 전체 기본 URL이 구성되어 있어야 합니다."
+
+msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
+msgstr "Passkeys를 사용하려면 IP 주소가 아닌 도메인 이름을 통해 Passbolt에 접근해야 합니다."
+
+msgid "Passkeys require Passbolt to be reached through a valid domain name."
+msgstr "Passkeys를 사용하려면 유효한 도메인 이름을 통해 Passbolt에 접근해야 합니다."
 
 msgid "Error"
 msgstr "오류"
@@ -7399,9 +7819,6 @@ msgstr "계정 정지"
 msgid "Your account has been suspended."
 msgstr "계정이 중지되었습니다."
 
-msgid "You are not able to sign in to passbolt and receive email notifications."
-msgstr "Passbolt에 로그인 할 수 없으며 이메일 알림을 받을 수 없습니다."
-
 msgid "Other users can still share resources with you and add you to a group."
 msgstr "다른 사용자는 여전히 사용자와 리소스를 공유하고 사용자를 그룹에 추가할 수 있습니다."
 
@@ -7444,9 +7861,6 @@ msgstr "사용자 중지됨"
 msgid "The user {0} has been suspended."
 msgstr "{0} 사용자가 중지됨."
 
-msgid "This user will not be able to sign in to passbolt and receive email notifications."
-msgstr "이 사용자는 Passbolt에 로그인을 할 수 없으며 이메일 알림도 받을 수 없습니다."
-
 msgid "Other users can share resources and add this user to a group."
 msgstr "다른 사용자는 리소스를 공유하고 이 사용자를 그룹에 추가할 수 있습니다"
 
@@ -7465,11 +7879,20 @@ msgstr "{0} 이(가) Passbolt에서 계정을 활성화했습니다!"
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr "이제 사용자의 Passbolt 활성화 되었으며 비밀번호를 공유할 수 있습니다."
 
-msgid "This user was invited by you {0}."
-msgstr "{0} 이(가) 이 사용자를 초대했습니다."
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr "이 사용자는 사용자 디렉터리 동기화(LDAP)에 의해 초대되었습니다."
+
+msgid "This user was invited by SCIM provisioning."
+msgstr "이 사용자는 SCIM 프로비저닝에 의해 초대되었습니다."
+
+msgid "This user was invited from the command line."
+msgstr "이 사용자는 명령줄에서 초대되었습니다."
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "공개 등록이 활성화되었기 때문에 이 사용자가 직접 등록했습니다."
+
+msgid "This user was invited by you {0}."
+msgstr "{0} 이(가) 이 사용자를 초대했습니다."
 
 msgid "This user was invited by {0} {1}."
 msgstr "{0} {1} 에서 이 사용자를 초대했습니다."

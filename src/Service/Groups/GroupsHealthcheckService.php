@@ -50,12 +50,11 @@ class GroupsHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\Group> $records */
-        $records = $this->table->find()->all();
+        $query = $this->table->find();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-        }
+        $this->processInBatches($query, function (Group $group): void {
+            $this->canValidate($group);
+        });
 
         return $this->getHealthchecks();
     }

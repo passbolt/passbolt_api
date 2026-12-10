@@ -19,6 +19,7 @@ namespace App\Test\TestCase\Service\Setup;
 
 use App\Error\Exception\CustomValidationException;
 use App\Model\Entity\AuthenticationToken;
+use App\Model\Entity\Gpgkey;
 use App\Model\Entity\User;
 use App\Service\Setup\SetupCompleteService;
 use App\Test\Factory\AuthenticationTokenFactory;
@@ -86,6 +87,41 @@ class SetupCompleteServiceTest extends AppTestCase
         $this->expectExceptionMessage('The authentication token is not valid.');
 
         (new SetupCompleteService($request))->complete($user->id);
+    }
+
+    public function testSetupCompleteService_FailOnTokenConsumedByConcurrentRequest(): void
+    {
+        $authToken = AuthenticationTokenFactory::make()->active()
+            ->with('Users', UserFactory::make()->user()->inactive())
+            ->type(AuthenticationToken::TYPE_REGISTER)
+            ->persist();
+        $user = $authToken->user;
+
+        $key = file_get_contents(FIXTURES . DS . 'Gpgkeys' . DS . 'ruth_public.key');
+        $request = new ServerRequest([
+            'post' => [
+                'authentication_token' => $authToken->toArray(),
+                'gpgkey' => ['armored_key' => $key],
+            ],
+            'environment' => ['REQUEST_METHOD' => 'POST'],
+        ]);
+
+        $service = $this->getMockBuilder(SetupCompleteService::class)
+            ->setConstructorArgs([$request])
+            ->onlyMethods(['getAndAssertGpgkey'])
+            ->getMock();
+        $service->method('getAndAssertGpgkey')->willReturnCallback(
+            function (string $userId) use ($authToken, $key): Gpgkey {
+                $this->fetchTable('AuthenticationTokens')->setInactive($authToken->token);
+
+                return $this->fetchTable('Gpgkeys')->buildEntityFromArmoredKey($key, $userId);
+            },
+        );
+
+        $this->expectException(CustomValidationException::class);
+        $this->expectExceptionMessage('The authentication token is not valid.');
+
+        $service->complete($user->id);
     }
 
     public function testSetupCompleteService_TokenRemainsActiveWhenDownstreamSaveThrows(): void

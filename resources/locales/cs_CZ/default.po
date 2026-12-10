@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 41c2572bd9bd4cc908d3e09e0cbed6e5\n"
-"POT-Creation-Date: 2026-09-11 06:26+0000\n"
-"PO-Revision-Date: 2026-10-14 16:18\n"
+"POT-Creation-Date: 2026-12-03 11:34+0000\n"
+"PO-Revision-Date: 2026-12-04 17:46\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -136,6 +136,21 @@ msgstr "Nastavení upozornění pro organizaci bylo aktualizováno."
 msgid "The supplied email notification settings are not valid"
 msgstr "Zadaná nastavení e-mailových oznámení nejsou platná."
 
+msgid "The email queue cron is healthy."
+msgstr "Cron fronta e-mailů je v pořádku."
+
+msgid "There are unsent emails in the queue."
+msgstr "Ve frontě jsou neodeslané e-maily."
+
+msgid "Some emails are queued but not being sent. Check the passbolt cron job is running \"{0}\" every minute."
+msgstr "Některé e-maily jsou ve frontě, ale neodesílají se. Zkontrolujte, zda se cron úloha Passbolt \"{0}\" spouští každou minutu."
+
+msgid "The maximum number of emails to delete must be greater than zero."
+msgstr "Maximální počet e-mailů ke smazání musí být větší než nula."
+
+msgid "The chunk size must be between 1 and {0}."
+msgstr "Velikost bloku musí být mezi 1 a {0}."
+
 msgid "The allow CSV format setting is required."
 msgstr "Nastavení povolení formátu CSV je povinné."
 
@@ -160,6 +175,9 @@ msgstr "Typ objektu by měl být jeden z následujících: {0}."
 msgid "The object identifier should be a valid UUID."
 msgstr "Identifikátor objektu by měl být platný UUID."
 
+msgid "Could not validate move data."
+msgstr "Nepodařilo se ověřit data přesunu."
+
 msgid "The object has been moved successfully."
 msgstr "Objekt byl úspěšně přesunut."
 
@@ -168,9 +186,6 @@ msgstr "Identifikátor nadřazené složky je povinný."
 
 msgid "The folder parent identifier should be a valid UUID."
 msgstr "Identifikátor nadřazené složky by měl být platný UUID."
-
-msgid "Could not validate move data."
-msgstr "Nepodařilo se ověřit data přesunu."
 
 msgid "The folder identifier should be a valid UUID."
 msgstr "Identifikátor složky by měl být platný UUID."
@@ -925,6 +940,9 @@ msgstr "Sdílení klíčů se znalostí nula"
 msgid "The metadata private key data must be an array."
 msgstr "Data soukromého klíče metadat musí být pole."
 
+msgid "Resource metadata key type is invalid."
+msgstr "Typ klíče metadat zdroje je neplatný."
+
 msgid "No resource type mapping for ID '{0}'"
 msgstr "Pro ID '{0}' není definováno mapování typu zdroje"
 
@@ -1516,6 +1534,12 @@ msgstr "Ověřovací token není aktivní."
 msgid "The authentication token is expired."
 msgstr "Platnost ověřovacího tokenu vypršela."
 
+msgid "A delegated state is required."
+msgstr "Stav delegování je povinný."
+
+msgid "The delegated state is not valid."
+msgstr "Stav delegování není platný."
+
 msgid "Unable to authenticate to Duo."
 msgstr "Nelze se ověřit u služby Duo."
 
@@ -1588,6 +1612,18 @@ msgstr "Pro uživatele nejsou definována žádná nastavení vícefaktorového 
 msgid "The multi-factor authentication settings for the user were deleted."
 msgstr "Nastavení vícefaktorového ověření pro uživatele byla smazána."
 
+msgid "The delegated token is not valid."
+msgstr "Delegovaný token není platný."
+
+msgid "The delegated secret is not valid."
+msgstr "Delegované tajemství není platné."
+
+msgid "Page not found."
+msgstr "Stránka nenalezena."
+
+msgid "The credential identifier should be a valid UUID."
+msgstr "Identifikátor přihlašovacího údaje by měl být platný UUID řetězec."
+
 msgid "Please setup the Yubikey settings."
 msgstr "Nastavte prosím nastavení Yubikey."
 
@@ -1636,6 +1672,63 @@ msgstr "OTP by mělo obsahovat pouze čísla."
 msgid "The OTP should be at least {0} characters long."
 msgstr "OTP by mělo mít alespoň {0} znaků."
 
+msgid "A credential id is required."
+msgstr "Je vyžadováno ID přihlašovacího údaje."
+
+msgid "The credential id should not be empty."
+msgstr "ID přihlašovacího údaje by nemělo být prázdné."
+
+msgid "A credential raw id is required."
+msgstr "Je vyžadováno raw ID přihlašovacího údaje."
+
+msgid "The credential raw id should not be empty."
+msgstr "Raw ID přihlašovacího údaje by nemělo být prázdné."
+
+msgid "A credential type is required."
+msgstr "Typ přihlašovacího údaje je povinný."
+
+msgid "The credential type should be \"public-key\"."
+msgstr "Typ přihlašovacího údaje by měl být \"public-key\"."
+
+msgid "A credential response is required."
+msgstr "Odpověď přihlašovacího údaje je povinná."
+
+msgid "The credential response should not be empty."
+msgstr "Odpověď přihlašovacího údaje by neměla být prázdná."
+
+msgid "The ceremony handle should be a valid UUID."
+msgstr "Handle obřadu by měl být platný UUID řetězec."
+
+msgid "A ceremony handle is required."
+msgstr "Handle obřadu je povinný."
+
+msgid "The ceremony handle should not be empty."
+msgstr "Handle obřadu by neměl být prázdný."
+
+msgid "The credential payload should be a valid WebAuthn response."
+msgstr "Payload přihlašovacího údaje by měl být platná odpověď WebAuthn."
+
+msgid "A credential payload is required."
+msgstr "Payload přihlašovacího údaje je povinný."
+
+msgid "The credential payload should not be empty."
+msgstr "Payload přihlašovacího údaje by neměl být prázdný."
+
+msgid "The name should be a valid UTF-8 string."
+msgstr "Jméno by mělo být platný řetězec v UTF-8."
+
+msgid "A credential name is required."
+msgstr "Název přihlašovacího údaje je povinný."
+
+msgid "The credential name should not be empty."
+msgstr "Název přihlašovacího údaje by neměl být prázdný."
+
+msgid "The WebAuthn setup payload is not valid."
+msgstr "Payload nastavení WebAuthn není platný."
+
+msgid "The WebAuthn verify payload is not valid."
+msgstr "Payload ověření WebAuthn není platný."
+
 msgid "This yubikey is not associated with this user."
 msgstr "Tato Yubikey není přiřazena k tomuto uživateli."
 
@@ -1645,6 +1738,12 @@ msgstr "Nebyla poskytnuta žádná chyba Duo"
 msgid "No Duo error description provided"
 msgstr "Nebyl poskytnut popis chyby Duo"
 
+msgid "{0} has been suspended"
+msgstr "{0} byl pozastaven"
+
+msgid "Your account has been suspended"
+msgstr "Váš účet byl pozastaven"
+
 msgid "Your multi-factor authentication settings were reset by you."
 msgstr "Vaše nastavení vícefaktorového ověření byla resetována vámi."
 
@@ -1653,6 +1752,24 @@ msgstr "Nastavení vícefaktorového ověření byla resetována."
 
 msgid "Your multi-factor authentication settings were reset by an administrator."
 msgstr "Vaše nastavení vícefaktorového ověření byla resetována administrátorem."
+
+msgid "A new MFA passkey was added to your account."
+msgstr "K vašemu účtu byl přidán nový MFA passkey."
+
+msgid "New MFA passkey enrolled."
+msgstr "Nový MFA passkey byl zaregistrován."
+
+msgid "An MFA passkey was removed from your account."
+msgstr "Z vašeho účtu byl odebrán MFA passkey."
+
+msgid "MFA passkey removed."
+msgstr "MFA passkey byl odebrán."
+
+msgid "The send on MFA disabled user setting should be a boolean."
+msgstr "Uživatelské nastavení odeslání při vypnutém MFA musí být boolean."
+
+msgid "The send on MFA disabled admin setting should be a boolean."
+msgstr "Administrátorské nastavení odeslání při vypnutém MFA musí být boolean."
 
 msgid "The token should reference an active Duo callback authentication token."
 msgstr "Token by měl odkazovat na aktivní ověřovací token zpětného volání Duo."
@@ -1684,8 +1801,29 @@ msgstr "Nelze ověřit kód Duo u služby Duo."
 msgid "The duo authentication origin endpoint does not match the organization setting duo hostname."
 msgstr "Výchozí endpoint autentizace Duo neodpovídá nastavení názvu hostitele Duo v organizaci."
 
-msgid "The duo authentication subscriber does not match the operator username."
-msgstr "Odběratel autentizace Duo neodpovídá uživatelskému jménu operátora."
+msgid "Duo authentication was refused, the Duo account does not match your passbolt account."
+msgstr "Ověření Duo bylo odmítnuto, účet Duo neodpovídá vašemu účtu Passbolt."
+
+msgid "Sign in to Duo with your passbolt email address, or contact your administrator."
+msgstr "Přihlaste se do Duo pomocí své e-mailové adresy Passbolt, nebo kontaktujte správce."
+
+msgid "Duo is not enabled, the Duo subscriber verification does not apply."
+msgstr "Duo není povoleno, ověření odběratele Duo se nepoužije."
+
+msgid "Duo subscriber verification is enabled."
+msgstr "Ověření odběratele Duo je povoleno."
+
+msgid "Duo is enabled but the Duo subscriber verification is disabled."
+msgstr "Duo je povoleno, ale ověření odběratele Duo je zakázáno."
+
+msgid "Enable it in Administration > Multi-factor authentication > Duo."
+msgstr "Povolte ho v Administrace > Vícefaktorové ověření > Duo."
+
+msgid "Users whose Duo account does not match their passbolt username will be locked out."
+msgstr "Uživatelé, jejichž účet Duo neodpovídá jejich uživatelskému jménu v Passbolt, budou zablokováni."
+
+msgid "Read the documentation before enabling it: {0}"
+msgstr "Před povolením si přečtěte dokumentaci: {0}"
 
 msgid "No configuration set for Duo client ID."
 msgstr "Není nastavena konfigurace pro klientské ID Duo."
@@ -1705,6 +1843,9 @@ msgstr "Toto není platný název hostitele API Duo."
 msgid "This is not a valid Duo client ID."
 msgstr "Toto není platné klientské ID Duo."
 
+msgid "The Duo subscriber verification should be a boolean."
+msgstr "Ověření odběratele Duo musí být boolean."
+
 msgid "Cannot verify Duo settings."
 msgstr "Nelze ověřit nastavení Duo."
 
@@ -1716,6 +1857,54 @@ msgstr "Vlastnost {0} je viditelná pouze pro administrátory."
 
 msgid "The MFA token provided does not exist or is inactive."
 msgstr "Poskytnutý MFA token neexistuje nebo je neaktivní."
+
+msgid "The ceremony options are missing or corrupted."
+msgstr "Možnosti obřadu chybí nebo jsou poškozené."
+
+msgid "The credential does not exist."
+msgstr "Přihlašovací údaj neexistuje."
+
+msgid "A credential with this name already exists for this user."
+msgstr "Přihlašovací údaj s tímto názvem pro tohoto uživatele již existuje."
+
+msgid "The organization does not allow enrolling backup-eligible (synced) credentials."
+msgstr "Organizace nepovoluje registraci přihlašovacích údajů způsobilých pro zálohu (synchronizovaných)."
+
+msgid "This authenticator is not permitted by the organization policy."
+msgstr "Tento autentizátor není povolen zásadami organizace."
+
+msgid "This authenticator has been blocked by the organization policy."
+msgstr "Tento autentizátor byl zablokován zásadami organizace."
+
+msgid "You have reached the maximum number of WebAuthn credentials ({0}) allowed."
+msgstr "Dosáhli jste maximálního povoleného počtu přihlašovacích údajů WebAuthn ({0})."
+
+msgid "The WebAuthn credential could not be saved."
+msgstr "Přihlašovací údaj WebAuthn nebylo možné uložit."
+
+msgid "The credential payload is not a valid WebAuthn response."
+msgstr "Payload přihlašovacího údaje není platná odpověď WebAuthn."
+
+msgid "The credential response is not an assertion."
+msgstr "Odpověď přihlašovacího údaje není assertion."
+
+msgid "The WebAuthn credential is not recognised."
+msgstr "Přihlašovací údaj WebAuthn není rozpoznán."
+
+msgid "The WebAuthn credential is not allowed for this ceremony."
+msgstr "Přihlašovací údaj WebAuthn není pro tento obřad povolen."
+
+msgid "The WebAuthn assertion failed to validate."
+msgstr "Assertion WebAuthn se nepodařilo ověřit."
+
+msgid "The WebAuthn assertion failed clone detection."
+msgstr "Assertion WebAuthn neprošel detekcí klonování."
+
+msgid "The credential response is not an attestation."
+msgstr "Odpověď přihlašovacího údaje není attestation."
+
+msgid "The WebAuthn attestation failed to validate."
+msgstr "Attestation WebAuthn se nepodařilo ověřit."
 
 msgid "No MFA provider set."
 msgstr "Není nastaven žádný poskytovatel MFA."
@@ -1774,17 +1963,44 @@ msgstr "Zadejte šestimístné číslo uvedené na vašem telefonu nebo tabletu.
 msgid "Remember this device for a month."
 msgstr "Zapamatovat si toto zařízení na měsíc."
 
+msgid "This verification link is no longer valid."
+msgstr "Tento ověřovací odkaz již není platný."
+
+msgid "It has already been used, or it expired. Start the verification again from the application."
+msgstr "Již byl použit nebo jeho platnost vypršela. Spusťte ověření znovu z aplikace."
+
+msgid "Return to app"
+msgstr "Zpět do aplikace"
+
 msgid "Plug in the yubikey and put your finger on it."
 msgstr "Připojte Yubikey a dotkněte se jej prstem."
-
-msgid "verify"
-msgstr "ověřit"
 
 msgid "Sign-in with Duo"
 msgstr "Přihlásit se pomocí Duo"
 
+msgid "verify"
+msgstr "ověřit"
+
 msgid "Or try with another provider"
 msgstr "Vyzkoušet s jiným poskytovatelem"
+
+msgid "The user {0} has been suspended after too many failed multi-factor authentication attempts."
+msgstr "Uživatel {0} byl pozastaven po příliš mnoha neúspěšných pokusech o vícefaktorové ověření."
+
+msgid "This user will not be able to sign in to passbolt and receive email notifications."
+msgstr "Tento uživatel se nebude moci přihlásit do passboltu ani přijímat e-mailová oznámení."
+
+msgid "Review the activity of this account before you restore the access."
+msgstr "Než obnovíte přístup, zkontrolujte aktivitu tohoto účtu."
+
+msgid "Your account has been suspended after too many failed multi-factor authentication attempts."
+msgstr "Váš účet byl pozastaven po příliš mnoha neúspěšných pokusech o vícefaktorové ověření."
+
+msgid "You are not able to sign in to passbolt and receive email notifications."
+msgstr "Nemůžete se přihlásit do passboltu ani přijímat e-mailová oznámení."
+
+msgid "Please contact your administrator to restore your access."
+msgstr "Obraťte se prosím na správce a požádejte o obnovení přístupu."
 
 msgid "Your multi-factor authentication is disabled."
 msgstr "Vaše vícefaktorové ověření je deaktivováno."
@@ -1794,6 +2010,15 @@ msgstr "Nastavení vícefaktorového ověření pro váš účet bylo resetován
 
 msgid "Please contact your administrator if you didn't request this action."
 msgstr "Pokud jste tuto akci nevyžádali, kontaktujte prosím svého administrátora."
+
+msgid "A new MFA passkey named \"{0}\" was enrolled on your account."
+msgstr "K vašemu účtu byl zaregistrován nový MFA passkey s názvem \"{0}\"."
+
+msgid "If you did not perform this action, please contact your administrator immediately."
+msgstr "Pokud jste tuto akci neprovedli vy, okamžitě kontaktujte správce."
+
+msgid "The MFA passkey named \"{0}\" was removed from your account."
+msgstr "MFA passkey s názvem \"{0}\" byl z vašeho účtu odebrán."
 
 msgid "The setting should be a valid integer."
 msgstr "Nastavení by mělo být platné celé číslo."
@@ -1896,6 +2121,12 @@ msgstr "Doba uchovávání dat: {0} dní"
 
 msgid "Maximum number of offline items (per user): {0}"
 msgstr "Maximální počet offline položek (na uživatele): {0}"
+
+msgid "The organization policy does not let users choose the passkey verification."
+msgstr "Zásady organizace neumožňují uživatelům zvolit ověření passkey."
+
+msgid "The passkey verification should be one of the following: {0}."
+msgstr "Ověření passkey musí být jedna z následujících možností: {0}."
 
 msgid "The automatic_expiry field must be true."
 msgstr "Pole automatic_expiry musí být true."
@@ -2331,6 +2562,9 @@ msgstr "Typ zdroje se nepodařilo odstranit."
 
 msgid "The resource type is not deleted."
 msgstr "Typ zdroje není odstraněn."
+
+msgid "The resource type slug should be one of the optional ones."
+msgstr "Slug typu záznamu by měl být jedním z volitelných."
 
 msgid "The max revisions should be a valid integer."
 msgstr "Maximální počet revizí by měl být platné celé číslo."
@@ -4333,6 +4567,12 @@ msgstr "Nastavení zásady hesel byla aktualizována uživatelem {0}."
 msgid "you"
 msgstr "vy"
 
+msgid "The SCIM secret token is expired."
+msgstr "Platnost tajného tokenu SCIM vypršela."
+
+msgid "The SCIM secret token is expired, you are requested to rotate it."
+msgstr "Platnost tajného tokenu SCIM vypršela, jste vyzváni k jeho obměně."
+
 msgid "The SCIM setting id should be a valid UUID."
 msgstr "Identifikátor nastavení SCIM by měl být platný UUID."
 
@@ -4353,9 +4593,6 @@ msgstr "ID nastavení SCIM by nemělo být prázdné."
 
 msgid "The ID for the SCIM settings should be a valid UUID."
 msgstr "ID nastavení SCIM by mělo být platné UUID."
-
-msgid "The SCIM secret token is expired, you are requested to rotate it."
-msgstr "Platnost tajného tokenu SCIM vypršela, jste vyzváni k jeho obměně."
 
 msgid "Simultaneous SCIM and session authentication is not permitted."
 msgstr "Současné ověřování pomocí SCIM a relace není povoleno."
@@ -4378,6 +4615,12 @@ msgstr "Skupiny"
 msgid "The secret token format is incorrect."
 msgstr "Formát tajného tokenu je nesprávný."
 
+msgid "The SCIM secret token has expired"
+msgstr "Platnost tajného tokenu SCIM vypršela"
+
+msgid "The SCIM secret token is about to expire"
+msgstr "Platnost tajného tokenu SCIM brzy vyprší"
+
 msgid "SCIM plugin is enabled."
 msgstr "Plugin SCIM je povolen."
 
@@ -4389,6 +4632,33 @@ msgstr "Platnost tajného tokenu SCIM nevypršela."
 
 msgid "Rotate the SCIM secret token in the administration settings."
 msgstr "Obměňte tajný token SCIM v nastavení administrace."
+
+msgid "The SCIM secret token is not about to expire."
+msgstr "Platnost tajného tokenu SCIM zatím brzy nevyprší."
+
+msgid "The SCIM secret token will expire soon, you are requested to rotate it."
+msgstr "Platnost tajného tokenu SCIM brzy vyprší, jste vyzváni k jeho rotaci."
+
+msgid "The SCIM user is not defined, SCIM provisioning no longer works."
+msgstr "Uživatel SCIM není definován, zřizování SCIM již nefunguje."
+
+msgid "The SCIM user is not active, SCIM provisioning no longer works."
+msgstr "Uživatel SCIM není aktivní, zřizování SCIM již nefunguje."
+
+msgid "The SCIM user is deleted, SCIM provisioning no longer works."
+msgstr "Uživatel SCIM je odstraněn, zřizování SCIM již nefunguje."
+
+msgid "The SCIM user is not an administrator."
+msgstr "Uživatel SCIM není administrátor."
+
+msgid "The SCIM user is suspended."
+msgstr "Uživatel SCIM je pozastaven."
+
+msgid "The SCIM user is an active administrator, not deleted and not suspended."
+msgstr "Uživatel SCIM je aktivní administrátor, není odstraněn ani pozastaven."
+
+msgid "Select another administrator as SCIM user in the administration settings."
+msgstr "V nastavení administrace vyberte jako uživatele SCIM jiného administrátora."
 
 msgid "The SCIM settings could not be decrypted with the server gpg key."
 msgstr "Nastavení SCIM se nepodařilo dešifrovat pomocí serverového klíče GPG."
@@ -4417,6 +4687,9 @@ msgstr "UUID v adrese URL neodpovídá žádnému známému záznamu nastavení.
 msgid "The SCIM secret token expiry configuration is invalid."
 msgstr "Konfigurace vypršení platnosti tajného tokenu SCIM je neplatná."
 
+msgid "The server is busy, please try after some time."
+msgstr "Server je zaneprázdněn, zkuste to prosím za chvíli znovu."
+
 msgid "Missing or invalid SCIM user in configuration settings"
 msgstr "V nastavení konfigurace chybí uživatel SCIM nebo je neplatný"
 
@@ -4440,6 +4713,21 @@ msgstr "Neplatné schéma"
 
 msgid "Invalid ResourceType"
 msgstr "Neplatný ResourceType"
+
+msgid "The SCIM secret token expired on {0} and user provisioning has stopped."
+msgstr "Platnost tajného tokenu SCIM vypršela dne {0} a zřizování uživatelů se zastavilo."
+
+msgid "To resume service, generate a new token in the SCIM settings and save it in your identity provider settings."
+msgstr "Chcete-li službu obnovit, v nastavení SCIM vygenerujte nový token a uložte jej do nastavení svého poskytovatele identity."
+
+msgid "Open SCIM settings"
+msgstr "Otevřít nastavení SCIM"
+
+msgid "The SCIM secret token expires on {0}. Once it expires, user provisioning will stop."
+msgstr "Platnost tajného tokenu SCIM vyprší dne {0}. Jakmile vyprší, zřizování uživatelů se zastaví."
+
+msgid "To avoid service disruption, generate a new token in the SCIM settings and save it in your identity provider settings before the expiration date."
+msgstr "Abyste předešli přerušení služby, vygenerujte před datem vypršení v nastavení SCIM nový token a uložte jej do nastavení svého poskytovatele identity."
 
 msgid "SsoRecover plugin is disabled."
 msgstr "Modul SsoRecover je deaktivován."
@@ -4939,6 +5227,12 @@ msgstr "Nepodařilo se načíst veřejný klíč z certifikátu: {0}"
 msgid "Failed to public key properties from certificate: {0}"
 msgstr "Nepodařilo se získat vlastnosti veřejného klíče z certifikátu: {0}"
 
+msgid "The provider address is not a valid host name or IP address ({0})."
+msgstr "Adresa poskytovatele není platný název hostitele nebo IP adresa ({0})."
+
+msgid "The provider address could not be resolved ({0})."
+msgstr "Adresu poskytovatele se nepodařilo přeložit ({0})."
+
 msgid "The provider address resolves to a blocked link-local or metadata range ({0})."
 msgstr "Adresa poskytovatele se překládá na blokovaný link-local nebo metadata rozsah ({0})."
 
@@ -5239,6 +5533,9 @@ msgstr "Sdílený stav je povinný."
 msgid "The tag metadata OpenPGP message cannot be parsed or is not for the intended recipient."
 msgstr "Zprávu OpenPGP s metadaty štítku nelze zpracovat nebo není určena pro zamýšleného příjemce."
 
+msgid "Shared tags must use a shared metadata key."
+msgstr "Sdílené štítky musí používat klíč sdílených metadat."
+
 msgid "Error while building tag DTO."
 msgstr "Chyba při sestavování DTO štítku."
 
@@ -5347,9 +5644,6 @@ msgstr "chybná délka tokenu."
 msgid "There is no user associated with this key."
 msgstr "K tomuto klíči není přiřazen žádný uživatel."
 
-msgid "Page not found."
-msgstr "Stránka nenalezena."
-
 msgid "Please use .json extension in URL or accept application/json."
 msgstr "Prosím, použijte příponu .json v URL nebo přijměte application/json."
 
@@ -5388,6 +5682,9 @@ msgstr "Neplatný příkaz. \"{0}\" není v seznamu přípustných příkazů."
 
 msgid "Invalid order. \"{0}\" is not a valid order."
 msgstr "Neplatný požadavek. \"{0}\" není platný požadavek."
+
+msgid "The pagination \"{0}\" config should be a positive integer."
+msgstr "Konfigurace stránkování \"{0}\" by měla být kladné celé číslo."
 
 msgid "Invalid order. \"{0}\" is not a valid field."
 msgstr "Neplatný požadavek. \"{0}\" není platné pole."
@@ -5515,6 +5812,9 @@ msgstr "Skupinu nelze odstranit."
 msgid "The permissions identifiers must be valid UUID."
 msgstr "Identifikátory oprávnění musí být platné UUID."
 
+msgid "The group is being modified by another operation, please try again later."
+msgstr "Skupina je upravována jinou operací, zkuste to prosím později znovu."
+
 msgid "The group id is not valid."
 msgstr "ID skupiny není platné."
 
@@ -5581,9 +5881,6 @@ msgstr "Pouze hosté mohou zahájit nastavování."
 msgid "You are not authorized to share this resource."
 msgstr "Nemáte oprávnění sdílet tento dokument."
 
-msgid "Resource metadata key type is invalid."
-msgstr "Typ klíče metadat zdroje je neplatný."
-
 msgid "Only administrators can add new users."
 msgstr "Pouze administrátoři mohou přidat nové uživatele."
 
@@ -5601,12 +5898,6 @@ msgstr "Nemáte oprávnění smazat sami sebe."
 
 msgid "The user does not exist or has been already deleted."
 msgstr "Uživatel neexistuje nebo již byl odstraněn."
-
-msgid "The user cannot be deleted."
-msgstr "Uživatele nelze odstranit."
-
-msgid "The groups users identifiers must be valid UUID."
-msgstr "Identifikátory uživatelů skupin musí být platné UUID."
 
 msgid "Could not find the user data after save. Maybe it has been deleted in the meantime."
 msgstr "Nelze najít uživatelská data po uložení. Možná byla mezitím odstraněna."
@@ -5653,8 +5944,20 @@ msgstr "V databázi nebyl nalezen žádný administrátor."
 msgid "The `{0}` configuration must be a valid non-empty string."
 msgstr "Konfigurace `{0}` musí být platný neprázdný řetězec."
 
+msgid "HTTP method override is not allowed."
+msgstr "Přepsání HTTP metody není povoleno."
+
+msgid "The registration source is not valid."
+msgstr "Zdroj registrace není platný."
+
+msgid "A register token is expected."
+msgstr "Očekává se registrační token."
+
 msgid "Invalid expiry time {0}."
 msgstr "Neplatný čas expirace {0}."
+
+msgid "The secret must be encrypted for the recipient user."
+msgstr "Tajemství musí být zašifrováno pro příjemce uživatele."
 
 msgid "The user role ID must not be of the guest role."
 msgstr "ID uživatelské role nesmí patřit roli hosta."
@@ -5682,6 +5985,9 @@ msgstr "Soubor je vyžadován."
 
 msgid "The file should not be empty"
 msgstr "Soubor by neměl být prázdný"
+
+msgid "The file should be a valid uploaded file."
+msgstr "Soubor by měl být platný nahraný soubor."
 
 msgid "The file mime type should be one of the following: {0}."
 msgstr "Mime typ souboru by měl být jedním z následujících: {0}."
@@ -6085,6 +6391,39 @@ msgstr "Uživatel by neměl být jediným správcem skupiny (skupin), předejte 
 msgid "Could not delete the user {0}, please try again later."
 msgstr "Uživatele {0} se nepodařilo odstranit, zkuste to prosím později."
 
+msgid "The credential type should not be empty."
+msgstr "Typ přihlašovacího údaje by neměl být prázdný."
+
+msgid "The credential type length should be maximum {0} characters."
+msgstr "Délka typu přihlašovacího údaje by měla být maximálně {0} znaků."
+
+msgid "The credential type must be \"{0}\"."
+msgstr "Typ přihlašovacího údaje musí být \"{0}\"."
+
+msgid "The credential id should be a valid ASCII string."
+msgstr "ID přihlašovacího údaje by mělo být platný ASCII řetězec."
+
+msgid "The credential id length should be maximum {0} characters."
+msgstr "Délka ID přihlašovacího údaje by měla být maximálně {0} znaků."
+
+msgid "A credential data is required."
+msgstr "Data přihlašovacího údaje jsou povinná."
+
+msgid "The credential data should not be empty."
+msgstr "Data přihlašovacího údaje by neměla být prázdná."
+
+msgid "The credential data should be a valid WebAuthn credential record."
+msgstr "Data přihlašovacího údaje by měla být platný záznam přihlašovacího údaje WebAuthn."
+
+msgid "The sign count should be a non-negative integer."
+msgstr "Počet podpisů by měl být nezáporné celé číslo."
+
+msgid "A sign count is required."
+msgstr "Počet podpisů je povinný."
+
+msgid "This credential is already registered."
+msgstr "Tento přihlašovací údaj je již registrován."
+
 msgid "The armored key should be a valid ASCII-armored OpenPGP key."
 msgstr "Klíč ve formátu ASCII-armored by měl být platný OpenPGP klíč."
 
@@ -6226,9 +6565,6 @@ msgstr "{0} sdílel(a) zdroj {1}"
 msgid "{0} shared a resource"
 msgstr "{0} sdílel(a) zdroj"
 
-msgid "Your account has been suspended"
-msgstr "Váš účet byl pozastaven"
-
 msgid "{0}'s admin role has been revoked"
 msgstr "Role administrátora uživatele {0} byla odebrána"
 
@@ -6246,9 +6582,6 @@ msgstr "{0} smazal(a) administrátora {1}"
 
 msgid "{0} deleted user {1}"
 msgstr "{0} odstranil(a) uživatele {1}"
-
-msgid "{0} has been suspended"
-msgstr "{0} byl pozastaven"
 
 msgid "Your role has been updated"
 msgstr "Vaše role byla aktualizována"
@@ -6541,6 +6874,15 @@ msgstr "App.fullBaseUrl není nastaveno na HTTPS."
 msgid "Check App.fullBaseUrl url scheme in {0}."
 msgstr "Zkontrolujte schéma URL App.fullBaseUrl v {0}."
 
+msgid "Proxy support is disabled or trusted proxies are set."
+msgstr "Podpora proxy je vypnuta nebo jsou nastaveny důvěryhodné proxy."
+
+msgid "Proxy support is enabled but no valid trusted proxies are set. The client IP is REMOTE_ADDR (load balancer IP) instead of the X-Forwarded-For header IP (user real IP)."
+msgstr "Podpora proxy je zapnuta, ale nejsou nastaveny žádné platné důvěryhodné proxy. IP klienta je REMOTE_ADDR (IP load balanceru) namísto IP z hlavičky X-Forwarded-For (skutečná IP uživatele)."
+
+msgid "Set the IP addresses of your proxies in passbolt.security.proxies.trustedProxies in {0} or in the PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES environment variable."
+msgstr "Nastavte IP adresy svých proxy v passbolt.security.proxies.trustedProxies v {0} nebo v proměnné prostředí PASSBOLT_SECURITY_PROXIES_TRUSTED_PROXIES."
+
 msgid "The application config file is present"
 msgstr "Konfigurační soubor aplikace je přítomen"
 
@@ -6582,6 +6924,30 @@ msgstr "Režim ladění je zapnutý."
 
 msgid "Set debug to false in {0}"
 msgstr "Nastavte debug na false v {0}"
+
+msgid "The healthcheck exclusion configuration is valid."
+msgstr "Konfigurace vyloučení healthchecku je platná."
+
+msgid "The healthcheck exclusion setting {0} is not a valid list of healthcheck names."
+msgstr "Nastavení vyloučení healthchecku {0} není platný seznam názvů healthchecků."
+
+msgid "The healthcheck exclusion configuration contains values matching no healthcheck on this instance."
+msgstr "Konfigurace vyloučení healthchecku obsahuje hodnoty, které neodpovídají žádnému healthchecku na této instanci."
+
+msgid "Check the healthcheck exclusion settings in {0}."
+msgstr "Zkontrolujte nastavení vyloučení healthchecku v {0}."
+
+msgid "Or set the {0} and {1} environment variables."
+msgstr "Nebo nastavte proměnné prostředí {0} a {1}."
+
+msgid "The value must be a string of names separated by spaces, or an array of names. {0} is not valid."
+msgstr "Hodnota musí být řetězec názvů oddělených mezerami nebo pole názvů. {0} není platná hodnota."
+
+msgid "The value must be a valid key. {0} not valid."
+msgstr "Hodnota musí být platný klíč. {0} není platná hodnota."
+
+msgid "The value must be a valid domain. {0} not valid."
+msgstr "Hodnota musí být platná doména. {0} není platná hodnota."
 
 msgid "Full base url is set to {0}"
 msgstr "Úplná základní URL je nastavena na {0}"
@@ -6982,6 +7348,12 @@ msgstr "JWT ověřování"
 msgid "SSL Certificate"
 msgstr "SSL certifikát"
 
+msgid "Multi-factor authentication"
+msgstr "Vícefaktorové ověření"
+
+msgid "Email queue"
+msgstr "Fronta e-mailů"
+
 msgid "The {0} plugin is enabled."
 msgstr "Plugin {0} je povolen."
 
@@ -7120,6 +7492,24 @@ msgstr "Validace profilu {0} selhala. {1}"
 msgid "Validation success for profile {0}"
 msgstr "Ověření profilu {0} bylo úspěšné"
 
+msgid "The maximum number of deleted groups for this organization has been reached."
+msgstr "Bylo dosaženo maximálního počtu odstraněných skupin pro tuto organizaci."
+
+msgid "The maximum number of deleted resources for this organization has been reached."
+msgstr "Bylo dosaženo maximálního počtu odstraněných záznamů pro tuto organizaci."
+
+msgid "The maximum number of deleted users for this organization has been reached."
+msgstr "Bylo dosaženo maximálního počtu odstraněných uživatelů pro tuto organizaci."
+
+msgid "The maximum number of groups for this organization has been reached."
+msgstr "Bylo dosaženo maximálního počtu skupin pro tuto organizaci."
+
+msgid "The maximum number of resources for this organization has been reached."
+msgstr "Bylo dosaženo maximálního počtu záznamů pro tuto organizaci."
+
+msgid "The maximum number of users for this organization has been reached."
+msgstr "Bylo dosaženo maximálního počtu uživatelů pro tuto organizaci."
+
 msgid "Could not validate resource data."
 msgstr "Nepodařilo se ověřit data zdrojů."
 
@@ -7201,6 +7591,12 @@ msgstr "Validace tajného údaje {0} selhala. {1}"
 msgid "Validation success for secret {0}"
 msgstr "Ověření tajného údaje {0} bylo úspěšné"
 
+msgid "Secret {0} is encrypted for its recipient."
+msgstr "Tajemství {0} je zašifrováno pro svého příjemce."
+
+msgid "Secret {0} (resource {1}, user {2}) is not encrypted for the user's current OpenPGP key."
+msgstr "Tajemství {0} (záznam {1}, uživatel {2}) není zašifrováno pro aktuální OpenPGP klíč uživatele."
+
 msgid "The secrets of all the users having access to the resource are required."
 msgstr "Jsou vyžadovány tajné údaje všech uživatelů s přístupem k tomuto zdroji."
 
@@ -7218,6 +7614,9 @@ msgstr "Poskytnutý klíč nepatří danému uživateli."
 
 msgid "The user does not exist or is not active or is disabled."
 msgstr "Uživatel neexistuje, není aktivní nebo je deaktivován."
+
+msgid "The setup must be completed before getting the registration origin."
+msgstr "Než získáte původ registrace, musí být dokončeno nastavení."
 
 msgid "The user does not exist, is already active or has been deleted."
 msgstr "Uživatel neexistuje, je již aktivní nebo byl odstraněn."
@@ -7246,6 +7645,12 @@ msgstr "Nejprve se prosím zaregistrujte a dokončete nastavení."
 msgid "This user has been disabled."
 msgstr "Tento uživatel byl deaktivován."
 
+msgid "The user cannot be deleted."
+msgstr "Uživatele nelze odstranit."
+
+msgid "The groups users identifiers must be valid UUID."
+msgstr "Identifikátory uživatelů skupin musí být platné UUID."
+
 msgid "The username {0} is a duplicate."
 msgstr "Uživatelské jméno {0} je duplicitní."
 
@@ -7257,6 +7662,12 @@ msgstr "Ověření uživatele {0} bylo úspěšné"
 
 msgid "The directory {0} cannot be deleted"
 msgstr "Adresář {0} nelze odstranit"
+
+msgid "The batch size should be greater than 0."
+msgstr "Velikost dávky musí být větší než 0."
+
+msgid "The query to process in batches should not have an {0} clause."
+msgstr "Dotaz, který se má zpracovat v dávkách, by neměl mít klauzuli {0}."
 
 msgid "The key {0} cannot be used to encrypt."
 msgstr "Klíč {0} nelze použít k šifrování."
@@ -7326,6 +7737,15 @@ msgstr "Toto není platný OpenPGP armored marker."
 
 msgid "The key {0} was not found in the keyring"
 msgstr "Klíč {0} nebyl nalezen v klíčence"
+
+msgid "Passkeys require a valid full base URL to be configured."
+msgstr "Passkeys vyžadují, aby byla nakonfigurována platná úplná základní adresa URL."
+
+msgid "Passkeys require Passbolt to be reached through a domain name, not an IP address."
+msgstr "Passkeys vyžadují, aby byl Passbolt dostupný prostřednictvím názvu domény, nikoli IP adresy."
+
+msgid "Passkeys require Passbolt to be reached through a valid domain name."
+msgstr "Passkeys vyžadují, aby byl Passbolt dostupný prostřednictvím platného názvu domény."
 
 msgid "Error"
 msgstr "Chyba"
@@ -7399,9 +7819,6 @@ msgstr "Účet pozastaven"
 msgid "Your account has been suspended."
 msgstr "Váš účet byl pozastaven."
 
-msgid "You are not able to sign in to passbolt and receive email notifications."
-msgstr "Nemůžete se přihlásit do passboltu ani přijímat e-mailová oznámení."
-
 msgid "Other users can still share resources with you and add you to a group."
 msgstr "Ostatní uživatelé vám mohou stále sdílet zdroje a přidávat vás do skupin."
 
@@ -7444,9 +7861,6 @@ msgstr "Uživatel pozastaven"
 msgid "The user {0} has been suspended."
 msgstr "Uživatel {0} byl pozastaven."
 
-msgid "This user will not be able to sign in to passbolt and receive email notifications."
-msgstr "Tento uživatel se nebude moci přihlásit do passboltu ani přijímat e-mailová oznámení."
-
 msgid "Other users can share resources and add this user to a group."
 msgstr "Ostatní uživatelé mohou sdílet zdroje a přidávat tohoto uživatele do skupin."
 
@@ -7465,11 +7879,20 @@ msgstr "{0} právě aktivoval(a) svůj účet v passboltu!"
 msgid "The user is now active on passbolt and you can share passwords with them."
 msgstr "Uživatel je nyní aktivní v passboltu a můžete s ním sdílet hesla."
 
-msgid "This user was invited by you {0}."
-msgstr "Tento uživatel byl pozván vámi {0}."
+msgid "This user was invited by the users directory synchronization (LDAP)."
+msgstr "Tento uživatel byl pozván synchronizací adresáře uživatelů (LDAP)."
+
+msgid "This user was invited by SCIM provisioning."
+msgstr "Tento uživatel byl pozván zřizováním SCIM."
+
+msgid "This user was invited from the command line."
+msgstr "Tento uživatel byl pozván z příkazového řádku."
 
 msgid "This user signed up themselves, since the public registration is enabled."
 msgstr "Tento uživatel se zaregistroval sám, protože je povolena veřejná registrace."
+
+msgid "This user was invited by you {0}."
+msgstr "Tento uživatel byl pozván vámi {0}."
 
 msgid "This user was invited by {0} {1}."
 msgstr "Tento uživatel byl pozván {0} {1}."

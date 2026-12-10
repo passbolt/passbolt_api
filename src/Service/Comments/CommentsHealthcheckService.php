@@ -50,12 +50,11 @@ class CommentsHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\Comment> $records */
-        $records = $this->table->find()->all();
+        $query = $this->table->find();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-        }
+        $this->processInBatches($query, function (Comment $comment): void {
+            $this->canValidate($comment);
+        });
 
         return $this->getHealthchecks();
     }

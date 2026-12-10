@@ -18,8 +18,10 @@ declare(strict_types=1);
 namespace Passbolt\Scim\Test\TestCase\Service;
 
 use App\Service\OpenPGP\OpenPGPCommonServerOperationsTrait;
+use App\Test\Factory\UserFactory;
 use App\Test\Lib\AppTestCase;
 use App\Utility\OpenPGP\OpenPGPBackendFactory;
+use App\Utility\UuidFactory;
 use Passbolt\Scim\Model\Dto\ScimSettingsDto;
 use Passbolt\Scim\Service\ScimGetSettingsService;
 use Passbolt\Scim\Test\Factory\ScimSettingFactory;
@@ -48,7 +50,7 @@ class ScimGetSettingsServiceTest extends AppTestCase
         unset($this->service);
     }
 
-    public function testGetSettingsDecryptedValue()
+    public function testScimGetSettingsService_GetSettingsDecryptedValue_Success(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -65,7 +67,7 @@ class ScimGetSettingsServiceTest extends AppTestCase
         $this->assertSame($data, $value);
     }
 
-    public function testGetSettings()
+    public function testScimGetSettingsService_GetSettings_Success(): void
     {
         /** @var \Passbolt\Scim\Model\Entity\ScimSetting $scimSettings */
         $scimSettings = ScimSettingFactory::make()->default()->persist();
@@ -78,5 +80,52 @@ class ScimGetSettingsServiceTest extends AppTestCase
         $this->assertSame($data['setting_id'], $settingsFilteredArray['setting_id']);
         $this->assertSame($data['scim_user_id'], $settingsFilteredArray['scim_user_id']);
         $this->assertStringContainsString('/scim/v2/' . $data['setting_id'], $settingsFilteredArray['base_api_endpoint']);
+    }
+
+    public function testScimGetSettingsService_GetSettings_Success_DeletedScimUser(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make(['deleted' => true])->admin()->persist();
+        ScimSettingFactory::make()->default(['scim_user_id' => $user->id])->persist();
+
+        $settings = $this->service->getSettings();
+
+        $this->assertInstanceOf(ScimSettingsDto::class, $settings);
+        $this->assertSame($user->id, $settings->toArray()['scim_user_id']);
+    }
+
+    public function testScimGetSettingsService_GetSettings_Success_InactiveScimUser(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->admin()->inactive()->persist();
+        ScimSettingFactory::make()->default(['scim_user_id' => $user->id])->persist();
+
+        $settings = $this->service->getSettings();
+
+        $this->assertInstanceOf(ScimSettingsDto::class, $settings);
+        $this->assertSame($user->id, $settings->toArray()['scim_user_id']);
+    }
+
+    public function testScimGetSettingsService_GetSettings_Success_DisabledScimUser(): void
+    {
+        /** @var \App\Model\Entity\User $user */
+        $user = UserFactory::make()->admin()->disabled()->persist();
+        ScimSettingFactory::make()->default(['scim_user_id' => $user->id])->persist();
+
+        $settings = $this->service->getSettings();
+
+        $this->assertInstanceOf(ScimSettingsDto::class, $settings);
+        $this->assertSame($user->id, $settings->toArray()['scim_user_id']);
+    }
+
+    public function testScimGetSettingsService_GetSettings_Success_NonExistingScimUser(): void
+    {
+        $scimUserId = UuidFactory::uuid();
+        ScimSettingFactory::make()->default(['scim_user_id' => $scimUserId])->persist();
+
+        $settings = $this->service->getSettings();
+
+        $this->assertInstanceOf(ScimSettingsDto::class, $settings);
+        $this->assertSame($scimUserId, $settings->toArray()['scim_user_id']);
     }
 }

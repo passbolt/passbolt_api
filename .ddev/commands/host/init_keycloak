@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+## Description: Create the keycloak database and user
+## Usage: init_keycloak
+## Example: "ddev init_keycloak"
+## DBTypes: mysql,mariadb,postgres
+## ExecRaw: true
+
+set -eo pipefail
+
+ddev create_keycloak_db

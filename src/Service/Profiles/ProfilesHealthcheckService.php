@@ -50,12 +50,11 @@ class ProfilesHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\Profile> $records */
-        $records = $this->table->find()->all();
+        $query = $this->table->find();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-        }
+        $this->processInBatches($query, function (Profile $profile): void {
+            $this->canValidate($profile);
+        });
 
         return $this->getHealthchecks();
     }

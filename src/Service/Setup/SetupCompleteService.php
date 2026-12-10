@@ -19,6 +19,7 @@ namespace App\Service\Setup;
 
 use App\Error\Exception\CustomValidationException;
 use App\Error\Exception\ValidationException;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\AuthenticationToken;
 use App\Model\Entity\User;
 use App\Service\OpenPGP\PublicKeyCanEncryptCheckService;
@@ -32,6 +33,11 @@ use Cake\Log\Log;
 
 class SetupCompleteService extends AbstractCompleteService implements SetupCompleteServiceInterface
 {
+    /**
+     * @var \App\Model\Dto\RegistrationOriginDto|null
+     */
+    protected ?RegistrationOriginDto $registrationOrigin = null;
+
     /**
      * Setup completion
      * Save the user gpg public key and set the account to active
@@ -101,10 +107,24 @@ class SetupCompleteService extends AbstractCompleteService implements SetupCompl
         // Consume atomically before the user save so a losing concurrent request never reaches persistence.
         $this->consumeTokenOrFail($token);
 
+        $this->registrationOrigin = RegistrationOriginDto::createFromRegisterToken($token);
+
         $user->active = true;
         $user->gpgkey = $gpgkey;
 
         return $user;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getRegistrationOrigin(): RegistrationOriginDto
+    {
+        if (!isset($this->registrationOrigin)) {
+            throw new InternalErrorException(__('The setup must be completed before getting the registration origin.'));
+        }
+
+        return $this->registrationOrigin;
     }
 
     /**
