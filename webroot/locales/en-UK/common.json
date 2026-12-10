@@ -75,6 +75,7 @@
   "<0></0>": "<0></0>",
   "<0>Error: </0>Decryption failed": "<0>Error: </0>Decryption failed",
   "<0>Unable to reach the server</0>, you are not connected to the network.": "<0>Unable to reach the server</0>, you are not connected to the network.",
+  "<0>Warning: </0> Export of passkeys are not yet supported.": "<0>Warning: </0> Export of passkeys are not yet supported.",
   "<0>Warning:</0> All users will be logged out during the downgrade. This process may take a few minutes.": "<0>Warning:</0> All users will be logged out during the downgrade. This process may take a few minutes.",
   "<0>Warning:</0> Suspension is scheduled for the {{suspendedDate}}": "<0>Warning:</0> Suspension is scheduled for the {{suspendedDate}}",
   "<0>Warning</0>: A passkey for this account is already saved in Passbolt.": "<0>Warning</0>: A passkey for this account is already saved in Passbolt.",
