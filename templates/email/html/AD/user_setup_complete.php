@@ -14,6 +14,7 @@
  * @see           AdminUserSetupCompleteEmailRedactor
  */
 
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\User;
 use App\Utility\Purifier;
 use App\View\Helper\AvatarHelper;
@@ -26,12 +27,14 @@ if (PHP_SAPI === 'cli') {
 $user = $body['user'];
 /** @var User $user */
 $admin = $body['admin'];
-/** @var User $invitedBy */
-$invitedBy = $body['invitedBy'];
-/** @var string $invitedWhen */
-$invitedWhen = $body['invitedWhen'];
+/** @var User|null $invitedBy */
+$invitedBy = $body['invitedBy'] ?? null;
+/** @var string|null $invitedWhen */
+$invitedWhen = $body['invitedWhen'] ?? null;
 /** @var bool $invitedByYou */
 $invitedByYou = $body['invitedByYou'];
+/** @var string|null $registrationSource */
+$registrationSource = $body['registrationSource'] ?? null;
 /** @var bool $missingMetadataKey */
 $missingMetadataKey = $body['missingMetadataKey'];
 
@@ -49,11 +52,17 @@ echo $this->element('Email/module/avatar', [
 
 $text = ' ' . __('The user is now active on passbolt and you can share passwords with them.');
 $text .= ' ';
-if ($invitedByYou) {
-    $text .= __('This user was invited by you {0}.', $invitedWhen);
-} else if ($user['username'] === $invitedBy['username']) {
+if ($registrationSource === RegistrationOriginDto::SOURCE_DIRECTORY_SYNC) {
+    $text .= __('This user was invited by the users directory synchronization (LDAP).');
+} else if ($registrationSource === RegistrationOriginDto::SOURCE_SCIM) {
+    $text .= __('This user was invited by SCIM provisioning.');
+} else if ($registrationSource === RegistrationOriginDto::SOURCE_CLI) {
+    $text .= __('This user was invited from the command line.');
+} else if ($registrationSource === RegistrationOriginDto::SOURCE_SELF_REGISTRATION) {
     $text .= __('This user signed up themselves, since the public registration is enabled.');
-} else {
+} else if ($invitedByYou) {
+    $text .= __('This user was invited by you {0}.', $invitedWhen);
+} else if (isset($invitedBy) && $user['username'] !== $invitedBy['username']) {
     $text .= __('This user was invited by {0} {1}.', Purifier::clean($invitedBy['profile']['first_name']), $invitedWhen);
 }
 $text .= '<br/>';

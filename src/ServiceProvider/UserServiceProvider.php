@@ -17,10 +17,12 @@ declare(strict_types=1);
 
 namespace App\ServiceProvider;
 
+use App\Service\Resources\ResourcesExpireResourcesServiceInterface;
 use App\Service\Users\UserRecoverService;
 use App\Service\Users\UserRecoverServiceInterface;
 use App\Service\Users\UserRegisterService;
 use App\Service\Users\UserRegisterServiceInterface;
+use App\Service\Users\UsersDeleteService;
 use Cake\Core\ContainerInterface;
 use Cake\Core\ServiceProvider;
 use Cake\Http\ServerRequest;
@@ -34,6 +36,7 @@ class UserServiceProvider extends ServiceProvider
         UserRegisterServiceInterface::class,
         UserRecoverServiceInterface::class,
         FilesystemAdapter::class,
+        UsersDeleteService::class,
     ];
 
     /**
@@ -51,5 +54,7 @@ class UserServiceProvider extends ServiceProvider
         $container
             ->add(FilesystemAdapter::class, LocalFilesystemAdapter::class)
             ->addArgument(TMP . 'avatars');
+        $container->add(UsersDeleteService::class)
+            ->addArgument(ResourcesExpireResourcesServiceInterface::class);
     }
 }

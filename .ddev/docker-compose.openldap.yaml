@@ -2,7 +2,7 @@
 services:
     openldap:
         container_name: ddev-${DDEV_SITENAME}-openldap
-        image: osixia/openldap:latest@sha256:3f68751292b43564a2586fc29fb7337573e2dad692b92d4e78e49ad5c22e567b
+        image: osixia/openldap:latest@sha256:b804ae8b3f3e50be7315916e929ad7b21897a2f7eb3a482096967f509c61d264
         command: --copy-service # needed to copy init file
         labels:
             com.ddev.site-name: ${DDEV_SITENAME}

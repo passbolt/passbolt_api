@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace App\Test\TestCase\Command;
 
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\Role;
 use App\Test\Factory\AuthenticationTokenFactory;
 use App\Test\Factory\RoleFactory;
@@ -100,7 +101,9 @@ class RegisterUserCommandTest extends AppTestCase
         $this->assertExitSuccess();
         $this->assertSame(1 + $withAdmin, UserFactory::count());
         $this->assertEmailQueueCount(1);
-        $token = AuthenticationTokenFactory::firstOrFail()->token;
+        $authenticationToken = AuthenticationTokenFactory::firstOrFail();
+        $this->assertSame(RegistrationOriginDto::SOURCE_CLI, $authenticationToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY));
+        $token = $authenticationToken->token;
         $user = UserFactory::firstOrFail(['role_id' => $role->id]);
         $url = '/app-base/setup/start/' . $user->id . '/' . $token;
         $this->assertEmailInBatchContains($url, $username);

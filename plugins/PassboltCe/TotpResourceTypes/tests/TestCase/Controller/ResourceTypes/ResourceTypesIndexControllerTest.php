@@ -36,6 +36,7 @@ class ResourceTypesIndexControllerTest extends AppIntegrationTestCase
         parent::setUp();
         $this->enableFeaturePlugin(TotpResourceTypesPlugin::class);
         $this->enableFeaturePlugin(ResourceTypesPlugin::class);
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
     }
 
     public function testResourceTypesIndex_Success_WithTotpResourceTypes()
@@ -48,7 +49,7 @@ class ResourceTypesIndexControllerTest extends AppIntegrationTestCase
 
         $this->assertSuccess();
         $this->assertGreaterThan(1, count($this->_responseJsonBody));
-        $this->assertCount(6, $this->_responseJsonBody);
+        $this->assertCount(7, $this->_responseJsonBody);
     }
 
     public function testResourceTypesIndex_Success_WithoutTotpResourceTypes()
@@ -64,7 +65,7 @@ class ResourceTypesIndexControllerTest extends AppIntegrationTestCase
         $this->assertSuccess();
         $this->assertGreaterThan(1, count($this->_responseJsonBody));
         $this->assertResourceTypeAttributes($this->_responseJsonBody[0]);
-        $this->assertCount(4, $this->_responseJsonBody);
+        $this->assertCount(5, $this->_responseJsonBody);
     }
 
     public function testResourceTypesIndex_ResourceTypesPlugin_Disabled()

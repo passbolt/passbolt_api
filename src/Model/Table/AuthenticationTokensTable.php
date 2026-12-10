@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Error\Exception\ValidationException;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\AuthenticationToken;
 use App\Model\Rule\IsNotSoftDeletedRule;
 use App\Utility\AuthToken\AuthTokenExpiry;
@@ -259,6 +260,31 @@ class AuthenticationTokensTable extends Table
         });
 
         return $token;
+    }
+
+    /**
+     * Registration origin of the user's newest register token, active or not.
+     *
+     * @param string $userId uuid of the user
+     * @return \App\Model\Dto\RegistrationOriginDto|null null if the user has no register token
+     */
+    public function findRegistrationOrigin(string $userId): ?RegistrationOriginDto
+    {
+        /** @var \App\Model\Entity\AuthenticationToken|null $registerToken */
+        $registerToken = $this->find()
+            ->select(['type', 'data', 'created'])
+            ->where([
+                'user_id' => $userId,
+                'type' => AuthenticationToken::TYPE_REGISTER,
+            ])
+            ->orderByDesc('created')
+            ->first();
+
+        if (!isset($registerToken)) {
+            return null;
+        }
+
+        return RegistrationOriginDto::createFromRegisterToken($registerToken);
     }
 
     /**

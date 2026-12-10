@@ -18,12 +18,14 @@ declare(strict_types=1);
 namespace Passbolt\Metadata\Test\TestCase\Notification\Email\Redactor;
 
 use App\Controller\Setup\SetupCompleteController;
+use App\Model\Dto\RegistrationOriginDto;
 use App\Notification\Email\Redactor\AdminUserSetupCompleteEmailRedactor;
 use App\Test\Factory\UserFactory;
 use App\Test\Lib\AppTestCaseV5;
 use App\Test\Lib\Model\EmailQueueTrait;
 use Cake\Core\Configure;
 use Cake\Event\Event;
+use Cake\I18n\DateTime;
 use Passbolt\Metadata\Test\Factory\MetadataKeysSettingsFactory;
 
 /**
@@ -65,7 +67,8 @@ class AdminUserSetupCompleteEmailRedactorTest extends AppTestCaseV5
         $user = UserFactory::make()->user()->active()->persist();
 
         $event = new Event(SetupCompleteController::COMPLETE_SUCCESS_EVENT_NAME);
-        $event->setData(['user' => $user, 'data' => []]);
+        $registrationOrigin = new RegistrationOriginDto(null, null, DateTime::now());
+        $event->setData(['user' => $user, 'registrationOrigin' => $registrationOrigin, 'data' => []]);
         $emailCollection = $this->sut->onSubscribedEvent($event);
 
         $email = $emailCollection->getEmails()[0];
@@ -81,7 +84,8 @@ class AdminUserSetupCompleteEmailRedactorTest extends AppTestCaseV5
         $user = UserFactory::make()->user()->active()->persist();
 
         $event = new Event(SetupCompleteController::COMPLETE_SUCCESS_EVENT_NAME);
-        $event->setData(['user' => $user, 'data' => []]);
+        $registrationOrigin = new RegistrationOriginDto(null, null, DateTime::now());
+        $event->setData(['user' => $user, 'registrationOrigin' => $registrationOrigin, 'data' => []]);
         $emailCollection = $this->sut->onSubscribedEvent($event);
 
         $email = $emailCollection->getEmails()[0];

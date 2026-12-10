@@ -31,13 +31,27 @@ class NumericCountAwarePaginator extends NumericPaginator
      */
     protected function getCount(QueryInterface $query, array $data): ?int
     {
-        $limit = $data['options']['limit'] ?? null;
-        $maxLimit = ($data['options']['maxLimit'] ?? $data['defaults']['maxLimit']) ?? null;
-        if (is_null($limit) || $limit == $maxLimit) {
-            return $this->pagingParams['count'] ?? null;
+        $itemsCount = $this->pagingParams['count'] ?? null;
+        $isFirstPageHoldingAllItems = $this->isFirstPageHoldingAllItems($data, $itemsCount);
+        // Don't perform extra COUNT(*) query when first page is not full (i.e. there are no other pages, so items are the total)
+        if ($isFirstPageHoldingAllItems) {
+            return $itemsCount;
         }
         $query->applyOptions([self::IS_COUNTING => true]);
 
         return parent::getCount($query, $data);
+    }
+
+    /**
+     * @param array $data Paginator data.
+     * @param int $itemsCount Items on the current page.
+     * @return bool
+     */
+    private function isFirstPageHoldingAllItems(array $data, int $itemsCount): bool
+    {
+        $page = $data['options']['page'] ?? null;
+        $limit = $data['options']['limit'] ?? null;
+
+        return $page === 1 && is_int($limit) && $itemsCount < $limit;
     }
 }

@@ -16,9 +16,11 @@ declare(strict_types=1);
  */
 namespace App\Test\TestCase\Controller\Setup;
 
+use App\Model\Dto\RegistrationOriginDto;
 use App\Model\Entity\AuthenticationToken;
 use App\Test\Factory\AuthenticationTokenFactory;
 use App\Test\Factory\GpgkeyFactory;
+use App\Test\Factory\RoleFactory;
 use App\Test\Factory\UserFactory;
 use App\Test\Lib\AppIntegrationTestCase;
 use App\Test\Lib\Model\EmailQueueTrait;
@@ -28,11 +30,14 @@ use Cake\Core\Configure;
 use Cake\ORM\TableRegistry;
 use Passbolt\Locale\Service\LocaleService;
 use Passbolt\Log\LogPlugin;
+use Passbolt\SelfRegistration\SelfRegistrationPlugin;
+use Passbolt\SelfRegistration\Test\Lib\SelfRegistrationTestTrait;
 use PHPUnit\Framework\Attributes\Group;
 
 class SetupCompleteControllerTest extends AppIntegrationTestCase
 {
     use EmailQueueTrait;
+    use SelfRegistrationTestTrait;
 
     /**
      * @group AN
@@ -593,5 +598,289 @@ class SetupCompleteControllerTest extends AppIntegrationTestCase
         ];
         $this->post($url, $data);
         $this->assertResponseCode(404);
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_RegistrationSourceCli(): void
+    {
+        $admin = UserFactory::make()->admin()->persist();
+        $t = AuthenticationTokenFactory::make()
+            ->active()
+            ->type(AuthenticationToken::TYPE_REGISTER)
+            ->data([RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY => RegistrationOriginDto::SOURCE_CLI])
+            ->with('Users', UserFactory::make()->user()->inactive())
+            ->persist();
+
+        $this->postSetupComplete($t->user_id, $t->token);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited from the command line.',
+            $admin->username,
+            template: 'AD/user_setup_complete',
+        );
+        $this->assertEmailInBatchNotContains('This user signed up themselves', $admin->username);
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_InvitedByAdmin(): void
+    {
+        $invitingAdmin = UserFactory::make()
+            ->admin()
+            ->with('Profiles', ['first_name' => 'Ada', 'last_name' => 'Lovelace'])
+            ->persist();
+        $otherAdmin = UserFactory::make()->admin()->persist();
+        RoleFactory::make()->guest()->persist();
+        RoleFactory::make()->user()->persist();
+
+        $this->logInAs($invitingAdmin);
+        $this->postJson('/users.json', [
+            'username' => 'borka@passbolt.com',
+            'profile' => ['first_name' => 'Borka', 'last_name' => 'Jerman Blažič'],
+        ]);
+        $this->assertSuccess();
+        $this->_session = [];
+
+        $userId = $this->_responseJsonBody->id;
+        /** @var \App\Model\Entity\AuthenticationToken $token */
+        $token = AuthenticationTokenFactory::find()
+            ->where(['user_id' => $userId, 'type' => AuthenticationToken::TYPE_REGISTER])
+            ->firstOrFail();
+        $this->assertSame(RegistrationOriginDto::SOURCE_MANUAL, $token->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY));
+        $this->assertSame($invitingAdmin->id, $token->getDataValue(RegistrationOriginDto::TOKEN_DATA_INVITED_BY_KEY));
+
+        $this->postSetupComplete($userId, $token->token);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited by you',
+            $invitingAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
+        $this->assertEmailInBatchContains(
+            'This user was invited by Ada',
+            $otherAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
+        foreach ([$invitingAdmin, $otherAdmin] as $admin) {
+            $this->assertStringNotContainsString(
+                'This user signed up themselves',
+                $this->renderEmail($admin->username, 'AD/user_setup_complete'),
+            );
+        }
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_InviteResentByAdmin_InvitedByAdmin(): void
+    {
+        $resendingAdmin = UserFactory::make()
+            ->admin()
+            ->with('Profiles', ['first_name' => 'Ada', 'last_name' => 'Lovelace'])
+            ->persist();
+        $otherAdmin = UserFactory::make()->admin()->persist();
+        $originalToken = $this->persistDirectorySyncRegisterToken();
+
+        $this->logInAs($resendingAdmin);
+        $resentToken = $this->resendInvite($originalToken);
+        $this->assertSame(RegistrationOriginDto::SOURCE_MANUAL, $resentToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY));
+        $this->assertSame($resendingAdmin->id, $resentToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_INVITED_BY_KEY));
+
+        $this->postSetupComplete($resentToken->user_id, $resentToken->token);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited by you',
+            $resendingAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
+        $this->assertEmailInBatchContains(
+            'This user was invited by Ada',
+            $otherAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
+        foreach ([$resendingAdmin, $otherAdmin] as $admin) {
+            $renderedEmail = $this->renderEmail($admin->username, 'AD/user_setup_complete');
+            $this->assertStringNotContainsString('This user was invited by the users directory', $renderedEmail);
+            $this->assertStringNotContainsString('This user signed up themselves', $renderedEmail);
+        }
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_InvitedByAdmin_InviteResentByOtherAdmin(): void
+    {
+        $invitingAdmin = UserFactory::make()
+            ->admin()
+            ->with('Profiles', ['first_name' => 'Ada', 'last_name' => 'Lovelace'])
+            ->persist();
+        $resendingAdmin = UserFactory::make()
+            ->admin()
+            ->with('Profiles', ['first_name' => 'Bob', 'last_name' => 'Kahn'])
+            ->persist();
+        RoleFactory::make()->guest()->persist();
+        RoleFactory::make()->user()->persist();
+
+        $this->logInAs($invitingAdmin);
+        $this->postJson('/users.json', [
+            'username' => 'borka@passbolt.com',
+            'profile' => ['first_name' => 'Borka', 'last_name' => 'Jerman Blažič'],
+        ]);
+        $this->assertSuccess();
+        $this->_session = [];
+        /** @var \App\Model\Entity\AuthenticationToken $originalToken */
+        $originalToken = AuthenticationTokenFactory::find()
+            ->where(['user_id' => $this->_responseJsonBody->id, 'type' => AuthenticationToken::TYPE_REGISTER])
+            ->firstOrFail();
+
+        $this->logInAs($resendingAdmin);
+        $resentToken = $this->resendInvite($originalToken);
+        $this->assertSame(RegistrationOriginDto::SOURCE_MANUAL, $resentToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY));
+        $this->assertSame($resendingAdmin->id, $resentToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_INVITED_BY_KEY));
+
+        $this->postSetupComplete($resentToken->user_id, $resentToken->token);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited by you',
+            $resendingAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
+        $this->assertEmailInBatchContains(
+            'This user was invited by Bob',
+            $invitingAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_InviteResentByAdmin_AdminDeleted(): void
+    {
+        $resendingAdmin = UserFactory::make()->admin()->persist();
+        $otherAdmin = UserFactory::make()->admin()->persist();
+        $originalToken = $this->persistDirectorySyncRegisterToken();
+
+        $this->logInAs($resendingAdmin);
+        $resentToken = $this->resendInvite($originalToken);
+        TableRegistry::getTableLocator()->get('Users')->updateAll(['deleted' => true], ['id' => $resendingAdmin->id]);
+
+        $this->postSetupComplete($resentToken->user_id, $resentToken->token);
+        $this->assertSuccess();
+
+        $this->assertAdminEmailHasNoRegistrationOrigin($otherAdmin->username);
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_InviteResentByUser_KeepsRegistrationSource(): void
+    {
+        $admin = UserFactory::make()->admin()->persist();
+        $originalToken = $this->persistDirectorySyncRegisterToken();
+
+        $resentToken = $this->resendInvite($originalToken);
+        $this->assertSame(
+            RegistrationOriginDto::SOURCE_DIRECTORY_SYNC,
+            $resentToken->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY),
+        );
+
+        $this->postSetupComplete($resentToken->user_id, $resentToken->token);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited by the users directory synchronization (LDAP).',
+            $admin->username,
+            template: 'AD/user_setup_complete',
+        );
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_NoRegistrationSource(): void
+    {
+        $admin = UserFactory::make()->admin()->persist();
+        $t = AuthenticationTokenFactory::make()
+            ->active()
+            ->type(AuthenticationToken::TYPE_REGISTER)
+            ->with('Users', UserFactory::make()->user()->inactive())
+            ->persist();
+        $this->assertNull($t->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY));
+
+        $this->postSetupComplete($t->user_id, $t->token);
+        $this->assertSuccess();
+
+        $this->assertAdminEmailHasNoRegistrationOrigin($admin->username);
+    }
+
+    public function testSetupCompleteController_Success_AdminEmail_SelfRegistration(): void
+    {
+        $this->enableFeaturePlugin(SelfRegistrationPlugin::class);
+        $this->setSelfRegistrationSettingsData();
+        $admin = UserFactory::make()->admin()->persist();
+        RoleFactory::make()->user()->persist();
+
+        $this->postJson('/users/register.json', [
+            'username' => 'borka@passbolt.com',
+            'profile' => ['first_name' => 'Borka', 'last_name' => 'Jerman Blažič'],
+        ]);
+        $this->assertSuccess();
+        $userId = $this->_responseJsonBody->id;
+
+        /** @var \App\Model\Entity\AuthenticationToken $token */
+        $token = AuthenticationTokenFactory::find()
+            ->where(['user_id' => $userId, 'type' => AuthenticationToken::TYPE_REGISTER])
+            ->firstOrFail();
+        $this->assertSame(
+            RegistrationOriginDto::SOURCE_SELF_REGISTRATION,
+            $token->getDataValue(RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY),
+        );
+
+        $this->postSetupComplete($userId, $token->token);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user signed up themselves, since the public registration is enabled.',
+            $admin->username,
+            template: 'AD/user_setup_complete',
+        );
+    }
+
+    private function assertAdminEmailHasNoRegistrationOrigin(string $adminUsername): void
+    {
+        $renderedEmail = $this->renderEmail($adminUsername, 'AD/user_setup_complete');
+        $this->assertStringContainsString('The user is now active on passbolt', $renderedEmail);
+        $this->assertStringNotContainsString('This user signed up themselves', $renderedEmail);
+        $this->assertStringNotContainsString('This user was invited by', $renderedEmail);
+        $this->assertStringNotContainsString('This user was invited from', $renderedEmail);
+    }
+
+    private function persistDirectorySyncRegisterToken(): AuthenticationToken
+    {
+        return AuthenticationTokenFactory::make()
+            ->active()
+            ->type(AuthenticationToken::TYPE_REGISTER)
+            ->data([
+                RegistrationOriginDto::TOKEN_DATA_SOURCE_KEY => RegistrationOriginDto::SOURCE_DIRECTORY_SYNC,
+            ])
+            ->with('Users', UserFactory::make()->user()->inactive())
+            ->persist();
+    }
+
+    /**
+     * Re-send the invite as the user logged in the session, or as a guest, then log out.
+     */
+    private function resendInvite(AuthenticationToken $originalToken): AuthenticationToken
+    {
+        $user = UserFactory::get($originalToken->user_id);
+        $this->postJson('/users/recover.json', ['username' => $user->username]);
+        $this->assertSuccess();
+        $this->_session = [];
+
+        /** @var \App\Model\Entity\AuthenticationToken $resentToken */
+        $resentToken = AuthenticationTokenFactory::find()
+            ->where([
+                'user_id' => $user->id,
+                'type' => AuthenticationToken::TYPE_REGISTER,
+                'token !=' => $originalToken->token,
+            ])
+            ->firstOrFail();
+
+        return $resentToken;
+    }
+
+    private function postSetupComplete(string $userId, string $token): void
+    {
+        $this->postJson('/setup/complete/' . $userId . '.json', [
+            'authentication_token' => ['token' => $token],
+            'gpgkey' => ['armored_key' => file_get_contents(FIXTURES . DS . 'Gpgkeys' . DS . 'ruth_public.key')],
+        ]);
     }
 }

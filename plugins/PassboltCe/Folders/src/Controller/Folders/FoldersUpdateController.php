@@ -20,7 +20,6 @@ namespace Passbolt\Folders\Controller\Folders;
 use App\Controller\AppController;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Validation\Validation;
-use Passbolt\Folders\Model\Behavior\FolderizableBehavior;
 use Passbolt\Folders\Service\Folders\FoldersUpdateService;
 use Passbolt\Metadata\Model\Dto\MetadataFolderDto;
 use Passbolt\Metadata\Service\Folders\MetadataFoldersRenderService;
@@ -70,7 +69,7 @@ class FoldersUpdateController extends AppController
         $folder = $foldersUpdateService->foldersTable
             ->findView($this->User->id(), $folder->id, $options)
             ->firstOrFail();
-        $folder = FolderizableBehavior::unsetPersonalPropertyIfNull($folder->toArray());
+        $folder = $folder->toArray();
         $folder = (new MetadataFoldersRenderService())->renderFolder($folder, $folderDto->isV5());
 
         $this->success(__('The folder has been updated successfully.'), $folder);

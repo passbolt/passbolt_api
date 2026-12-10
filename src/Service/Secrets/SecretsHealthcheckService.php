@@ -21,7 +21,6 @@ use App\Model\Table\SecretsTable;
 use App\Utility\Healthchecks\AbstractHealthcheckService;
 use App\Utility\Healthchecks\Healthcheck;
 use Cake\ORM\TableRegistry;
-use Cake\Utility\Hash;
 
 class SecretsHealthcheckService extends AbstractHealthcheckService
 {
@@ -56,20 +55,15 @@ class SecretsHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        $recordIds = $this->table->find()
-            ->all()
-            ->toArray();
-        $recordIds = Hash::extract($recordIds, '{n}.id');
+        $query = $this->table->find();
 
-        foreach ($recordIds as $id) {
-            $secret = $this->table->get($id);
+        $this->processInBatches($query, function (Secret $secret): void {
             $this->canValidate($secret);
-
             $isSoftDeleted = $secret->deleted !== null;
             if (!$isSoftDeleted) {
                 $this->isEncryptedForRecipient($secret);
             }
-        }
+        });
 
         // reset state to memory clean up
         SecretRecipientValidationService::reset();

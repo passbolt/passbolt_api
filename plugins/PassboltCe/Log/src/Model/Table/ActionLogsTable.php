@@ -78,6 +78,7 @@ class ActionLogsTable extends Table
         $this->hasMany('EntitiesHistory', [
             'foreignKey' => 'action_log_id',
             'className' => 'Passbolt/Log.EntitiesHistory',
+            'strategy' => 'select',
         ]);
     }
 

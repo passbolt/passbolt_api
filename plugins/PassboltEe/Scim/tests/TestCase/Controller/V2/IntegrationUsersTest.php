@@ -17,7 +17,10 @@ declare(strict_types=1);
 
 namespace Passbolt\Scim\Test\TestCase\Controller\V2;
 
+use App\Model\Entity\AuthenticationToken;
+use App\Test\Factory\AuthenticationTokenFactory;
 use App\Test\Factory\UserFactory;
+use App\Test\Lib\Model\EmailQueueTrait;
 use Passbolt\Scim\Model\Entity\ScimEntry;
 use Passbolt\Scim\Test\Factory\ScimEntryFactory;
 use Passbolt\Scim\Test\Utility\ScimApiIntegrationTestCase;
@@ -28,6 +31,7 @@ use Passbolt\Scim\Test\Utility\ScimApiIntegrationTestTrait;
  */
 class IntegrationUsersTest extends ScimApiIntegrationTestCase
 {
+    use EmailQueueTrait;
     use ScimApiIntegrationTestTrait;
 
     /**
@@ -78,6 +82,34 @@ class IntegrationUsersTest extends ScimApiIntegrationTestCase
         $this->assertSame($newEntry->foreign_key, $newUser->id);
         $this->assertSame($newUser->username, $userEmail);
         $this->assertFalse($newUser->active);
+    }
+
+    /**
+     * Test: a user created by SCIM completes their setup, the admins are told how the user was created
+     */
+    public function testCreate_UserAndEntryDontExistInPassbolt_SetupComplete_AdminEmail()
+    {
+        $scimAdmin = UserFactory::get($this->scimUserId);
+
+        $this->configScimAuth();
+        $this->post($this->getScimEndpoint('Users'), $this->getUserPostData());
+        $this->assertResponseCode(201);
+        $newUser = $this->getUserByUsername(self::USER_1_EMAIL);
+
+        $token = AuthenticationTokenFactory::find()
+            ->where(['user_id' => $newUser->id, 'type' => AuthenticationToken::TYPE_REGISTER, 'active' => true])
+            ->firstOrFail();
+        $this->postJson('/setup/complete/' . $newUser->id . '.json', [
+            'authentication_token' => ['token' => $token->get('token')],
+            'gpgkey' => ['armored_key' => file_get_contents(FIXTURES . DS . 'Gpgkeys' . DS . 'ruth_public.key')],
+        ]);
+        $this->assertSuccess();
+
+        $this->assertEmailInBatchContains(
+            'This user was invited by SCIM provisioning.',
+            $scimAdmin->username,
+            template: 'AD/user_setup_complete',
+        );
     }
 
     /**

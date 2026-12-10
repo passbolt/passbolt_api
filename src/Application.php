@@ -185,8 +185,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
     {
         parent::bootstrap();
 
-        $this->addCorePlugins()
-            ->addVendorPlugins();
+        $this->addCorePlugins();
 
         $this->initEdition();
         $this->initSolutionBootstrapper();
@@ -253,6 +252,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
      * - DebugKit if debug mode is on
      * - Migration plugin
      * - Authentication
+     * - EmailQueue
      *
      * @return $this
      */
@@ -265,19 +265,8 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
 
         return $this
             ->addPlugin(MigrationsPlugin::class)
-            ->addPlugin(AuthenticationPlugin::class);
-    }
-
-    /**
-     * Add vendor plugins
-     * - EmailQueue
-     * - ApiPagination
-     *
-     * @return $this
-     */
-    protected function addVendorPlugins()
-    {
-        return $this->addPlugin(EmailQueuePlugin::class);
+            ->addPlugin(AuthenticationPlugin::class)
+            ->addPlugin(EmailQueuePlugin::class);
     }
 
     /**

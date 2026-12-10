@@ -23,6 +23,7 @@ use Cake\Core\Configure;
 use Cake\Http\Response;
 use Cake\Http\ServerRequestFactory;
 use Cake\TestSuite\TestCase;
+use stdClass;
 
 /**
  * Test for HttpProxyMiddleware
@@ -101,7 +102,7 @@ class HttpProxyMiddlewareTest extends TestCase
             HttpProxyMiddleware::HTTP_HEADERS_WHITELIST,
             $response->getHeader(HttpProxyMiddleware::ACCESS_CONTROL_EXPOSE_HEADERS),
         );
-        $this->assertEquals($request->clientIp(), $realClientIP);
+        $this->assertEquals($request->clientIp(), $proxyIP);
         Configure::write(HttpProxyMiddleware::PASSBOLT_SECURITY_PROXIES_ACTIVE_CONFIG_NAME, false);
     }
 
@@ -140,7 +141,7 @@ class HttpProxyMiddlewareTest extends TestCase
                     'REMOTE_ADDR' => '192.168.1.4',
                 ], //request params
                 '192.168.1.2, 192.168.1.3', //trusted proxies configuration
-                '192.168.1.0', //real client IP (expected result)
+                '192.168.1.4', //REMOTE_ADDR, not a trusted proxy (expected result)
             ],
             [
                 [
@@ -153,7 +154,7 @@ class HttpProxyMiddlewareTest extends TestCase
                     '192.168.1.2',
                     '192.168.1.3',
                 ],
-                '192.168.1.0',
+                '192.168.1.4',
             ],
             [
                 [
@@ -167,7 +168,7 @@ class HttpProxyMiddlewareTest extends TestCase
                     '192.168.1.2',
                     '192.168.1.3',
                 ],
-                '192.168.1.3',
+                '192.168.1.4',
             ],
             [
                 [
@@ -182,7 +183,7 @@ class HttpProxyMiddlewareTest extends TestCase
                     '192.168.1.2',
                     '192.168.1.3',
                 ],
-                '192.168.1.1',
+                '192.168.1.4',
             ],
         ];
     }
@@ -217,6 +218,7 @@ class HttpProxyMiddlewareTest extends TestCase
             ['foo-bar,bar-baz'],
             ['\';'],
             [['🔥', '😎']],
+            [new stdClass()],
         ];
     }
 
@@ -242,7 +244,7 @@ class HttpProxyMiddlewareTest extends TestCase
             HttpProxyMiddleware::HTTP_HEADERS_WHITELIST,
             $response->getHeader(HttpProxyMiddleware::ACCESS_CONTROL_EXPOSE_HEADERS),
         );
-        $this->assertSame('192.168.1.3', $request->clientIp());
+        $this->assertSame('192.168.1.4', $request->clientIp());
     }
 
     public function testHttpProxyMiddleware_TrustedProxiesConfigurationDisabled(): void

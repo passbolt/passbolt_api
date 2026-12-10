@@ -1042,4 +1042,159 @@ class SlugDefinitionTest extends TestCase
         $result = SlugDefinition::v5PinCode();
         $this->assertEquals($expected, $result);
     }
+
+    public function testV5Passkey(): void
+    {
+        $base64url = '^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$';
+        $host = '(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?';
+        $username = [
+            'type' => 'string',
+            'maxLength' => 255,
+        ];
+        $rpId = [
+            'type' => 'string',
+            'minLength' => 1,
+            'maxLength' => 253,
+            'pattern' => '^' . $host . '$',
+        ];
+        $credentialId = [
+            'type' => 'string',
+            'minLength' => 22,
+            'maxLength' => 1364,
+            'pattern' => $base64url,
+        ];
+        $expected = json_encode([
+            'resource' => [
+                'type' => 'object',
+                'required' => ['name', 'username', 'passkey'],
+                'properties' => [
+                    'name' => [
+                        'type' => 'string',
+                        'maxLength' => 255,
+                    ],
+                    'username' => $username,
+                    'passkey' => [
+                        'type' => 'object',
+                        'required' => ['rp_id', 'credential_id', 'user_handle', 'prf_support'],
+                        'properties' => [
+                            'rp_id' => $rpId,
+                            'credential_id' => $credentialId,
+                            'user_handle' => [
+                                'type' => 'string',
+                                'minLength' => 2,
+                                'maxLength' => 86,
+                                'pattern' => $base64url,
+                            ],
+                            'prf_support' => [
+                                'type' => 'boolean',
+                            ],
+                        ],
+                    ],
+                    'uris' => [
+                        'type' => 'array',
+                        'items' => [
+                            'anyOf' => [
+                                ['type' => 'string', 'maxLength' => 1024],
+                                ['type' => 'null'],
+                            ],
+                        ],
+                        'maxItems' => 32,
+                    ],
+                    'description' => [
+                        'anyOf' => [
+                            ['type' => 'string', 'maxLength' => 10000],
+                            ['type' => 'null'],
+                        ],
+                    ],
+                    'icon' => [
+                        'type' => 'object',
+                        'required' => [],
+                        'properties' => [
+                            'type' => [
+                                'type' => 'string',
+                                'enum' => ['keepass-icon-set', 'passbolt-icon-set'],
+                            ],
+                            'value' => [
+                                'type' => 'integer',
+                                'minimum' => 0,
+                            ],
+                            'background_color' => [
+                                'anyOf' => [
+                                    [
+                                        'type' => 'string',
+                                        'pattern' => '^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$',
+                                    ],
+                                    ['type' => 'null'],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            'secret' => [
+                'type' => 'object',
+                'required' => ['object_type', 'resource_type_slug', 'username', 'passkey'],
+                'properties' => [
+                    'object_type' => [
+                        'type' => 'string',
+                        'enum' => ['PASSBOLT_SECRET_DATA'],
+                    ],
+                    'resource_type_slug' => [
+                        'type' => 'string',
+                        'enum' => ['v5-passkey'],
+                    ],
+                    'username' => $username,
+                    'passkey' => [
+                        'type' => 'object',
+                        'required' => ['rp_id', 'credential_id', 'algorithm', 'private_key'],
+                        'properties' => [
+                            'rp_id' => $rpId,
+                            'credential_id' => $credentialId,
+                            'algorithm' => [
+                                'type' => 'integer',
+                                'enum' => [-7],
+                            ],
+                            'private_key' => [
+                                'type' => 'string',
+                                'minLength' => 90,
+                                'maxLength' => 256,
+                                'pattern' => $base64url,
+                            ],
+                            'user_display_name' => [
+                                'anyOf' => [
+                                    ['type' => 'string', 'maxLength' => 255],
+                                    ['type' => 'null'],
+                                ],
+                            ],
+                            'hmac_credentials' => [
+                                'type' => 'object',
+                                'required' => ['algorithm', 'cred_with_uv', 'cred_without_uv'],
+                                'properties' => [
+                                    'algorithm' => [
+                                        'type' => 'string',
+                                        'enum' => ['hmac-sha256'],
+                                    ],
+                                    'cred_with_uv' => [
+                                        'type' => 'string',
+                                        'minLength' => 43,
+                                        'maxLength' => 43,
+                                        'pattern' => $base64url,
+                                    ],
+                                    'cred_without_uv' => [
+                                        'type' => 'string',
+                                        'minLength' => 43,
+                                        'maxLength' => 43,
+                                        'pattern' => $base64url,
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        $result = SlugDefinition::v5Passkey();
+        $this->assertEquals($expected, $result);
+    }
 }

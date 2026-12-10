@@ -28,6 +28,7 @@ use Passbolt\TestData\Command\Base\FoldersRelationsDataCommand;
 use Passbolt\TestData\Command\Base\GpgkeysDataCommand;
 use Passbolt\TestData\Command\Base\GroupsDataCommand as BaseGroupsDataCommand;
 use Passbolt\TestData\Command\Base\GroupsUsersDataCommand as BaseGroupsUsersDataCommand;
+use Passbolt\TestData\Command\Base\KeycloakSsoSettingsDataCommand;
 use Passbolt\TestData\Command\Base\LdapSettingsDataCommand;
 use Passbolt\TestData\Command\Base\PermissionsDataCommand as BasePermissionsDataCommand;
 use Passbolt\TestData\Command\Base\ProfilesDataCommand as BaseProfilesDataCommand;
@@ -142,6 +143,7 @@ return [
                         XssUsersDataCommand::class,
                         BaseProfilesDataCommand::class,
                         LdapSettingsDataCommand::class,
+                        KeycloakSsoSettingsDataCommand::class,
                         XssProfilesDataCommand::class,
                         AvatarsDataCommand::class,
                         GpgkeysDataCommand::class,

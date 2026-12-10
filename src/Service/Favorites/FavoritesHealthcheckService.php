@@ -50,12 +50,11 @@ class FavoritesHealthcheckService extends AbstractHealthcheckService
      */
     public function check(): array
     {
-        /** @var array<\App\Model\Entity\Favorite> $records */
-        $records = $this->table->find()->all();
+        $query = $this->table->find();
 
-        foreach ($records as $record) {
-            $this->canValidate($record);
-        }
+        $this->processInBatches($query, function (Favorite $favorite): void {
+            $this->canValidate($favorite);
+        });
 
         return $this->getHealthchecks();
     }

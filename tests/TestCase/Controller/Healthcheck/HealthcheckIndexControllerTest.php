@@ -95,6 +95,7 @@ class HealthcheckIndexControllerTest extends AppIntegrationTestCase
         $this->assertResponseContains('GPG Configuration');
         $this->assertResponseNotContains('JWT Authentication');
         $this->assertResponseContains('SSL Certificate');
+        $this->assertResponseContains('Email queue');
         $this->assertResponseOk();
     }
 
@@ -144,6 +145,7 @@ class HealthcheckIndexControllerTest extends AppIntegrationTestCase
                 'latestVersion' => null, // value mismatch - false
                 'schema' => true,
                 'robotsIndexDisabled' => true,
+                'trustedProxiesDefined' => true,
                 'sslForce' => false,
                 'sslFullBaseUrl' => ($https !== false),
                 'configPath' => CONFIG . 'passbolt.php',
@@ -229,6 +231,9 @@ class HealthcheckIndexControllerTest extends AppIntegrationTestCase
                 'source' => 'env variables',
                 'isInDb' => false,
                 'customSslOptions' => true,
+            ],
+            'email-queue' => [
+                'emailQueueCronStatus' => true,
             ],
             'metadata' => [
                 'canDecryptMetadataPrivateKey' => true,

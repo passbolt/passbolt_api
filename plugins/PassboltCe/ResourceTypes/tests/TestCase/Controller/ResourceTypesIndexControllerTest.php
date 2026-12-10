@@ -20,6 +20,8 @@ namespace Passbolt\ResourceTypes\Test\TestCase\Controller;
 use App\Test\Factory\ResourceFactory;
 use App\Test\Lib\AppIntegrationTestCaseV5;
 use Cake\Core\Configure;
+use Cake\Utility\Hash;
+use Passbolt\ResourceTypes\Model\Entity\ResourceType;
 use Passbolt\ResourceTypes\ResourceTypesPlugin;
 use Passbolt\ResourceTypes\Test\Factory\ResourceTypeFactory;
 use Passbolt\ResourceTypes\Test\Lib\Model\ResourceTypesModelTrait;
@@ -36,6 +38,7 @@ class ResourceTypesIndexControllerTest extends AppIntegrationTestCaseV5
     {
         parent::setUp();
         $this->enableFeaturePlugin(ResourceTypesPlugin::class);
+        $this->enableFeaturePlugin('PasskeyResourceTypes');
     }
 
     public function testResourceTypesIndexController_Success()
@@ -48,7 +51,35 @@ class ResourceTypesIndexControllerTest extends AppIntegrationTestCaseV5
 
         $this->assertSuccess();
         $this->assertResourceTypeAttributes($this->_responseJsonBody[0]);
+        $this->assertCount(5, $this->_responseJsonBody);
+        $this->assertContains(ResourceType::SLUG_V5_PASSKEY, Hash::extract($this->_responseJsonBody, '{n}.slug'));
+    }
+
+    public function testResourceTypesIndexController_Success_PasskeyResourceTypesDisabled()
+    {
+        $this->disableFeaturePlugin('PasskeyResourceTypes');
+        $this->loadFixtureScenario(ResourceTypesScenario::class);
+        $this->logInAsUser();
+
+        $this->getJson('/resource-types.json?api-version=2');
+
+        $this->assertSuccess();
         $this->assertCount(4, $this->_responseJsonBody);
+        $this->assertNotContains(ResourceType::SLUG_V5_PASSKEY, Hash::extract($this->_responseJsonBody, '{n}.slug'));
+    }
+
+    public function testResourceTypesIndexController_AdminCannotListDeletedPasskeyResourceTypeWhenDisabled()
+    {
+        $this->disableFeaturePlugin('PasskeyResourceTypes');
+        ResourceTypeFactory::make()->v5Passkey()->deleted()->persist();
+        $typeDeletedId = ResourceTypeFactory::make()->deleted()->persist()->get('id');
+        $this->logInAsAdmin();
+
+        $this->getJson('/resource-types.json?filter[is-deleted]=1');
+
+        $this->assertSuccess();
+        $this->assertCount(1, $this->_responseJsonBody);
+        $this->assertSame($typeDeletedId, $this->_responseJsonBody[0]->id);
     }
 
     public function testResourceTypesIndexController_Success_V4()
