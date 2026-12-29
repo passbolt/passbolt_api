@@ -237,6 +237,72 @@ class SqlExportCommandTest extends AppTestCase
         $this->assertStringContainsString($sentinels['authentication_tokens'], $dump);
     }
 
+    /**
+     * Runs the dump methods with fake clients that print their arguments, so the "dump" is the
+     * list of arguments that the real client would have received.
+     *
+     * @return array<string, array>
+     */
+    public static function configuredPortProvider(): array
+    {
+        return [
+            'mysqldump' => ['mysqlDump', 'mysqldump', ['host' => 'db', 'port' => 6446], ['-P6446', '-P6446']],
+            'mysqldump without port' => ['mysqlDump', 'mysqldump', ['host' => 'db'], []],
+            'mysqldump on localhost' => ['mysqlDump', 'mysqldump', ['host' => 'localhost', 'port' => 3306], []],
+            'mariadb-dump' => [
+                'mariaDbDump', 'mariadb-dump', ['host' => 'db', 'port' => '6446'], ['-P6446', '-P6446'],
+            ],
+            'mariadb-dump on localhost' => [
+                'mariaDbDump', 'mariadb-dump', ['host' => 'localhost', 'port' => 3306], [],
+            ],
+            'pg_dump' => ['postgresDump', 'pg_dump', ['host' => 'localhost', 'port' => 6432], ['-p', '6432']],
+            'pg_dump without port' => ['postgresDump', 'pg_dump', ['host' => 'db'], []],
+            'pg_dump with unix_socket' => [
+                'postgresDump', 'pg_dump', ['host' => 'localhost', 'port' => 3306, 'unix_socket' => '/run/pg'], [],
+            ],
+        ];
+    }
+
+    /**
+     * @dataProvider configuredPortProvider
+     */
+    public function testSqlExportCommand_UsesConfiguredPort(
+        string $method,
+        string $binary,
+        array $connection,
+        array $expected,
+    ) {
+        $command = new class extends SqlExportCommand {
+            public function callDump(string $method, array $config, string $dir, string $file): int
+            {
+                return $this->{$method}($config, $dir, $file, ['sessions']);
+            }
+        };
+        $config = $connection + ['username' => 'passbolt', 'password' => 'secret', 'database' => 'passbolt'];
+
+        $dir = sys_get_temp_dir() . DS . uniqid('sql_export_') . DS;
+        mkdir($dir);
+        file_put_contents($dir . $binary, "#!/bin/sh\nprintf '%s\\n' \"$@\"\n");
+        chmod($dir . $binary, 0755);
+        $path = getenv('PATH');
+        putenv('PATH=' . $dir . PATH_SEPARATOR . $path);
+        try {
+            $status = $command->callDump($method, $config, $dir, 'dump.sql');
+            $arguments = file($dir . 'dump.sql', FILE_IGNORE_NEW_LINES);
+        } finally {
+            putenv('PATH=' . $path);
+            array_map('unlink', glob($dir . '*'));
+            rmdir($dir);
+        }
+
+        $this->assertSame(0, $status);
+        $this->assertContains($connection['host'], $arguments);
+        $portArguments = array_filter($arguments, function (string $argument) use ($connection) {
+            return preg_match('/^-P/', $argument) || in_array($argument, ['-p', (string)($connection['port'] ?? '-p')]);
+        });
+        $this->assertSame($expected, array_values($portArguments));
+    }
+
     public function testSqlExportCommand_OnNonSupportedFlag()
     {
         $testDir = SqlExportCommand::CACHE_DATABASE_DIRECTORY;

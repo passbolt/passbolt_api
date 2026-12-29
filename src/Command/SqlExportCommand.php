@@ -274,6 +274,11 @@ class SqlExportCommand extends PassboltCommand
         array $existingExcludedTables,
     ): int {
         $baseCmd = [$binary, '-h', $config['host'], '-u', $config['username']];
+        if (!empty($config['port']) && empty($config['unix_socket']) && $config['host'] !== 'localhost') {
+            // -P is the port, -p the password. PHP ignores the port and uses the unix socket when the host is
+            // "localhost", whereas the MariaDB clients would switch to TCP if the port was given.
+            $baseCmd[] = '-P' . $config['port'];
+        }
         if (!empty($config['password'])) {
             // mysqldump / mariadb-dump expect password immediately after -p with no space: -p<password>
             $baseCmd[] = '-p' . $config['password'];
@@ -306,6 +311,9 @@ class SqlExportCommand extends PassboltCommand
     protected function postgresDump(array $config, string $dir, string $file, array $existingExcludedTables = []): int
     {
         $cmd = ['pg_dump', '-h', $config['host'], '-U', $config['username']];
+        if (!empty($config['port']) && empty($config['unix_socket'])) {
+            array_push($cmd, '-p', (string)$config['port']);
+        }
         foreach ($existingExcludedTables as $table) {
             $cmd[] = '--exclude-table-data=' . $table;
         }
